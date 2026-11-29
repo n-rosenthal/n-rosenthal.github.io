@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-3) Relação de Equivalência e Quociente</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição de relação de equivalência, classes de equivalência, conjunto quociente e propriedade universal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-3) Relação de Equivalência e Quociente">
+<meta property="og:description" content="Definição de relação de equivalência, classes de equivalência, conjunto quociente e propriedade universal">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/definition-1-equivalence-relation.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-3) Relação de Equivalência e Quociente</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--equivalence-relation-1-ext" class="semantic-block definition definition">
+<p>
+Uma <a href="/estudo/conceitos/definition-1-relation-operations.html">relação binária homogênea</a> \( {\sim} \subseteq A \times A \) sobre um <a href="/estudo/conceitos/definition-1-set.html">conjunto</a> \( A \) é chamada de <b>relação de equivalência</b> se for simultaneamente <i>reflexiva</i>, <i>simétrica</i> e <i>transitiva</i>.
+Para cada \( a \in A \), a <b>classe de equivalência</b> \( [a]_{\sim} \) é o <a href="/estudo/conceitos/definition-1-subset.html">subconjunto</a> de todos os elementos \( x \in A \) tais que \( x \sim a \). O <b>conjunto quociente</b> \( A/{\sim} \) é a coleção de todas as classes de equivalência de \( A \) módulo \( {\sim} \).
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--equivalence-relation-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Relação de Equivalência:} &\quad \mathrm{Equiv}({\sim}) :\iff \mathrm{Refl}({\sim}) \;\land\; \mathrm{Sym}({\sim}) \;\land\; \mathrm{Trans}({\sim}) \\
+\text{Classe de Equivalência:} &\quad [a]_{\sim} := \{ x \in A \mid x \sim a \} \subseteq A \\
+\text{Conjunto Quociente:} &\quad A/{\sim} := \{ [a]_{\sim} \mid a \in A \} \\
+\text{Projeção Canônica:} &\quad \pi : A \to A/{\sim}, \quad \pi(a) := [a]_{\sim} \\
+\text{Teorema Fundamental:} &\quad a \sim b \iff [a]_{\sim} = [b]_{\sim} \\
+\text{Propriedade Universal:} &\quad (\forall a, b \in A,\; a \sim b \implies f(a) = f(b)) \implies \exists!\,\bar{f} : A/{\sim} \to B,\; \bar{f} \circ \pi = f
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--equivalence-relation-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/EquivalenceRelation1.lean
+import StrangeAlgebras.Definitions.Set1
+import StrangeAlgebras.Definitions.BinaryRelation1
+import StrangeAlgebras.Definitions.RelationOps1
+</p>
+
+<p>
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+<i>&#x2013; Relação de Equivalência sobre o tipo A empacotando os três axiomas -</i>
+structure EquivalenceRelation (A : Type u) where
+  rel   : BinaryRelation A A
+  refl  : BinaryRelation.IsReflexive rel
+  symm  : BinaryRelation.IsSymmetric rel
+  trans : BinaryRelation.IsTransitive rel
+</p>
+
+<p>
+namespace EquivalenceRelation
+</p>
+
+<p>
+<i>&#x2013; Classe de equivalência `[a]_~` como subconjunto `Set A` -</i>
+def equivClass {A : Type u} (E : EquivalenceRelation A) (a : A) : Set A where
+  mem x := E.rel.mem (x, a)
+</p>
+
+<p>
+<i>&#x2013; Todo elemento pertence à sua própria classe: `a ∈ [a]_~` -</i>
+theorem mem<sub>class</sub><sub>self</sub> {A : Type u} (E : EquivalenceRelation A) (a : A) :
+    a ∈ₛ E.equivClass a :=
+  E.refl a
+</p>
+
+<p>
+<i>&#x2013; Teorema Fundamental: `a ~ b ↔ [a]_~ = [b]_~` -</i>
+theorem class<sub>eq</sub><sub>iff</sub> {A : Type u} (E : EquivalenceRelation A) (a b : A) :
+    E.rel.mem (a, b) ↔ E.equivClass a = E.equivClass b := by
+  constructor
+  · intro hab
+    apply Set.ext
+    intro x
+    exact ⟨fun hxa <code>&gt; E.trans hxa hab, fun hxb =&gt; E.trans hxb (E.symm hab)⟩
+  · intro h_eq
+    have ha : a ∈ₛ E.equivClass a :</code> E.refl a
+    rw [h<sub>eq</sub>] at ha
+    exact ha
+</p>
+
+<p>
+<i>&#x2013; Ponte com o tipo `Setoid` e `Quotient` nativos do Lean 4 -</i>
+def toSetoid {A : Type u} (E : EquivalenceRelation A) : Setoid A where
+  r a b := E.rel.mem (a, b)
+  iseqv := {
+    refl  := E.refl
+    symm  := @E.symm
+    trans := @E.trans
+  }
+</p>
+
+<p>
+<i>&#x2013; Levantamento universal de funções para o quociente `Quotient (E.toSetoid)` -</i>
+def lift {A : Type u} {B : Type v} (E : EquivalenceRelation A)
+    (f : A → B) (h : ∀ a b : A, E.rel.mem (a, b) → f a = f b) :
+    Quotient E.toSetoid → B :=
+  Quotient.lift f h
+</p>
+
+<p>
+end EquivalenceRelation
+end StrangeAlgebras.Definitions
+</p>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

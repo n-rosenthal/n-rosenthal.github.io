@@ -1,10 +1,143 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt">
-  <title>Notas de estudo</title>
+  <title>study-vault</title>
   <link href="https://n-rosenthal.github.io/feed.xml" rel="self"/>
   <link href="https://n-rosenthal.github.io/"/>
   <id>https://n-rosenthal.github.io/</id>
-  <updated>2026-11-27T00:00:00Z</updated>
+  <updated>2026-11-28T00:00:00Z</updated>
+  <entry>
+    <title>(definition-1) Relação Binária</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-binary-relation.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-binary-relation.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição a partir de conjuntos para relação binária</summary>
+  </entry>
+  <entry>
+    <title>(definition-4) Produto Cartesiano</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-cartesian-product.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-cartesian-product.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de par ordenado, produto cartesiano de conjuntos e projeções canônicas</summary>
+  </entry>
+  <entry>
+    <title>(definition-2) Conjunto Vazio</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-empty-set.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-empty-set.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de conjunto vazio, unicidade por extensionalidade e vacuidade da inclusão</summary>
+  </entry>
+  <entry>
+    <title>(definition-3) Relação de Equivalência e Quociente</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-equivalence-relation.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-equivalence-relation.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de relação de equivalência, classes de equivalência, conjunto quociente e propriedade universal</summary>
+  </entry>
+  <entry>
+    <title>(definition-4) Função (Aplicação)</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-function-application.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-function-application.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição relacional de função (totalidade e unicidade), injetividade, sobrejetividade, bijetividade e decomposição canônica</summary>
+  </entry>
+  <entry>
+    <title>(definition-2) Operações e Propriedades de Relações</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-relation-operations.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-relation-operations.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de relação identidade, relação inversa, composição de relações e propriedades de endorrelações</summary>
+  </entry>
+  <entry>
+    <title>(definition-5) Operações Conjuntistas</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-set-operations.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-set-operations.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de união, interseção, diferença, complemento e leis de De Morgan sobre conjuntos</summary>
+  </entry>
+  <entry>
+    <title>(definition-1) Conjunto</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-set.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-set.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de conjunto, relação de pertinência, extensionalidade e subconjuntos</summary>
+  </entry>
+  <entry>
+    <title>(definition-3) Subconjunto</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de subconjunto, inclusão estrita, conjunto das partes e propriedades de pré-ordem/ordem parcial</summary>
+  </entry>
+  <entry>
+    <title>(definition-5) Operação Binária</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-2-binary-operation.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-2-binary-operation.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de lei de composição interna, associatividade, comutatividade, elemento neutro e inversos</summary>
+  </entry>
+  <entry>
+    <title>(definition-1) Grupo</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/defition-1-group.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/defition-1-group.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição formal de grupo e grupo abeliano segundo Serge Lang (Cap. I, §1), leis de cancelamento e inverso do produto</summary>
+  </entry>
+  <entry>
+    <title>Conjunto</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/conjunto.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/conjunto.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Noções primitivas de pertinência, inclusão, igualdade extensional, conjunto das partes e operações booleanas sobre conjuntos.</summary>
+  </entry>
+  <entry>
+    <title>Magma e Semigrupo</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/magma-e-semigrupo.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/magma-e-semigrupo.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Definição formal de magma e semigrupo, associatividade generalizada, elementos idempotentes, semigrupo livre e semigrupo oposto.</summary>
+  </entry>
+  <entry>
+    <title>Magmas e Semigrupos em Lean 4</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Formalização das type classes Magma e Semigroup em Lean 4, semigrupo oposto, semigrupo livre (NonEmptyList) e prova de associatividade generalizada.</summary>
+  </entry>
+  <entry>
+    <title>Magmas e Semigrupos em Maude</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-maude.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-maude.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Teorias algébricas MAGMA e SEMIGROUP em Maude, atributo [assoc] e realização concreta do semigrupo livre (palavras não-vazias) e semigrupo min/max.</summary>
+  </entry>
+  <entry>
+    <title>Magmas e Semigrupos em Rust</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-rust.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-rust.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Implementação das traits Magma e Semigroup em Rust, redução paralela/associativa (sconcat), semigrupo livre e tabela de Cayley finita.</summary>
+  </entry>
+  <entry>
+    <title>Operação Binária</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/operacao-binaria.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/operacao-binaria.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Definição de lei de composição interna (operação binária), associatividade, comutatividade, elemento neutro, inversos e distributividade.</summary>
+  </entry>
+  <entry>
+    <title>Partição</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/particao.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/particao.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Definição de partição de um conjunto em blocos não-vazios mutuamente disjuntos e sua bijeção canônica com relações de equivalência.</summary>
+  </entry>
+  <entry>
+    <title>Produto Cartesiano</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/produto-cartesiano.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/produto-cartesiano.html</id>
+    <updated>2026-11-27T00:00:00Z</updated>
+    <summary>Definição de par ordenado (Kuratowski), produto cartesiano A × B, projeções canônicas e propriedade universal do produto.</summary>
+  </entry>
   <entry>
     <title>Relação de Equivalência e Conjunto Quociente</title>
     <link href="https://n-rosenthal.github.io/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html"/>
@@ -81,138 +214,5 @@
     <id>https://n-rosenthal.github.io/estudo/conceitos/relacoes-em-maude.html</id>
     <updated>2026-11-27T00:00:00Z</updated>
     <summary>Especificação algébrica de relações binárias finitas como conjuntos de pares ordenados em Maude.</summary>
-  </entry>
-  <entry>
-    <title>Relações em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/relacoes-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/relacoes-em-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Implementação computacional de relações binárias finitas em Rust sobre conjuntos ordenados (BTreeSet) com verificação de propriedades algébricas.</summary>
-  </entry>
-  <entry>
-    <title>Álgebra Homológica: Complexos de Cadeias, Homologia Simplicial e Torção (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/algebra-homologica-complexos-de-cadeias-homologia-simplicial-e-torcao-lean-4-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/algebra-homologica-complexos-de-cadeias-homologia-simplicial-e-torcao-lean-4-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização de complexos de cadeias e da inclusão im(∂_{n+1}) ⊆ ker(∂_n) em Lean 4 com provas em LaTeX, acompanhada da computação exata de grupos de homologia inteira H_k (números de Betti e torção) via Forma Normal de Smith em Rust.</summary>
-  </entry>
-  <entry>
-    <title>Anéis de Polinômios Univariados R[x] e Divisão Euclidiana (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/aneis-de-polinomios-univariados-r-x-e-divisao-euclidiana-lean-4-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/aneis-de-polinomios-univariados-r-x-e-divisao-euclidiana-lean-4-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização de polinômios univariados R[x] e do algoritmo de divisão euclidiana sobre corpos K em Lean 4, acompanhada da implementação genérica de Poly&lt;R&gt; e F_p[x] em Rust.</summary>
-  </entry>
-  <entry>
-    <title>Dualidade entre Álgebras Booleanas e Anéis Booleanos em Lean 4 e Maude</title>
-    <link href="https://n-rosenthal.github.io/estudos/dualidade-entre-algebras-booleanas-e-aneis-booleanos-em-lean-4-e-maude.html"/>
-    <id>https://n-rosenthal.github.io/estudos/dualidade-entre-algebras-booleanas-e-aneis-booleanos-em-lean-4-e-maude.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização da equivalência categórica/algébrica entre Álgebras Booleanas e Anéis Booleanos (Lang, Cap. II) e instanciação das estruturas algébricas sobre TruthValue em Lean 4.</summary>
-  </entry>
-  <entry>
-    <title>Estendendo Truth-Values para Álgebras Booleanas e Anéis Booleanos em Lean 4</title>
-    <link href="https://n-rosenthal.github.io/estudos/estendendo-truth-values-para-algebras-booleanas-e-aneis-booleanos-em-lean-4.html"/>
-    <id>https://n-rosenthal.github.io/estudos/estendendo-truth-values-para-algebras-booleanas-e-aneis-booleanos-em-lean-4.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Extensão do módulo TRUTH-VALUES (Maude) para o módulo BOOLEAN completo, formalizando implicação, equivalência, XOR e instanciando as estruturas de Álgebra Booleana e Anel Booleano em Lean 4.</summary>
-  </entry>
-  <entry>
-    <title>Extensões Algébricas Simples K[x]/(f(x)) e Corpos Finitos F_{p^n} (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/extensoes-algebricas-simples-k-x-f-x-e-corpos-finitos-f-p-n-lean-4-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/extensoes-algebricas-simples-k-x-f-x-e-corpos-finitos-f-p-n-lean-4-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização de extensões algébricas simples K[x]/(f(x)) e inversão via Identidade de Bézout em Lean 4, acompanhada da implementação computacional de corpos finitos F_{p^n} e do Teste de Irredutibilidade de Rabin em Rust.</summary>
-  </entry>
-  <entry>
-    <title>Produtos Tensoriais, Propriedade Universal Bilinear e Álgebra Exterior (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/formalizacao-de-aplicacoes-r-bilineares-e-da-propriedade-universal-do-produto-tensorial-em-lean-4-com-provas-em-latex-acompanhada-da-implementacao-computacional-do-produto-de-kronecker-e-da-algebra-exterior-v-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/formalizacao-de-aplicacoes-r-bilineares-e-da-propriedade-universal-do-produto-tensorial-em-lean-4-com-provas-em-latex-acompanhada-da-implementacao-computacional-do-produto-de-kronecker-e-da-algebra-exterior-v-em-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização de aplicações R-bilineares e da propriedade universal do produto tensorial em Lean 4 com provas em LaTeX, acompanhada da implementação computacional do Produto de Kronecker e da Álgebra Exterior Λ(V) em Rust.</summary>
-  </entry>
-  <entry>
-    <title>Teoria de Galois Finita, Automorfismo de Frobenius, Norma e Traço (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/formalizacao-de-f-automorfismos-e-grupos-de-galois-em-lean-4-com-provas-em-latex-acompanhada-da-implementacao-computacional-do-endomorfismo-de-frobenius-norma-traco-e-polinomio-minimo-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/formalizacao-de-f-automorfismos-e-grupos-de-galois-em-lean-4-com-provas-em-latex-acompanhada-da-implementacao-computacional-do-endomorfismo-de-frobenius-norma-traco-e-polinomio-minimo-em-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização de F-automorfismos e grupos de Galois em Lean 4 com provas em LaTeX, acompanhada da implementação computacional do endomorfismo de Frobenius, Norma, Traço e Polinômio Mínimo em Rust.</summary>
-  </entry>
-  <entry>
-    <title>Implementando a Especificação Truth-Values em Lean</title>
-    <link href="https://n-rosenthal.github.io/estudos/implementando-a-especificacao-truth-values-em-lean.html"/>
-    <id>https://n-rosenthal.github.io/estudos/implementando-a-especificacao-truth-values-em-lean.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Especificação algébrica do módulo TRUTH-VALUES (Maude) traduzida para Lean 4 com provas formais em LaTeX e demonstração da construção de termos de prova.</summary>
-  </entry>
-  <entry>
-    <title>Polinômios de Zhegalkin, Anéis Booleanos Livres e Transformada de Möbius (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/polinomios-de-zhegalkin-aneis-booleanos-livres-e-transformada-de-mobius-lean-4-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/polinomios-de-zhegalkin-aneis-booleanos-livres-e-transformada-de-mobius-lean-4-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização do Anel Booleano Livre em n geradores (Forma Normal Algébrica / Zhegalkin) em Lean 4 com provas em LaTeX e implementação de alta performance da Transformada Rápida de Möbius em Rust.</summary>
-  </entry>
-  <entry>
-    <title>R-Módulos, Aplicações Lineares e Forma Normal de Smith (Lean 4 + Rust)</title>
-    <link href="https://n-rosenthal.github.io/estudos/r-modulos-aplicacoes-lineares-e-forma-normal-de-smith-lean-4-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/r-modulos-aplicacoes-lineares-e-forma-normal-de-smith-lean-4-rust.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Formalização de R-módulos e aplicações R-lineares em Lean 4 com provas em LaTeX, acompanhada da implementação computacional de Domínios Euclidianos, matrizes e Forma Normal de Smith em Rust.</summary>
-  </entry>
-  <entry>
-    <title>Análise Formal de Conceitos (FCA) e Reticulados de Conceitos em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/analise-formal-de-conceitos-fca-e-reticulados-de-conceitos-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/analise-formal-de-conceitos-fca-e-reticulados-de-conceitos-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Contextos formais, conexões de Galois antítonas, Teorema Fundamental dos Reticulados de Conceitos e implicações de atributos</summary>
-  </entry>
-  <entry>
-    <title>Aplicações de Pré-ordens, Morfismos e Diagramas de Hasse em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/aplicacoes-de-pre-ordens-morfismos-e-diagramas-de-hasse-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/aplicacoes-de-pre-ordens-morfismos-e-diagramas-de-hasse-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Estudo aplicado integrando grafos de dependências, reticulados de divisibilidade, interpretação abstrata via conexões de Galois e triagem multicritério</summary>
-  </entry>
-  <entry>
-    <title>Grafos, Condensação e Diagramas de Hasse em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/grafos-condensacao-e-diagramas-de-hasse-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/grafos-condensacao-e-diagramas-de-hasse-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Ponte entre grafos direcionados e pré-ordens: alcançabilidade, condensação de SCCs, extensão linear e diagrama de Hasse</summary>
-  </entry>
-  <entry>
-    <title>Grafos em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/grafos-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/grafos-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Implementação de grafos direcionados em Rust</summary>
-  </entry>
-  <entry>
-    <title>Operações Fundamentais sobre Pré-ordens em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/operacoes-fundamentais-sobre-pre-ordens.html"/>
-    <id>https://n-rosenthal.github.io/estudos/operacoes-fundamentais-sobre-pre-ordens.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Dualidade, conjuntos inferiores/superiores, quociente poset e limites em pré-ordens</summary>
-  </entry>
-  <entry>
-    <title>Produtos, Morfismos e Conexões de Galois em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/produtos-morfismos-e-conexoes-de-galois-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/produtos-morfismos-e-conexoes-de-galois-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Produto cartesiano, ordem lexicográfica, mapas monótonos e conexões de Galois entre pré-ordens</summary>
-  </entry>
-  <entry>
-    <title>Relações de Ordem em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/relacoes-de-ordem-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/relacoes-de-ordem-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Implementação de relações de ordem e pré-ordem para estruturas de dados</summary>
-  </entry>
-  <entry>
-    <title>Reticulados, Reticulados Completos e Pontos Fixos em Rust</title>
-    <link href="https://n-rosenthal.github.io/estudos/reticulados-reticulados-completos-e-pontos-fixos-em-rust.html"/>
-    <id>https://n-rosenthal.github.io/estudos/reticulados-reticulados-completos-e-pontos-fixos-em-rust.html</id>
-    <updated>2026-11-26T00:00:00Z</updated>
-    <summary>Implementação de reticulados, reticulados distributivos, Teorema de Representação de Birkhoff e Teorema do Ponto Fixo de Knaster-Tarski</summary>
   </entry>
 </feed>

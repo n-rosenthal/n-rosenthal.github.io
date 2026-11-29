@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Magmas e Semigrupos em Maude</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Teorias algébricas MAGMA e SEMIGROUP em Maude, atributo [assoc] e realização concreta do semigrupo livre (palavras não-vazias) e semigrupo min/max." />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Magmas e Semigrupos em Maude">
+<meta property="og:description" content="Teorias algébricas MAGMA e SEMIGROUP em Maude, atributo [assoc] e realização concreta do semigrupo livre (palavras não-vazias) e semigrupo min/max.">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-maude.html">
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>1 min de leitura</span><span>criada em 2026-11-27</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Magmas e Semigrupos em Maude</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org2b0e96d">Visão Geral</a></li>
+<li><a href="#orgcf280f7">Teorias e Módulos Funcionais em Maude</a></li>
+<li><a href="#org1306a5e">Redução Executável</a></li>
+<li><a href="#org47a06eb">Conexões</a></li>
+<li><a href="#org1ae7580">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org2b0e96d" class="outline-2">
+<h2 id="org2b0e96d">Visão Geral</h2>
+<div class="outline-text-2" id="text-org2b0e96d">
+<p>
+No Maude, a distinção entre <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a> é expressa diretamente pela presença ou ausência do atributo estrutural <code>[assoc]</code> na declaração do operador binário. Quando <code>[assoc]</code> é declarado, o motor de reescrita normaliza automaticamente todas as parentizações (realizando computacionalmente o Teorema da Associatividade Generalizada de Lang).
+</p>
+</div>
+</div>
+<div id="outline-container-orgcf280f7" class="outline-2">
+<h2 id="orgcf280f7">Teorias e Módulos Funcionais em Maude</h2>
+<div class="outline-text-2" id="text-orgcf280f7">
+<div class="org-src-container">
+<pre class="src src-maude">--- Teoria abstrata de Magma: apenas fechamento sob _*_
+fth MAGMA is
+  sort Elt .
+  op _*_ : Elt Elt -&gt; Elt .
+endfth
+
+--- Teoria abstrata de Semigrupo: Magma com associatividade nativa
+fth SEMIGROUP is
+  sort Elt .
+  op _*_ : Elt Elt -&gt; Elt [assoc] .
+endfth
+
+--- Modelo Concreto 1: Semigrupo Livre Σ+ (palavras não-vazias sobre {a, b, c})
+fmod FREE-SEMIGROUP is
+  sorts Letter Word .
+  subsort Letter &lt; Word .
+
+  ops a b c : -&gt; Letter [ctor] .
+  --- Concatenação associativa sem elemento neutro (palavras não-vazias)
+  op _._ : Word Word -&gt; Word [ctor assoc] .
+
+  --- Homomorfismo de comprimento: len : Σ+ -&gt; (N+, +)
+  protecting NAT .
+  op len : Word -&gt; NzNat .
+  eq len(L:Letter)         = 1 .
+  eq len(W1:Word . W2:Word) = len(W1:Word) + len(W2:Word) .
+endfm
+
+--- Modelo Concreto 2: Semigrupo de Banda (Idempotente) sobre Naturais com `min`
+fmod MIN-SEMIGROUP is
+  protecting NAT .
+  op _/\_ : Nat Nat -&gt; Nat [assoc comm] .
+  vars M N : Nat .
+  ceq M /\ N = M if M &lt;= N .
+  ceq M /\ N = N if N &lt; M .
+endfm
+
+--- Visões certificando que os módulos concretos satisfazem a teoria SEMIGROUP
+view FreeWordAsSemigroup from SEMIGROUP to FREE-SEMIGROUP is
+  sort Elt to Word .
+  op _*_ to _._ .
+endv
+
+view NatMinAsSemigroup from SEMIGROUP to MIN-SEMIGROUP is
+  sort Elt to Nat .
+  op _*_ to _/\_ .
+endv
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org1306a5e" class="outline-2">
+<h2 id="org1306a5e">Redução Executável</h2>
+<div class="outline-text-2" id="text-org1306a5e">
+<div class="org-src-container">
+<pre class="src src-maude">--- O motor [assoc] unifica ((a . b) . c) e (a . (b . c)) na mesma forma normal:
+reduce ((a . b) . c) == (a . (b . c)) .
+--- Resultado: true
+
+reduce len((a . b) . (c . a)) .
+--- Resultado: 4
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org47a06eb" class="outline-2">
+<h2 id="org47a06eb">Conexões</h2>
+<div class="outline-text-2" id="text-org47a06eb">
+<ul class="org-ul">
+<li>Definição matemática abstrata: <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a></li>
+<li>Formalização dependente em Lean 4: <a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
+<li>Implementação computacional em Rust: <a href="/estudo/conceitos/magmas-e-semigrupos-em-rust.html">Magmas e Semigrupos em Rust</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1ae7580" class="outline-2">
+<h2 id="org1ae7580">Citada em</h2>
+<div class="outline-text-2" id="text-org1ae7580">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
+<li><a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
+<li><a href="/estudo/conceitos/magmas-e-semigrupos-em-rust.html">Magmas e Semigrupos em Rust</a></li>
+<li><a href="/estudo/conceitos/operacao-binaria.html">Operação Binária</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="maude"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="semigroup-theory"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="formal-specification"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

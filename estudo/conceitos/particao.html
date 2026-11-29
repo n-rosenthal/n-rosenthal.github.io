@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Partição</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição de partição de um conjunto em blocos não-vazios mutuamente disjuntos e sua bijeção canônica com relações de equivalência." />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Partição">
+<meta property="og:description" content="Definição de partição de um conjunto em blocos não-vazios mutuamente disjuntos e sua bijeção canônica com relações de equivalência.">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/particao.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-27</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Partição</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgcc5d2e1">Definição Formal</a></li>
+<li><a href="#org1b0518f">Correspondência Fundamental com Relações de Equivalência</a></li>
+<li><a href="#orgb4875dd">Papel na Álgebra de Lang</a></li>
+<li><a href="#org41d1132">Conexões</a></li>
+<li><a href="#org1994c59">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgcc5d2e1" class="outline-2">
+<h2 id="orgcc5d2e1">Definição Formal</h2>
+<div class="outline-text-2" id="text-orgcc5d2e1">
+<p>
+Seja \(A\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a>. Uma <b><b>partição</b></b> de \(A\) é uma família \(\Pi \subseteq \mathcal{P}(A)\) de subconjuntos de \(A\) (chamados <b><b>blocos</b></b> ou <b><b>células</b></b>) satisfazendo três condições:
+</p>
+<ol class="org-ol">
+<li><b>Blocos Não-Vazios:</b> \(\forall B \in \Pi,\; B \neq \emptyset\) (ou seja, \(\emptyset \notin \Pi\)).</li>
+<li><b>Cobertura Total:</b> A união de todos os blocos recupera \(A\):
+\[\bigcup_{B \in \Pi} B = A \qquad \big(\forall a \in A,\; \exists B \in \Pi,\; a \in B\big).\]</li>
+<li><b>Disjunção Mútua:</b> Blocos distintos não possuem elementos em comum:
+\[\forall B_1, B_2 \in \Pi,\quad B_1 \neq B_2 \implies B_1 \cap B_2 = \emptyset.\]</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org1b0518f" class="outline-2">
+<h2 id="org1b0518f">Correspondência Fundamental com Relações de Equivalência</h2>
+<div class="outline-text-2" id="text-org1b0518f">
+<p>
+<b>Teorema.</b> Existe uma bijeção canônica entre o conjunto das partições de \(A\) e o conjunto das <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a>s sobre \(A\):
+</p>
+<ul class="org-ul">
+<li>Dada \({\sim}\) sobre \(A\), o conjunto quociente \(\Pi_{\sim} = A/{\sim} = \{ [a]_{\sim} \mid a \in A \}\) é uma partição de \(A\).</li>
+<li>Dada uma partição \(\Pi\) de \(A\), a relação \(a \sim_{\Pi} b \iff \exists B \in \Pi,\; (a \in B \land b \in B)\) é uma relação de equivalência cujo quociente é exatamente \(\Pi\).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgb4875dd" class="outline-2">
+<h2 id="orgb4875dd">Papel na Álgebra de Lang</h2>
+<div class="outline-text-2" id="text-orgb4875dd">
+<ul class="org-ul">
+<li><b><b>Teorema de Lagrange (Cap. I, §2):</b></b> As classes laterais à esquerda \(\{ gH \mid g \in G \}\) de um subgrupo \(H \le G\) formam uma partição de \(G\) em blocos de mesma cardinalidade \(|H|\), implicando \(|G| = [G : H] \cdot |H|\).</li>
+<li><b><b>Equação de Classes (Cap. I, §5):</b></b> A ação de um grupo \(G\) sobre um conjunto \(X\) particiona \(X\) em órbitas disjuntas \(X = \bigsqcup \mathcal{O}(x)\).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org41d1132" class="outline-2">
+<h2 id="org41d1132">Conexões</h2>
+<div class="outline-text-2" id="text-org41d1132">
+<ul class="org-ul">
+<li>Base conjuntista: <a href="/estudo/conceitos/conjunto.html">Conjunto</a></li>
+<li>Correspondência biunívoca: <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1994c59" class="outline-2">
+<h2 id="org1994c59">Citada em</h2>
+<div class="outline-text-2" id="text-org1994c59">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/conjunto.html">Conjunto</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="set-theory"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

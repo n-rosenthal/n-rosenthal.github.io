@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-1) Relação Binária</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição a partir de conjuntos para relação binária" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-1) Relação Binária">
+<meta property="og:description" content="Definição a partir de conjuntos para relação binária">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/definition-1-binary-relation.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-1) Relação Binária</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+<li><a href="#org44fa77f">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--binary-relation-1-ext" class="semantic-block definition definition">
+<p>
+Sejam \( A \) e \( B \) dois <a href="/estudo/conceitos/conjunto.html">conjuntos</a> quaisquer.
+Uma <code>relação binária</code> \( \dot{r} \) de \( A \) para \( B \) é um <a href="/estudo/conceitos/conjunto.html">subconjunto</a> do <a href="/estudo/conceitos/produto-cartesiano.html">produto cartesiano</a> \( A \times B \), isto é, \( \dot{r} \subseteq A \times B \).
+Quando \( (a, b) \in \dot{r} \), escrevemos \( a \mathrel{\dot{r}} b \) e dizemos que \( a \) está relacionado com \( b \) por \( \dot{r} \).
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--binary-relation-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Dados:} &\quad A, B : \mathbf{Set} \\
+\text{Tipo:} &\quad \dot{r} \subseteq A \times B \\
+\text{Notação:} &\quad (a \mathrel{\dot{r}} b) :\iff (a, b) \in \dot{r} \quad (\forall a \in A,\; b \in B) \\
+\text{Domínio:} &\quad \operatorname{dom}(\dot{r}) := \{ a \in A \mid \exists b \in B,\; (a, b) \in \dot{r} \} \\
+\text{Imagem:} &\quad \operatorname{im}(\dot{r}) := \{ b \in B \mid \exists a \in A,\; (a, b) \in \dot{r} \}
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<div class="org-src-container">
+<pre class="src src-lean4">namespace StrangeAlgebras.Definitions
+
+/-- Realização conjuntista de Relação Binária: subconjunto de A × B -/
+structure BinaryRelation (A : Type u) (B : Type v) where
+  mem : A × B → Prop
+
+namespace BinaryRelation
+
+def rel {A : Type u} {B : Type v} (r : BinaryRelation A B) (a : A) (b : B) : Prop :=
+  r.mem (a, b)
+
+def dom {A : Type u} {B : Type v} (r : BinaryRelation A B) (a : A) : Prop :=
+  ∃ b : B, r.mem (a, b)
+
+def img {A : Type u} {B : Type v} (r : BinaryRelation A B) (b : B) : Prop :=
+  ∃ a : A, r.mem (a, b)
+
+def toPred {A : Type u} {B : Type v} (r : BinaryRelation A B) : A → B → Prop :=
+  fun a b =&gt; r.mem (a, b)
+
+def ofPred {A : Type u} {B : Type v} (p : A → B → Prop) : BinaryRelation A B where
+  mem pair := p pair.1 pair.2
+
+@[ext]
+theorem ext {A : Type u} {B : Type v} {r₁ r₂ : BinaryRelation A B}
+    (h : ∀ (a : A) (b : B), r₁.mem (a, b) ↔ r₂.mem (a, b)) : r₁ = r₂ := by
+  cases r₁ with
+  | mk m₁ =&gt;
+    cases r₂ with
+    | mk m₂ =&gt;
+      have hm : m₁ = m₂ := funext fun ⟨a, b⟩ =&gt; propext (h a b)
+      subst hm
+      rfl
+
+end BinaryRelation
+end StrangeAlgebras.Definitions
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org44fa77f" class="outline-2">
+<h2 id="org44fa77f">Citada em</h2>
+<div class="outline-text-2" id="text-org44fa77f">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/definition-1-relation-operations.html">(definition-2) Operações e Propriedades de Relações</a></li>
+<li><a href="/estudo/conceitos/definition-1-function-application.html">(definition-4) Função (Aplicação)</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

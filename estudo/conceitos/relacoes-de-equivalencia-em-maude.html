@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-27 Fri 23:57 -->
+<!-- 2026-11-29 Sun 23:42 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Equivalência em Maude</title>
@@ -10,7 +10,7 @@
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/estudo.css">
-<link rel="alternate" type="application/atom+xml" title="Notas de estudo" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Relações de Equivalência em Maude">
@@ -60,25 +60,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga1a30d4">Visão Geral</a></li>
-<li><a href="#org3586914">Módulo Funcional <code>EQUIVALENCE-RELATION</code></a></li>
-<li><a href="#orge0f0f0f">Redução Executável</a></li>
-<li><a href="#org0a34b2f">Conexões</a></li>
-<li><a href="#orgd08643a">Citada em</a></li>
+<li><a href="#org3260da8">Visão Geral</a></li>
+<li><a href="#org9489159">Módulo Funcional <code>EQUIVALENCE-RELATION</code></a></li>
+<li><a href="#org11a254c">Redução Executável</a></li>
+<li><a href="#org6d8c50c">Conexões</a></li>
+<li><a href="#org2ebce88">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orga1a30d4" class="outline-2">
-<h2 id="orga1a30d4">Visão Geral</h2>
-<div class="outline-text-2" id="text-orga1a30d4">
+<div id="outline-container-org3260da8" class="outline-2">
+<h2 id="org3260da8">Visão Geral</h2>
+<div class="outline-text-2" id="text-org3260da8">
 <p>
 Na lógica equacional do Maude, toda igualdade <code>eq t1 = t2</code> já define implicitamente uma <b><b>congruência</b></b> (uma <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a> compatível com os construtores). Quando queremos computar explicitamente o quociente de uma <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a> finita \(R\), construímos o <b><b>fecho reflexivo-simétrico-transitivo</b></b> de \(R\) e extraímos a classe de equivalência \([x]_{\sim}\).
 </p>
 </div>
 </div>
-<div id="outline-container-org3586914" class="outline-2">
-<h2 id="org3586914">Módulo Funcional <code>EQUIVALENCE-RELATION</code></h2>
-<div class="outline-text-2" id="text-org3586914">
+<div id="outline-container-org9489159" class="outline-2">
+<h2 id="org9489159">Módulo Funcional <code>EQUIVALENCE-RELATION</code></h2>
+<div class="outline-text-2" id="text-org9489159">
 <div class="org-src-container">
 <pre class="src src-maude">fmod EQUIVALENCE-RELATION is
   protecting BOOL .
@@ -144,9 +144,9 @@ endfm
 </div>
 </div>
 </div>
-<div id="outline-container-orge0f0f0f" class="outline-2">
-<h2 id="orge0f0f0f">Redução Executável</h2>
-<div class="outline-text-2" id="text-orge0f0f0f">
+<div id="outline-container-org11a254c" class="outline-2">
+<h2 id="org11a254c">Redução Executável</h2>
+<div class="outline-text-2" id="text-org11a254c">
 <div class="org-src-container">
 <pre class="src src-maude">--- Partindo apenas de a ~ b e b ~ c sobre {a, b, c, d}:
 reduce classOf(a, equivClosure(a | b | c | d, (a, b) ; (b, c))) .
@@ -158,9 +158,9 @@ reduce classOf(d, equivClosure(a | b | c | d, (a, b) ; (b, c))) .
 </div>
 </div>
 </div>
-<div id="outline-container-org0a34b2f" class="outline-2">
-<h2 id="org0a34b2f">Conexões</h2>
-<div class="outline-text-2" id="text-org0a34b2f">
+<div id="outline-container-org6d8c50c" class="outline-2">
+<h2 id="org6d8c50c">Conexões</h2>
+<div class="outline-text-2" id="text-org6d8c50c">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li>Base relacional em Maude: <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a></li>
@@ -169,9 +169,9 @@ reduce classOf(d, equivClosure(a | b | c | d, (a, b) ; (b, c))) .
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd08643a" class="outline-2">
-<h2 id="orgd08643a">Citada em</h2>
-<div class="outline-text-2" id="text-orgd08643a">
+<div id="outline-container-org2ebce88" class="outline-2">
+<h2 id="org2ebce88">Citada em</h2>
+<div class="outline-text-2" id="text-org2ebce88">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-lean-4.html">Relações de Equivalência em Lean 4</a></li>

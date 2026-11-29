@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Magmas e Semigrupos em Rust</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Implementação das traits Magma e Semigroup em Rust, redução paralela/associativa (sconcat), semigrupo livre e tabela de Cayley finita." />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Magmas e Semigrupos em Rust">
+<meta property="og:description" content="Implementação das traits Magma e Semigroup em Rust, redução paralela/associativa (sconcat), semigrupo livre e tabela de Cayley finita.">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-rust.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>1 min de leitura</span><span>criada em 2026-11-27</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Magmas e Semigrupos em Rust</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgc90391b">Visão Geral</a></li>
+<li><a href="#org316e5b3">Implementação em Rust</a></li>
+<li><a href="#orgf83a8de">Conexões</a></li>
+<li><a href="#org34a13dc">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgc90391b" class="outline-2">
+<h2 id="orgc90391b">Visão Geral</h2>
+<div class="outline-text-2" id="text-orgc90391b">
+<p>
+Em Rust, modelamos <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a> através de uma hierarquia de <b>traits</b> (`pub trait Semigroup: Magma`). Como Rust não verifica equações em tempo de compilação, `Semigroup` atua como uma <b>marker trait</b> acompanhada de testes de propriedade (`verify<sub>associativity</sub><sub>on</sub>`) e habilita operações genéricas que dependem estritamente da associatividade, como a <b><b>exponenciação binária</b></b> (\(a^n\) para \(n \ge 1\) em \(O(\log n)\)) e a <b><b>redução não-vazia (`sconcat`)</b></b> sem precisar de um elemento neutro!
+</p>
+</div>
+</div>
+<div id="outline-container-org316e5b3" class="outline-2">
+<h2 id="org316e5b3">Implementação em Rust</h2>
+<div class="outline-text-2" id="text-org316e5b3">
+<div class="org-src-container">
+<pre class="src src-rust">/// Magma: conjunto equipado com uma operação binária fechada `op`
+pub trait Magma: Clone + PartialEq {
+    fn op(&amp;self, other: &amp;Self) -&gt; Self;
+}
+
+/// Semigrupo (Lang, Cap. I, §1): Magma cuja operação satisfaz (a * b) * c == a * (b * c)
+pub trait Semigroup: Magma {
+    /// Exponenciação binária a^n (para n &gt;= 1) em O(log n) passos graças à associatividade
+    fn pow_nonzero(&amp;self, mut n: u64) -&gt; Self {
+        assert!(n &gt;= 1, "Semigrupos sem identidade exigem expoente n &gt;= 1");
+        let mut base = self.clone();
+        while n &amp; 1 == 0 {
+            base = base.op(&amp;base);
+            n &gt;&gt;= 1;
+        }
+        let mut acc = base.clone();
+        n &gt;&gt;= 1;
+        while n &gt; 0 {
+            base = base.op(&amp;base);
+            if n &amp; 1 == 1 {
+                acc = acc.op(&amp;base);
+            }
+            n &gt;&gt;= 1;
+        }
+        acc
+    }
+
+    /// Reduz uma fatia não-vazia [a_1, a_2, ..., a_k] usando associatividade
+    fn sconcat(slice: &amp;[Self]) -&gt; Option&lt;Self&gt; {
+        let (first, rest) = slice.split_first()?;
+        Some(rest.iter().fold(first.clone(), |acc, x| acc.op(x)))
+    }
+}
+
+/// Verifica exaustivamente o axioma de associatividade sobre um domínio finito
+pub fn is_associative_on&lt;M: Magma&gt;(domain: &amp;[M]) -&gt; bool {
+    for a in domain {
+        for b in domain {
+            for c in domain {
+                if a.op(b).op(c) != a.op(&amp;b.op(c)) {
+                    return false;
+                }
+            }
+        }
+    }
+    true
+}
+
+/// Exemplo 1: Semigrupo Livre Σ+ (palavras finitas não-vazias sobre alfabeto T)
+#[derive(Clone, PartialEq, Eq, Debug)]
+pub struct FreeSemigroup&lt;T: Clone + PartialEq&gt; {
+    pub letters: Vec&lt;T&gt;,
+}
+
+impl&lt;T: Clone + PartialEq&gt; FreeSemigroup&lt;T&gt; {
+    pub fn single(letter: T) -&gt; Self {
+        Self {
+            letters: vec![letter],
+        }
+    }
+}
+
+impl&lt;T: Clone + PartialEq&gt; Magma for FreeSemigroup&lt;T&gt; {
+    fn op(&amp;self, other: &amp;Self) -&gt; Self {
+        let mut combined = Vec::with_capacity(self.letters.len() + other.letters.len());
+        combined.extend_from_slice(&amp;self.letters);
+        combined.extend_from_slice(&amp;other.letters);
+        Self { letters: combined }
+    }
+}
+
+impl&lt;T: Clone + PartialEq&gt; Semigroup for FreeSemigroup&lt;T&gt; {}
+
+/// Exemplo 2: Magma NÃO-associativo (Subtração em i64: (a - b) - c != a - (b - c))
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct SubMagma(pub i64);
+
+impl Magma for SubMagma {
+    fn op(&amp;self, other: &amp;Self) -&gt; Self {
+        SubMagma(self.0 - other.0)
+    }
+}
+
+/// Exemplo 3: Semigrupo Banda (Idempotente) sob mínimo: (N, min)
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub struct MinSemigroup(pub u64);
+
+impl Magma for MinSemigroup {
+    fn op(&amp;self, other: &amp;Self) -&gt; Self {
+        MinSemigroup(self.0.min(other.0))
+    }
+}
+
+impl Semigroup for MinSemigroup {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_free_semigroup_pow_and_sconcat() {
+        let w = FreeSemigroup::single('a').op(&amp;FreeSemigroup::single('b'));
+        // ("ab")^3 == "ababab"
+        let w3 = w.pow_nonzero(3);
+        assert_eq!(w3.letters, vec!['a', 'b', 'a', 'b', 'a', 'b']);
+
+        let words = vec![
+            FreeSemigroup::single('x'),
+            FreeSemigroup::single('y'),
+            FreeSemigroup::single('z'),
+        ];
+        assert_eq!(
+            FreeSemigroup::sconcat(&amp;words).unwrap().letters,
+            vec!['x', 'y', 'z']
+        );
+    }
+
+    #[test]
+    fn test_associativity_checker() {
+        let sub_domain = vec![SubMagma(1), SubMagma(2), SubMagma(3)];
+        assert!(!is_associative_on(&amp;sub_domain));
+
+        let min_domain = vec![MinSemigroup(10), MinSemigroup(3), MinSemigroup(7)];
+        assert!(is_associative_on(&amp;min_domain));
+    }
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf83a8de" class="outline-2">
+<h2 id="orgf83a8de">Conexões</h2>
+<div class="outline-text-2" id="text-orgf83a8de">
+<ul class="org-ul">
+<li>Definição matemática abstrata: <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a></li>
+<li>Especificação equacional em Maude: <a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
+<li>Formalização dependente em Lean 4: <a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org34a13dc" class="outline-2">
+<h2 id="org34a13dc">Citada em</h2>
+<div class="outline-text-2" id="text-org34a13dc">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
+<li><a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
+<li><a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
+<li><a href="/estudo/conceitos/operacao-binaria.html">Operação Binária</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="rust"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="semigroup-theory"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

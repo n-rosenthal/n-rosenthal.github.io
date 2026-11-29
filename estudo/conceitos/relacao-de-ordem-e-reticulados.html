@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-27 Fri 23:57 -->
+<!-- 2026-11-29 Sun 23:42 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relação de Ordem e Reticulados</title>
@@ -10,7 +10,7 @@
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/estudo.css">
-<link rel="alternate" type="application/atom+xml" title="Notas de estudo" href="/feed.xml">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Relação de Ordem e Reticulados">
@@ -60,19 +60,19 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org37dd556">Definição Formal</a></li>
-<li><a href="#org2cd822f">Elementos Distintos e Limites em um Poset \((P, \le)\)</a></li>
-<li><a href="#orgffa93a2">Reticulados (Lattices)</a></li>
-<li><a href="#orgdfcd944">Teorema Elementar (Unicidade do Supremo e Caracterização Algébrica)</a></li>
-<li><a href="#org2ad55eb">Papel na Álgebra de Lang</a></li>
-<li><a href="#org00888cb">Realizações Computacionais e Formais</a></li>
-<li><a href="#orgd21b36f">Citada em</a></li>
+<li><a href="#org80bcac1">Definição Formal</a></li>
+<li><a href="#org0c3da32">Elementos Distintos e Limites em um Poset \((P, \le)\)</a></li>
+<li><a href="#org2aa0886">Reticulados (Lattices)</a></li>
+<li><a href="#org95b8899">Teorema Elementar (Unicidade do Supremo e Caracterização Algébrica)</a></li>
+<li><a href="#org59450f8">Papel na Álgebra de Lang</a></li>
+<li><a href="#org930bd5b">Realizações Computacionais e Formais</a></li>
+<li><a href="#org9f9bd6d">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org37dd556" class="outline-2">
-<h2 id="org37dd556">Definição Formal</h2>
-<div class="outline-text-2" id="text-org37dd556">
+<div id="outline-container-org80bcac1" class="outline-2">
+<h2 id="org80bcac1">Definição Formal</h2>
+<div class="outline-text-2" id="text-org80bcac1">
 <p>
 Uma <a href="/estudo/conceitos/relacao.html">Relação</a> homogênea \({\le} \subseteq P \times P\) sobre um conjunto \(P\) admite uma hierarquia de estruturas conforme os axiomas que satisfaz para quaisquer \(a, b, c \in P\):
 </p>
@@ -91,9 +91,9 @@ Uma <a href="/estudo/conceitos/relacao.html">Relação</a> homogênea \({\le} \s
 </p>
 </div>
 </div>
-<div id="outline-container-org2cd822f" class="outline-2">
-<h2 id="org2cd822f">Elementos Distintos e Limites em um Poset \((P, \le)\)</h2>
-<div class="outline-text-2" id="text-org2cd822f">
+<div id="outline-container-org0c3da32" class="outline-2">
+<h2 id="org0c3da32">Elementos Distintos e Limites em um Poset \((P, \le)\)</h2>
+<div class="outline-text-2" id="text-org0c3da32">
 <p>
 Seja \(S \subseteq P\) um subconjunto e \(m \in P\):
 </p>
@@ -104,17 +104,17 @@ Seja \(S \subseteq P\) um subconjunto e \(m \in P\):
 </ul>
 </div>
 </div>
-<div id="outline-container-orgffa93a2" class="outline-2">
-<h2 id="orgffa93a2">Reticulados (Lattices)</h2>
-<div class="outline-text-2" id="text-orgffa93a2">
+<div id="outline-container-org2aa0886" class="outline-2">
+<h2 id="org2aa0886">Reticulados (Lattices)</h2>
+<div class="outline-text-2" id="text-org2aa0886">
 <p>
 Um poset \((L, \le)\) é um <b><b>reticulado</b></b> se todo par de elementos \(\{a, b\} \subseteq L\) admite um supremo \(a \vee b = \sup\{a, b\}\) (<b>join</b>) e um ínfimo \(a \wedge b = \inf\{a, b\}\) (<b>meet</b>).
 </p>
 </div>
 </div>
-<div id="outline-container-orgdfcd944" class="outline-2">
-<h2 id="orgdfcd944">Teorema Elementar (Unicidade do Supremo e Caracterização Algébrica)</h2>
-<div class="outline-text-2" id="text-orgdfcd944">
+<div id="outline-container-org95b8899" class="outline-2">
+<h2 id="org95b8899">Teorema Elementar (Unicidade do Supremo e Caracterização Algébrica)</h2>
+<div class="outline-text-2" id="text-org95b8899">
 <p>
 <b>Proposição.</b> Em um poset \((P, \le)\):
 </p>
@@ -132,18 +132,18 @@ Um poset \((L, \le)\) é um <b><b>reticulado</b></b> se todo par de elementos \(
 </ol>
 </div>
 </div>
-<div id="outline-container-org2ad55eb" class="outline-2">
-<h2 id="org2ad55eb">Papel na Álgebra de Lang</h2>
-<div class="outline-text-2" id="text-org2ad55eb">
+<div id="outline-container-org59450f8" class="outline-2">
+<h2 id="org59450f8">Papel na Álgebra de Lang</h2>
+<div class="outline-text-2" id="text-org59450f8">
 <ul class="org-ul">
 <li><b><b>Reticulado de Subestruturas:</b></b> Os subgrupos de um grupo \(G\), os ideais de um anel \(R\) e os subcorpos intermediários de uma extensão \(E/F\) (Teorema Fundamental de Galois) formam reticulados completos sob inclusão \(\subseteq\).</li>
 <li><b><b>Lema de Zorn (Cap. I / Apêndice):</b></b> Se toda cadeia em um poset não-vazio \(P\) tem cota superior, então \(P\) possui ao menos um elemento maximal — princípio utilizado por Lang para provar que todo anel comutativo com unidade possui um ideal maximal e que todo espaço vetorial possui base.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org00888cb" class="outline-2">
-<h2 id="org00888cb">Realizações Computacionais e Formais</h2>
-<div class="outline-text-2" id="text-org00888cb">
+<div id="outline-container-org930bd5b" class="outline-2">
+<h2 id="org930bd5b">Realizações Computacionais e Formais</h2>
+<div class="outline-text-2" id="text-org930bd5b">
 <ul class="org-ul">
 <li>Especificação equacional em Maude: <a href="/estudo/conceitos/relacoes-de-ordem-em-maude.html">Relações de Ordem em Maude</a></li>
 <li>Formalização dependente e provas em Lean 4: <a href="/estudo/conceitos/relacoes-de-ordem-em-lean-4.html">Relações de Ordem em Lean 4</a></li>
@@ -151,10 +151,11 @@ Um poset \((L, \le)\) é um <b><b>reticulado</b></b> se todo par de elementos \(
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd21b36f" class="outline-2">
-<h2 id="orgd21b36f">Citada em</h2>
-<div class="outline-text-2" id="text-orgd21b36f">
+<div id="outline-container-org9f9bd6d" class="outline-2">
+<h2 id="org9f9bd6d">Citada em</h2>
+<div class="outline-text-2" id="text-org9f9bd6d">
 <ul class="backlinks">
+<li><a href="/estudo/conceitos/conjunto.html">Conjunto</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-ordem-em-lean-4.html">Relações de Ordem em Lean 4</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-ordem-em-maude.html">Relações de Ordem em Maude</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-ordem-em-rust.html">Relações de Ordem em Rust</a></li>

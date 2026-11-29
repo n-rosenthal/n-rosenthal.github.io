@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-2) Conjunto Vazio</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição de conjunto vazio, unicidade por extensionalidade e vacuidade da inclusão" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-2) Conjunto Vazio">
+<meta property="og:description" content="Definição de conjunto vazio, unicidade por extensionalidade e vacuidade da inclusão">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/definition-1-empty-set.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-2) Conjunto Vazio</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--empty-set-1-ext" class="semantic-block definition definition">
+<p>
+O <b>conjunto vazio</b>, denotado por \( \emptyset \) (ou \( \{\} \)), é o único <a href="/estudo/conceitos/definition-1-set.html">conjunto</a> que não possui nenhum elemento.
+Pelo princípio da extensionalidade, existe um único conjunto vazio, e ele é subconjunto de qualquer conjunto \( A \) (\( \emptyset \subseteq A \)).
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--empty-set-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Definição:} &\quad \emptyset : \mathbf{Set} \quad \text{tal que } \forall x,\; x \notin \emptyset \\
+\text{Compreensão:} &\quad \emptyset := \{ x \in A \mid x \neq x \} \\
+\text{Unicidade:} &\quad (\forall x,\; x \notin E) \implies E = \emptyset \\
+\text{Elemento Inicial:} &\quad \forall A : \mathbf{Set},\; \emptyset \subseteq A \quad (\text{por vacuidade})
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--empty-set-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/EmptySet1.lean
+import StrangeAlgebras.Definitions.Set1
+</p>
+
+<p>
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+namespace Set
+</p>
+
+<p>
+<i>&#x2013; O conjunto vazio `∅` sobre um universo α, definido pelo predicado falso `False` -</i>
+def empty {α : Type u} : Set α where
+  mem _ := False
+</p>
+
+<p>
+notation "∅ₛ" =&gt; empty
+</p>
+
+<p>
+<i>&#x2013; Nenhum elemento pertence ao conjunto vazio: `∀ x, x ∉ ∅` -</i>
+theorem not<sub>mem</sub><sub>empty</sub> {α : Type u} (x : α) : x ∉ₛ (∅ₛ : Set α) :=
+  fun h =&gt; h
+</p>
+
+<p>
+<i>&#x2013; Unicidade do conjunto vazio: todo conjunto sem elementos é igual a `∅` -</i>
+theorem empty<sub>unique</sub> {α : Type u} (E : Set α) (h : ∀ x : α, x ∉ₛ E) :
+    E = (∅ₛ : Set α) := by
+  apply ext
+  intro x
+  constructor
+  · intro hx
+    exact False.elim (h x hx)
+  · intro hx
+    exact False.elim hx
+</p>
+
+<p>
+<i>&#x2013; O conjunto vazio é subconjunto de qualquer conjunto A: `∅ ⊆ A` -</i>
+theorem empty<sub>subset</sub> {α : Type u} (A : Set α) : (∅ₛ : Set α) ⊆ₛ A :=
+  fun _ hx =&gt; False.elim hx
+</p>
+
+<p>
+end Set
+end StrangeAlgebras.Definitions
+</p>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

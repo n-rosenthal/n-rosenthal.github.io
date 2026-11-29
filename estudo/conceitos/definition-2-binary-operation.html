@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-5) Operação Binária</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição de lei de composição interna, associatividade, comutatividade, elemento neutro e inversos" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-5) Operação Binária">
+<meta property="og:description" content="Definição de lei de composição interna, associatividade, comutatividade, elemento neutro e inversos">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/definition-2-binary-operation.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-5) Operação Binária</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+<li><a href="#org78c09a3">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--binary-operation-1-ext" class="semantic-block definition definition">
+<p>
+Seja \( S \) um <a href="/estudo/conceitos/definition-1-set.html">conjunto</a> qualquer.
+Uma <b>operação binária</b> (ou <b>lei de composição interna</b>) sobre \( S \) é uma <a href="/estudo/conceitos/definition-1-function-application.html">função</a> \( \star : S \times S \to S \) definida no <a href="/estudo/conceitos/definition-1-cartesian-product.html">produto cartesiano</a> \( S \times S \) com valores em \( S \).
+Um <a href="/estudo/conceitos/definition-1-subset.html">subconjunto</a> \( H \subseteq S \) é dito <b>fechado</b> sob \( \star \) se \( a \star b \in H \) para quaisquer \( a, b \in H \).
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--binary-operation-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Assinatura:} &\quad \star : S \times S \to S, \quad (a, b) \mapsto a \star b \\
+\text{Associatividade:} &\quad \forall a, b, c \in S,\quad (a \star b) \star c = a \star (b \star c) \\
+\text{Comutatividade:} &\quad \forall a, b \in S,\quad a \star b = b \star a \\
+\text{Elemento Neutro:} &\quad \exists e \in S,\; \forall a \in S,\quad e \star a = a \;\land\; a \star e = a \\
+\text{Elemento Inverso:} &\quad \forall a \in S,\; \exists a^{-1} \in S,\quad a \star a^{-1} = e \;\land\; a^{-1} \star a = e \\
+\text{Unicidade do Neutro:} &\quad (e_1 \text{ neutro } \land e_2 \text{ neutro}) \implies e_1 = e_2
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--binary-operation-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/BinaryOperation1.lean
+import StrangeAlgebras.Definitions.Set1
+import StrangeAlgebras.Definitions.Subset1
+import StrangeAlgebras.Definitions.CartesianProduct1
+import StrangeAlgebras.Definitions.Function1
+</p>
+
+<p>
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+<i>&#x2013; Operação binária interna sobre um tipo α: α × α → α -</i>
+abbrev BinaryOp (α : Type u) := α × α → α
+</p>
+
+<p>
+namespace BinaryOp
+</p>
+
+<p>
+<i>&#x2013; Fechamento de um subconjunto H ⊆ α sob a operação binária `op` -</i>
+def IsClosedUnder {α : Type u} (H : Set α) (op : BinaryOp α) : Prop :=
+  ∀ {a b : α}, a ∈ₛ H → b ∈ₛ H → op (a, b) ∈ₛ H
+</p>
+
+<p>
+<i>&#x2013; Propriedades estruturais de operações binárias -</i>
+def IsAssociative {α : Type u} (op : BinaryOp α) : Prop :=
+  ∀ a b c : α, op (op (a, b), c) = op (a, op (b, c))
+</p>
+
+<p>
+def IsCommutative {α : Type u} (op : BinaryOp α) : Prop :=
+  ∀ a b : α, op (a, b) = op (b, a)
+</p>
+
+<p>
+def IsIdentity {α : Type u} (op : BinaryOp α) (e : α) : Prop :=
+  ∀ a : α, op (e, a) = a ∧ op (a, e) = a
+</p>
+
+<p>
+def IsInverseOf {α : Type u} (op : BinaryOp α) (e a inv : α) : Prop :=
+  op (a, inv) = e ∧ op (inv, a) = e
+</p>
+
+<p>
+<i>&#x2013; Teorema: Unicidade do elemento neutro -</i>
+theorem identity<sub>unique</sub> {α : Type u} {op : BinaryOp α} {e₁ e₂ : α}
+    (h₁ : IsIdentity op e₁) (h₂ : IsIdentity op e₂) : e₁ = e₂ := by
+  calc e₁ = op (e₁, e₂) := (h₂ e₁).1.symm
+       _  = e₂          := (h₁ e₂).2
+</p>
+
+<p>
+<i>&#x2013; Teorema: Unicidade do inverso em operações associativas -</i>
+theorem inverse<sub>unique</sub> {α : Type u} {op : BinaryOp α} {e a b c : α}
+    (h<sub>assoc</sub> : IsAssociative op)
+    (h<sub>id</sub>    : IsIdentity op e)
+    (hb      : IsInverseOf op e a b)
+    (hc      : IsInverseOf op e a c) : b = c := by
+  calc b = op (b, e)           := (h<sub>id</sub> b).2.symm
+       _ = op (b, op (a, c))   := by rw [hc.1]
+       _ = op (op (b, a), c)   := (h<sub>assoc</sub> b a c).symm
+       _ = op (e, c)           := by rw [hb.2]
+       _ = c                   := (h<sub>id</sub> c).1
+</p>
+
+<p>
+end BinaryOp
+end StrangeAlgebras.Definitions
+</p>
+</div>
+</div>
+<div id="outline-container-org78c09a3" class="outline-2">
+<h2 id="org78c09a3">Citada em</h2>
+<div class="outline-text-2" id="text-org78c09a3">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/defition-1-group.html">(definition-1) Grupo</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

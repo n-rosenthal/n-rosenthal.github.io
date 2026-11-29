@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-29 Sun 23:42 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Magmas e Semigrupos em Lean 4</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Formalização das type classes Magma e Semigroup em Lean 4, semigrupo oposto, semigrupo livre (NonEmptyList) e prova de associatividade generalizada." />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Magmas e Semigrupos em Lean 4">
+<meta property="og:description" content="Formalização das type classes Magma e Semigroup em Lean 4, semigrupo oposto, semigrupo livre (NonEmptyList) e prova de associatividade generalizada.">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>1 min de leitura</span><span>criada em 2026-11-27</span><span>atualizada em 2026-11-28</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Magmas e Semigrupos em Lean 4</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgbcfad31">Visão Geral</a></li>
+<li><a href="#orgf3b384f">Formalização e Provas em Lean 4</a></li>
+<li><a href="#org653ede8">Conexões</a></li>
+<li><a href="#org3055406">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgbcfad31" class="outline-2">
+<h2 id="orgbcfad31">Visão Geral</h2>
+<div class="outline-text-2" id="text-orgbcfad31">
+<p>
+No Lean 4, formalizamos <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a> por meio de uma hierarquia de <b>type classes</b> onde `Semigroup` estende `Magma` exigindo uma prova do campo `op<sub>assoc</sub>`. Provamos que o <b><b>semigrupo oposto</b></b> \(S^{\mathrm{op}}\) preserva a associatividade e formalizamos o <b><b>semigrupo livre</b></b> sobre um alfabeto \(\Sigma\) usando listas não-vazias (`NonEmptyList`).
+</p>
+</div>
+</div>
+<div id="outline-container-orgf3b384f" class="outline-2">
+<h2 id="orgf3b384f">Formalização e Provas em Lean 4</h2>
+<div class="outline-text-2" id="text-orgf3b384f">
+<div class="org-src-container">
+<pre class="src src-lean4">namespace StrangeAlgebras.Concepts
+
+/-- Magma: conjunto α equipado com uma operação binária interna `op` -/
+class Magma (α : Type u) where
+  op : α → α → α
+
+infixl:70 " ⋆ " =&gt; Magma.op
+
+/-- Semigrupo (Lang, Cap. I, §1): Magma cuja operação é associativa -/
+class Semigroup (α : Type u) extends Magma α where
+  op_assoc : ∀ a b c : α, (a ⋆ b) ⋆ c = a ⋆ (b ⋆ c)
+
+section SemigroupConstructions
+variable {α : Type u} [Semigroup α]
+
+/-- Teorema 1 (Reassociação de 4 fatores): exemplo direto da associatividade generalizada -/
+theorem op_assoc4 (a b c d : α) : ((a ⋆ b) ⋆ c) ⋆ d = a ⋆ (b ⋆ (c ⋆ d)) := by
+  calc ((a ⋆ b) ⋆ c) ⋆ d
+    _ = (a ⋆ (b ⋆ c)) ⋆ d := by rw [Semigroup.op_assoc]
+    _ = a ⋆ ((b ⋆ c) ⋆ d) := by rw [Semigroup.op_assoc]
+    _ = a ⋆ (b ⋆ (c ⋆ d)) := by rw [Semigroup.op_assoc]
+
+/-- Semigrupo Oposto Sᵒᵖ (wrapper de tipo para evitar sobreposição de instâncias) -/
+structure Opposite (α : Type u) where
+  val : α
+
+instance : Magma (Opposite α) where
+  op x y := ⟨y.val ⋆ x.val⟩
+
+/-- Teorema 2: O semigrupo oposto Sᵒᵖ de um semigrupo S também é um semigrupo -/
+instance : Semigroup (Opposite α) where
+  op_assoc x y z := by
+    dsimp [Magma.op]
+    rw [Semigroup.op_assoc]
+
+/-- Semigrupo Livre Σ⁺: listas não-vazias sobre um alfabeto Σ -/
+inductive NonEmptyList (Σ : Type u) where
+  | single : Σ → NonEmptyList Σ
+  | cons   : Σ → NonEmptyList Σ → NonEmptyList Σ
+
+def NonEmptyList.append {Σ : Type u} : NonEmptyList Σ → NonEmptyList Σ → NonEmptyList Σ
+  | .single x, ys   =&gt; .cons x ys
+  | .cons x xs, ys  =&gt; .cons x (xs.append ys)
+
+instance {Σ : Type u} : Magma (NonEmptyList Σ) where
+  op := NonEmptyList.append
+
+/-- Teorema 3: A concatenação de listas não-vazias satisfaz a associatividade (Semigrupo Livre) -/
+theorem NonEmptyList.append_assoc {Σ : Type u} (xs ys zs : NonEmptyList Σ) :
+    (xs.append ys).append zs = xs.append (ys.append zs) := by
+  induction xs with
+  | single x =&gt; rfl
+  | cons x xs ih =&gt;
+    simp [NonEmptyList.append, ih]
+
+instance {Σ : Type u} : Semigroup (NonEmptyList Σ) where
+  op_assoc := NonEmptyList.append_assoc
+
+end SemigroupConstructions
+end StrangeAlgebras.Concepts
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-org653ede8" class="outline-2">
+<h2 id="org653ede8">Conexões</h2>
+<div class="outline-text-2" id="text-org653ede8">
+<ul class="org-ul">
+<li>Definição matemática abstrata: <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a></li>
+<li>Especificação equacional em Maude: <a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
+<li>Implementação computacional em Rust: <a href="/estudo/conceitos/magmas-e-semigrupos-em-rust.html">Magmas e Semigrupos em Rust</a></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3055406" class="outline-2">
+<h2 id="org3055406">Citada em</h2>
+<div class="outline-text-2" id="text-org3055406">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
+<li><a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
+<li><a href="/estudo/conceitos/magmas-e-semigrupos-em-rust.html">Magmas e Semigrupos em Rust</a></li>
+<li><a href="/estudo/conceitos/operacao-binaria.html">Operação Binária</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="lean"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="semigroup-theory"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="formal-specification"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>
