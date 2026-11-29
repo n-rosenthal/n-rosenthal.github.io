@@ -62,6 +62,13 @@
     <summary>Definição de conjunto, relação de pertinência, extensionalidade e subconjuntos</summary>
   </entry>
   <entry>
+    <title>(definition-5) Subconjunto fechado sob uma operação binária</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset-closed-under-a-binary-relation.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset-closed-under-a-binary-relation.html</id>
+    <updated>2026-11-28T00:00:00Z</updated>
+    <summary>Definição de subconjunto fechado sob uma operação binária qualquer</summary>
+  </entry>
+  <entry>
     <title>(definition-3) Subconjunto</title>
     <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset.html"/>
     <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset.html</id>
@@ -207,12 +214,5 @@
     <id>https://n-rosenthal.github.io/estudo/conceitos/relacoes-em-lean-4.html</id>
     <updated>2026-11-27T00:00:00Z</updated>
     <summary>Formalização de relações binárias como predicados binários (A → B → Prop) em Lean 4 e provas de suas propriedades estruturais.</summary>
-  </entry>
-  <entry>
-    <title>Relações em Maude</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/relacoes-em-maude.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/relacoes-em-maude.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Especificação algébrica de relações binárias finitas como conjuntos de pares ordenados em Maude.</summary>
   </entry>
 </feed>

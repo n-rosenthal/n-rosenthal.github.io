@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Ordem em Lean 4</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Relações de Ordem em Lean 4">
 <meta property="og:description" content="Formalização de Preorder, PartialOrder, LinearOrder e Lattice em Lean 4, com provas da unicidade de supremos e equivalência ordem-reticulado.">
@@ -60,24 +62,24 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5bb139a">Visão Geral</a></li>
-<li><a href="#org5e2ce78">Formalização e Provas em Lean 4</a></li>
-<li><a href="#orgb13106e">Conexões</a></li>
-<li><a href="#orga677241">Citada em</a></li>
+<li><a href="#orgb1bbf46">Visão Geral</a></li>
+<li><a href="#org264b21f">Formalização e Provas em Lean 4</a></li>
+<li><a href="#orge32ad07">Conexões</a></li>
+<li><a href="#orgd7d0ab3">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org5bb139a" class="outline-2">
-<h2 id="org5bb139a">Visão Geral</h2>
-<div class="outline-text-2" id="text-org5bb139a">
+<div id="outline-container-orgb1bbf46" class="outline-2">
+<h2 id="orgb1bbf46">Visão Geral</h2>
+<div class="outline-text-2" id="text-orgb1bbf46">
 <p>
 No Lean 4, formalizamos a hierarquia de <a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a> utilizando <b>type classes</b> estendidas a partir das propriedades de <a href="/estudo/conceitos/relacoes-em-lean-4.html">Relações em Lean 4</a>. Provamos a <b><b>unicidade do supremo</b></b>, a <b><b>dualidade de ordem</b></b> (se \((P, \le)\) é um poset, então \((P, \ge)\) também é um poset) e a <b><b>caracterização algébrica da ordem</b></b> em um reticulado (\(a \le b \iff a \wedge b = a\)).
 </p>
 </div>
 </div>
-<div id="outline-container-org5e2ce78" class="outline-2">
-<h2 id="org5e2ce78">Formalização e Provas em Lean 4</h2>
-<div class="outline-text-2" id="text-org5e2ce78">
+<div id="outline-container-org264b21f" class="outline-2">
+<h2 id="org264b21f">Formalização e Provas em Lean 4</h2>
+<div class="outline-text-2" id="text-org264b21f">
 <div class="org-src-container">
 <pre class="src src-lean4">import StrangeAlgebras.Relation
 
@@ -159,9 +161,9 @@ end StrangeAlgebras.Concepts
 </div>
 </div>
 </div>
-<div id="outline-container-orgb13106e" class="outline-2">
-<h2 id="orgb13106e">Conexões</h2>
-<div class="outline-text-2" id="text-orgb13106e">
+<div id="outline-container-orge32ad07" class="outline-2">
+<h2 id="orge32ad07">Conexões</h2>
+<div class="outline-text-2" id="text-orge32ad07">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
 <li>Base relacional em Lean 4: <a href="/estudo/conceitos/relacoes-em-lean-4.html">Relações em Lean 4</a></li>
@@ -170,9 +172,9 @@ end StrangeAlgebras.Concepts
 </ul>
 </div>
 </div>
-<div id="outline-container-orga677241" class="outline-2">
-<h2 id="orga677241">Citada em</h2>
-<div class="outline-text-2" id="text-orga677241">
+<div id="outline-container-orgd7d0ab3" class="outline-2">
+<h2 id="orgd7d0ab3">Citada em</h2>
+<div class="outline-text-2" id="text-orgd7d0ab3">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-ordem-em-maude.html">Relações de Ordem em Maude</a></li>

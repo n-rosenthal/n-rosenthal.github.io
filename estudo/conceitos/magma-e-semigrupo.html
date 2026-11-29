@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Magma e Semigrupo</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Magma e Semigrupo">
 <meta property="og:description" content="Definição formal de magma e semigrupo, associatividade generalizada, elementos idempotentes, semigrupo livre e semigrupo oposto.">
@@ -60,17 +62,17 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org33fc8ca">Definição Formal</a></li>
-<li><a href="#org0c360db">Subestruturas e Construções Fundamentais</a></li>
-<li><a href="#orga868c93">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</a></li>
-<li><a href="#org6f664ce">Realizações Computacionais e Formais</a></li>
-<li><a href="#orgd5b0f5e">Citada em</a></li>
+<li><a href="#orgedf6399">Definição Formal</a></li>
+<li><a href="#org2a2d9b4">Subestruturas e Construções Fundamentais</a></li>
+<li><a href="#org8c0dd8d">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</a></li>
+<li><a href="#org4cb51a6">Realizações Computacionais e Formais</a></li>
+<li><a href="#orge4faf5b">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org33fc8ca" class="outline-2">
-<h2 id="org33fc8ca">Definição Formal</h2>
-<div class="outline-text-2" id="text-org33fc8ca">
+<div id="outline-container-orgedf6399" class="outline-2">
+<h2 id="orgedf6399">Definição Formal</h2>
+<div class="outline-text-2" id="text-orgedf6399">
 <p>
 Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de uma <a href="/estudo/conceitos/operacao-binaria.html">Operação Binária</a> interna \(\star : S \times S \to S\):
 </p>
@@ -81,9 +83,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ol>
 </div>
 </div>
-<div id="outline-container-org0c360db" class="outline-2">
-<h2 id="org0c360db">Subestruturas e Construções Fundamentais</h2>
-<div class="outline-text-2" id="text-org0c360db">
+<div id="outline-container-org2a2d9b4" class="outline-2">
+<h2 id="org2a2d9b4">Subestruturas e Construções Fundamentais</h2>
+<div class="outline-text-2" id="text-org2a2d9b4">
 <ul class="org-ul">
 <li><b>Subsemigrupo:</b> Um subconjunto \(T \subseteq S\) tal que \(\forall a, b \in T,\; a \star b \in T\) (fechado sob \(\star\); a associatividade é herdada de \(S\)).</li>
 <li><b>Semigrupo Oposto (\(S^{\mathrm{op}}\)):</b> Dado um semigrupo \((S, \star)\), definimos \((S, \star^{\mathrm{op}})\) por \(a \star^{\mathrm{op}} b := b \star a\).</li>
@@ -92,9 +94,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ul>
 </div>
 </div>
-<div id="outline-container-orga868c93" class="outline-2">
-<h2 id="orga868c93">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</h2>
-<div class="outline-text-2" id="text-orga868c93">
+<div id="outline-container-org8c0dd8d" class="outline-2">
+<h2 id="org8c0dd8d">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</h2>
+<div class="outline-text-2" id="text-org8c0dd8d">
 <p>
 <b>Teorema.</b> Seja \((S, \star)\) um semigrupo. Para qualquer sequência finita \(a_1, a_2, \dots, a_n \in S\) (\(n \ge 1\)), todas as parentizações possíveis da expressão \(a_1 \star a_2 \star \dots \star a_n\) produzem exatamente o mesmo elemento de \(S\).
 </p>
@@ -113,9 +115,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ul>
 </div>
 </div>
-<div id="outline-container-org6f664ce" class="outline-2">
-<h2 id="org6f664ce">Realizações Computacionais e Formais</h2>
-<div class="outline-text-2" id="text-org6f664ce">
+<div id="outline-container-org4cb51a6" class="outline-2">
+<h2 id="org4cb51a6">Realizações Computacionais e Formais</h2>
+<div class="outline-text-2" id="text-org4cb51a6">
 <ul class="org-ul">
 <li>Especificação equacional com atributo <code>[assoc]</code> em Maude: <a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
 <li>Formalização dependente e prova da associatividade em Lean 4: <a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
@@ -123,9 +125,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd5b0f5e" class="outline-2">
-<h2 id="orgd5b0f5e">Citada em</h2>
-<div class="outline-text-2" id="text-orgd5b0f5e">
+<div id="outline-container-orge4faf5b" class="outline-2">
+<h2 id="orge4faf5b">Citada em</h2>
+<div class="outline-text-2" id="text-orge4faf5b">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
 <li><a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>

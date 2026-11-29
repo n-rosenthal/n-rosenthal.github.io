@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Ordem em Rust</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Relações de Ordem em Rust">
 <meta property="og:description" content="Implementação computacional de Posets finitos, redução transitiva (Diagrama de Hasse), elementos extremos e verificação de Reticulados em Rust.">
@@ -60,16 +62,16 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd73f08f">Visão Geral</a></li>
-<li><a href="#orga13b93f">Implementação em Rust</a></li>
-<li><a href="#org8a4f50b">Conexões</a></li>
-<li><a href="#org838529c">Citada em</a></li>
+<li><a href="#org2f8bb14">Visão Geral</a></li>
+<li><a href="#org8c9d70a">Implementação em Rust</a></li>
+<li><a href="#orgbd25973">Conexões</a></li>
+<li><a href="#orgf0943fc">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgd73f08f" class="outline-2">
-<h2 id="orgd73f08f">Visão Geral</h2>
-<div class="outline-text-2" id="text-orgd73f08f">
+<div id="outline-container-org2f8bb14" class="outline-2">
+<h2 id="org2f8bb14">Visão Geral</h2>
+<div class="outline-text-2" id="text-org2f8bb14">
 <p>
 Para trabalhar computacionalmente com <a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a> sobre conjuntos finitos, construímos `Poset&lt;T&gt;` sobre <a href="/estudo/conceitos/relacoes-em-rust.html">Relações em Rust</a>. Além de validar os axiomas de ordem parcial (reflexividade, antissimetria e transitividade), implementamos:
 </p>
@@ -80,9 +82,9 @@ Para trabalhar computacionalmente com <a href="/estudo/conceitos/relacao-de-orde
 </ol>
 </div>
 </div>
-<div id="outline-container-orga13b93f" class="outline-2">
-<h2 id="orga13b93f">Implementação em Rust</h2>
-<div class="outline-text-2" id="text-orga13b93f">
+<div id="outline-container-org8c9d70a" class="outline-2">
+<h2 id="org8c9d70a">Implementação em Rust</h2>
+<div class="outline-text-2" id="text-org8c9d70a">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::BTreeSet;
 use crate::relation::Relation;
@@ -243,9 +245,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org8a4f50b" class="outline-2">
-<h2 id="org8a4f50b">Conexões</h2>
-<div class="outline-text-2" id="text-org8a4f50b">
+<div id="outline-container-orgbd25973" class="outline-2">
+<h2 id="orgbd25973">Conexões</h2>
+<div class="outline-text-2" id="text-orgbd25973">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
 <li>Base relacional em Rust: <a href="/estudo/conceitos/relacoes-em-rust.html">Relações em Rust</a></li>
@@ -254,9 +256,9 @@ mod tests {
 </ul>
 </div>
 </div>
-<div id="outline-container-org838529c" class="outline-2">
-<h2 id="org838529c">Citada em</h2>
-<div class="outline-text-2" id="text-org838529c">
+<div id="outline-container-orgf0943fc" class="outline-2">
+<h2 id="orgf0943fc">Citada em</h2>
+<div class="outline-text-2" id="text-orgf0943fc">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-ordem-em-lean-4.html">Relações de Ordem em Lean 4</a></li>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Álgebra Homológica: Complexos de Cadeias, Homologia Simplicial e Torção (Lean 4 + Rust)</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Álgebra Homológica: Complexos de Cadeias, Homologia Simplicial e Torção (Lean 4 + Rust)">
 <meta property="og:description" content="Formalização de complexos de cadeias e da inclusão im(∂_{n+1}) ⊆ ker(∂_n) em Lean 4 com provas em LaTeX, acompanhada da computação exata de grupos de homologia inteira H_k (números de Betti e torção) via Forma Normal de Smith em Rust.">
@@ -60,25 +62,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2bc0441">Visão Geral: Do Núcleo e Imagem à Homologia (Lang, Cap. XX, §1–§4)</a></li>
-<li><a href="#org18bb12f">Camada Formal em Lean 4 (<code>HomologicalAlgebra.lean</code>)</a>
+<li><a href="#orgf61b504">Visão Geral: Do Núcleo e Imagem à Homologia (Lang, Cap. XX, §1–§4)</a></li>
+<li><a href="#orgdd985c1">Camada Formal em Lean 4 (<code>HomologicalAlgebra.lean</code>)</a>
 <ul>
-<li><a href="#org4cc5103">Imagem, Complexos de Cadeias e a Inclusão \(B_n \subseteq Z_n\)</a>
+<li><a href="#org203ceaf">Imagem, Complexos de Cadeias e a Inclusão \(B_n \subseteq Z_n\)</a>
 <ul>
-<li><a href="#org6cf4355">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org8991471">Implementação e Provas em Lean 4</a></li>
+<li><a href="#org9d2456a">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org835b544">Implementação e Provas em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgbb0a6ba">Motor Computacional em Rust: Homologia Simplicial e Torção via SNF</a></li>
-<li><a href="#org297ff78">Mapa Completo da Arquitetura `StrangeAlgebras`</a></li>
+<li><a href="#org4ed4e8e">Motor Computacional em Rust: Homologia Simplicial e Torção via SNF</a></li>
+<li><a href="#org806901d">Mapa Completo da Arquitetura `StrangeAlgebras`</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org2bc0441" class="outline-2">
-<h2 id="org2bc0441">Visão Geral: Do Núcleo e Imagem à Homologia (Lang, Cap. XX, §1–§4)</h2>
-<div class="outline-text-2" id="text-org2bc0441">
+<div id="outline-container-orgf61b504" class="outline-2">
+<h2 id="orgf61b504">Visão Geral: Do Núcleo e Imagem à Homologia (Lang, Cap. XX, §1–§4)</h2>
+<div class="outline-text-2" id="text-orgf61b504">
 <p>
 Nos estudos anteriores, construímos a hierarquia algébrica completa do Lang até chegar aos <b><b>$R$-Módulos sobre PIDs</b></b> (Cap. III), <b><b>Forma Normal de Smith</b></b> e <b><b>Álgebra Exterior</b></b> (Cap. XIX). Agora unimos todas essas ferramentas no <b><b>Capítulo XX do Lang (Álgebra Homológica)</b></b>.
 </p>
@@ -105,17 +107,17 @@ Neste documento:
 </ol>
 </div>
 </div>
-<div id="outline-container-org18bb12f" class="outline-2">
-<h2 id="org18bb12f">Camada Formal em Lean 4 (<code>HomologicalAlgebra.lean</code>)</h2>
-<div class="outline-text-2" id="text-org18bb12f">
+<div id="outline-container-orgdd985c1" class="outline-2">
+<h2 id="orgdd985c1">Camada Formal em Lean 4 (<code>HomologicalAlgebra.lean</code>)</h2>
+<div class="outline-text-2" id="text-orgdd985c1">
 </div>
-<div id="outline-container-org4cc5103" class="outline-3">
-<h3 id="org4cc5103">Imagem, Complexos de Cadeias e a Inclusão \(B_n \subseteq Z_n\)</h3>
-<div class="outline-text-3" id="text-org4cc5103">
+<div id="outline-container-org203ceaf" class="outline-3">
+<h3 id="org203ceaf">Imagem, Complexos de Cadeias e a Inclusão \(B_n \subseteq Z_n\)</h3>
+<div class="outline-text-3" id="text-org203ceaf">
 </div>
-<div id="outline-container-org6cf4355" class="outline-4">
-<h4 id="org6cf4355">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org6cf4355">
+<div id="outline-container-org9d2456a" class="outline-4">
+<h4 id="org9d2456a">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org9d2456a">
 <p>
 <b>Teorema 1.1 (Inclusão dos Bordos nos Ciclos — Lang, Cap. XX, §1).</b> Seja \((C_\bullet, \partial_\bullet)\) um complexo de cadeias de $R$-módulos, isto é, \(\partial_n(\partial_{n+1}(x)) = 0\) para todo \(x \in C_{n+1}\). Então:
 </p>
@@ -135,9 +137,9 @@ donde \(y \in \ker(\partial_n)\). \(\blacksquare\)</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org8991471" class="outline-4">
-<h4 id="org8991471">Implementação e Provas em Lean 4</h4>
-<div class="outline-text-4" id="text-org8991471">
+<div id="outline-container-org835b544" class="outline-4">
+<h4 id="org835b544">Implementação e Provas em Lean 4</h4>
+<div class="outline-text-4" id="text-org835b544">
 <p>
 Reutilizamos `CommRing`, `AddCommGroup`, `Module`, `Submodule`, `LinearMap` e `ker` definidos em `Modules.lean`:
 </p>
@@ -216,9 +218,9 @@ end StrangeAlgebras.Homology
 </div>
 </div>
 </div>
-<div id="outline-container-orgbb0a6ba" class="outline-2">
-<h2 id="orgbb0a6ba">Motor Computacional em Rust: Homologia Simplicial e Torção via SNF</h2>
-<div class="outline-text-2" id="text-orgbb0a6ba">
+<div id="outline-container-org4ed4e8e" class="outline-2">
+<h2 id="org4ed4e8e">Motor Computacional em Rust: Homologia Simplicial e Torção via SNF</h2>
+<div class="outline-text-2" id="text-org4ed4e8e">
 <p>
 Para computar efetivamente \(H_k(X; \mathbb{Z}) = \ker \partial_k / \text{im }\partial_{k+1}\) de um complexo simplicial finito \(X\):
 </p>
@@ -444,9 +446,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org297ff78" class="outline-2">
-<h2 id="org297ff78">Mapa Completo da Arquitetura `StrangeAlgebras`</h2>
-<div class="outline-text-2" id="text-org297ff78">
+<div id="outline-container-org806901d" class="outline-2">
+<h2 id="org806901d">Mapa Completo da Arquitetura `StrangeAlgebras`</h2>
+<div class="outline-text-2" id="text-org806901d">
 <p>
 Com este décimo documento, fechamos um percurso vertical completo pela <b>Algebra</b> de Serge Lang, onde cada camada teórica no <b><b>Lean 4</b></b> alimenta diretamente uma estrutura de dados e algoritmo construtivo em <b><b>Rust</b></b>:
 </p>

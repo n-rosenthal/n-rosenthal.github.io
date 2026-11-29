@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Equivalência em Lean 4</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Relações de Equivalência em Lean 4">
 <meta property="og:description" content="Formalização de Equivalence, Setoid e do tipo quociente nativo (Quotient / Quot.lift) em Lean 4, com provas da igualdade de classes e propriedade universal.">
@@ -60,24 +62,24 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgab0e61d">Visão Geral</a></li>
-<li><a href="#orgdb296b3">Formalização e Provas em Lean 4</a></li>
-<li><a href="#org6b37bc7">Conexões</a></li>
-<li><a href="#orgea9b09b">Citada em</a></li>
+<li><a href="#orgba8fe1b">Visão Geral</a></li>
+<li><a href="#org836bbe9">Formalização e Provas em Lean 4</a></li>
+<li><a href="#org3111ba4">Conexões</a></li>
+<li><a href="#org62c1aed">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgab0e61d" class="outline-2">
-<h2 id="orgab0e61d">Visão Geral</h2>
-<div class="outline-text-2" id="text-orgab0e61d">
+<div id="outline-container-orgba8fe1b" class="outline-2">
+<h2 id="orgba8fe1b">Visão Geral</h2>
+<div class="outline-text-2" id="text-orgba8fe1b">
 <p>
 O núcleo do Lean 4 possui suporte nativo a tipos quocientes (<code>Quot</code> e <code>Quotient</code>), tornando a construção de <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a> uma operação primitiva do sistema de tipos. Aqui conectamos as definições de <a href="/estudo/conceitos/relacoes-em-lean-4.html">Relações em Lean 4</a> à estrutura <code>Equivalence</code>, provamos o <b><b>Teorema Fundamental das Classes de Equivalência</b></b> (\(a \sim b \iff [a] = [b]\)) e demonstramos o levantamento de funções (<code>Quotient.lift</code>) pela Propriedade Universal.
 </p>
 </div>
 </div>
-<div id="outline-container-orgdb296b3" class="outline-2">
-<h2 id="orgdb296b3">Formalização e Provas em Lean 4</h2>
-<div class="outline-text-2" id="text-orgdb296b3">
+<div id="outline-container-org836bbe9" class="outline-2">
+<h2 id="org836bbe9">Formalização e Provas em Lean 4</h2>
+<div class="outline-text-2" id="text-org836bbe9">
 <div class="org-src-container">
 <pre class="src src-lean4">import StrangeAlgebras.Relation
 
@@ -153,9 +155,9 @@ end StrangeAlgebras.Concepts
 </div>
 </div>
 </div>
-<div id="outline-container-org6b37bc7" class="outline-2">
-<h2 id="org6b37bc7">Conexões</h2>
-<div class="outline-text-2" id="text-org6b37bc7">
+<div id="outline-container-org3111ba4" class="outline-2">
+<h2 id="org3111ba4">Conexões</h2>
+<div class="outline-text-2" id="text-org3111ba4">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li>Base relacional em Lean 4: <a href="/estudo/conceitos/relacoes-em-lean-4.html">Relações em Lean 4</a></li>
@@ -164,9 +166,9 @@ end StrangeAlgebras.Concepts
 </ul>
 </div>
 </div>
-<div id="outline-container-orgea9b09b" class="outline-2">
-<h2 id="orgea9b09b">Citada em</h2>
-<div class="outline-text-2" id="text-orgea9b09b">
+<div id="outline-container-org62c1aed" class="outline-2">
+<h2 id="org62c1aed">Citada em</h2>
+<div class="outline-text-2" id="text-org62c1aed">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-maude.html">Relações de Equivalência em Maude</a></li>

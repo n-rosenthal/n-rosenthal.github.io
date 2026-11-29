@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações em Lean 4</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="Relações em Lean 4">
 <meta property="og:description" content="Formalização de relações binárias como predicados binários (A → B → Prop) em Lean 4 e provas de suas propriedades estruturais.">
@@ -60,24 +62,24 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org601df62">Visão Geral</a></li>
-<li><a href="#orga27befe">Formalização e Provas em Lean 4</a></li>
-<li><a href="#orgeec3c5f">Conexões</a></li>
-<li><a href="#org4bb2ad3">Citada em</a></li>
+<li><a href="#org91cd303">Visão Geral</a></li>
+<li><a href="#orgbd67bbb">Formalização e Provas em Lean 4</a></li>
+<li><a href="#org71aeb63">Conexões</a></li>
+<li><a href="#org89fb2d2">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org601df62" class="outline-2">
-<h2 id="org601df62">Visão Geral</h2>
-<div class="outline-text-2" id="text-org601df62">
+<div id="outline-container-org91cd303" class="outline-2">
+<h2 id="org91cd303">Visão Geral</h2>
+<div class="outline-text-2" id="text-org91cd303">
 <p>
 Na teoria dos tipos dependentes do Lean 4, a representação canônica do conceito de <a href="/estudo/conceitos/relacao.html">Relação</a> (\(R \subseteq A \times B\)) é a função característica proposicional <code>Rel A B := A → B → Prop</code>. Essa codificação evita manipular conjuntos de pares explicitamente e permite provar teoremas sobre conjuntos infinitos (como \(\mathbb{N}\) ou \(\mathbb{R}\)) diretamente por manipulação lógica.
 </p>
 </div>
 </div>
-<div id="outline-container-orga27befe" class="outline-2">
-<h2 id="orga27befe">Formalização e Provas em Lean 4</h2>
-<div class="outline-text-2" id="text-orga27befe">
+<div id="outline-container-orgbd67bbb" class="outline-2">
+<h2 id="orgbd67bbb">Formalização e Provas em Lean 4</h2>
+<div class="outline-text-2" id="text-orgbd67bbb">
 <div class="org-src-container">
 <pre class="src src-lean4">namespace StrangeAlgebras.Concepts
 
@@ -158,9 +160,9 @@ end StrangeAlgebras.Concepts
 </div>
 </div>
 </div>
-<div id="outline-container-orgeec3c5f" class="outline-2">
-<h2 id="orgeec3c5f">Conexões</h2>
-<div class="outline-text-2" id="text-orgeec3c5f">
+<div id="outline-container-org71aeb63" class="outline-2">
+<h2 id="org71aeb63">Conexões</h2>
+<div class="outline-text-2" id="text-org71aeb63">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao.html">Relação</a></li>
 <li>Especificação equacional executável: <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a></li>
@@ -168,9 +170,9 @@ end StrangeAlgebras.Concepts
 </ul>
 </div>
 </div>
-<div id="outline-container-org4bb2ad3" class="outline-2">
-<h2 id="org4bb2ad3">Citada em</h2>
-<div class="outline-text-2" id="text-org4bb2ad3">
+<div id="outline-container-org89fb2d2" class="outline-2">
+<h2 id="org89fb2d2">Citada em</h2>
+<div class="outline-text-2" id="text-org89fb2d2">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao.html">Relação</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-lean-4.html">Relações de Equivalência em Lean 4</a></li>

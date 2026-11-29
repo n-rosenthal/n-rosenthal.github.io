@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:42 -->
+<!-- 2026-11-29 Sun 23:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>(definition-5) Operação Binária</title>
@@ -12,6 +12,8 @@
 <link rel="stylesheet" href="/css/estudo.css">
 <link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
 <script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="(definition-5) Operação Binária">
 <meta property="og:description" content="Definição de lei de composição interna, associatividade, comutatividade, elemento neutro e inversos">
@@ -51,7 +53,7 @@
 </head>
 <body>
 <div id="preamble" class="status">
-<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-28</span></div>
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-29</span></div>
 </div>
 <div id="content" class="content">
 <header>
@@ -63,7 +65,7 @@
 <li><a href="#def-ext">Definição</a></li>
 <li><a href="#def-form">Formalização</a></li>
 <li><a href="#def-lean">Realização</a></li>
-<li><a href="#org78c09a3">Citada em</a></li>
+<li><a href="#orgf737cad">Citada em</a></li>
 </ul>
 </div>
 </nav>
@@ -74,16 +76,19 @@
 <p>
 Seja \( S \) um <a href="/estudo/conceitos/definition-1-set.html">conjunto</a> qualquer.
 Uma <b>operação binária</b> (ou <b>lei de composição interna</b>) sobre \( S \) é uma <a href="/estudo/conceitos/definition-1-function-application.html">função</a> \( \star : S \times S \to S \) definida no <a href="/estudo/conceitos/definition-1-cartesian-product.html">produto cartesiano</a> \( S \times S \) com valores em \( S \).
-Um <a href="/estudo/conceitos/definition-1-subset.html">subconjunto</a> \( H \subseteq S \) é dito <b>fechado</b> sob \( \star \) se \( a \star b \in H \) para quaisquer \( a, b \in H \).
 </p>
 
 </div>
+
+<ul class="org-ul">
+<li><a href="definition-1-subset-closed-under-a-binary-relation.html#ID-definition--algebra--subset-closed-under-binary-operation-1"> [subconjunto fechado sob relação binária] </a>: quando uma <b>operação binária</b> aplica-se a todos os elementos \( e \in H \) de um <a href="/estudo/conceitos/definition-1-subset.html">subconjunto</a>  \( H \subseteq S \), então dizemos que este subconjunto é <i>fechado sob</i> a relação binária.</li>
+</ul>
 </div>
 </div>
 <div id="outline-container-def-form" class="outline-2">
 <h2 id="def-form">Formalização</h2>
 <div class="outline-text-2" id="text-def-form">
-<div id="definition--algebra--binary-operation-1-form" class="semantic-block formalization formalization">
+<div id="definition--algebra--binary-operation-2-form" class="semantic-block formalization formalization">
 \begin{aligned}
 \text{Assinatura:} &\quad \star : S \times S \to S, \quad (a, b) \mapsto a \star b \\
 \text{Associatividade:} &\quad \forall a, b, c \in S,\quad (a \star b) \star c = a \star (b \star c) \\
@@ -99,7 +104,7 @@ Um <a href="/estudo/conceitos/definition-1-subset.html">subconjunto</a> \( H \su
 <div id="outline-container-def-lean" class="outline-2">
 <h2 id="def-lean">Realização</h2>
 <div class="outline-text-2" id="text-def-lean">
-<p id="definition--algebra--binary-operation-1-lean">
+<p id="definition--algebra--binary-operation-2-lean">
 #+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/BinaryOperation1.lean
 import StrangeAlgebras.Definitions.Set1
 import StrangeAlgebras.Definitions.Subset1
@@ -175,11 +180,11 @@ end StrangeAlgebras.Definitions
 </p>
 </div>
 </div>
-<div id="outline-container-org78c09a3" class="outline-2">
-<h2 id="org78c09a3">Citada em</h2>
-<div class="outline-text-2" id="text-org78c09a3">
+<div id="outline-container-orgf737cad" class="outline-2">
+<h2 id="orgf737cad">Citada em</h2>
+<div class="outline-text-2" id="text-orgf737cad">
 <ul class="backlinks">
-<li><a href="/estudo/conceitos/defition-1-group.html">(definition-1) Grupo</a></li>
+<li><a href="/estudo/conceitos/definition-1-subset-closed-under-a-binary-relation.html">(definition-5) Subconjunto fechado sob uma operação binária</a></li>
 </ul>
 
 <span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
