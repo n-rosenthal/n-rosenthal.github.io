@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:59 -->
+<!-- 2026-11-30 Mon 00:10 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Produtos, Morfismos e Conexões de Galois em Rust</title>
@@ -62,16 +62,16 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8219c54">Implementação</a>
+<li><a href="#orgbb77286">Implementação</a>
 <ul>
-<li><a href="#orgccecf8c">Importações</a></li>
-<li><a href="#orgce53ff9">Erros de Morfismo e Adjunção</a></li>
-<li><a href="#org09bfb73">Produto Cartesiano e Ordem Lexicográfica</a></li>
-<li><a href="#org28c3368">Morfismos Monótonos</a></li>
-<li><a href="#org6571839">Conexões de Galois (\( f \dashv g \))</a></li>
-<li><a href="#orgf4e68af">Representações</a>
+<li><a href="#org0330b30">Importações</a></li>
+<li><a href="#org9229642">Erros de Morfismo e Adjunção</a></li>
+<li><a href="#orge0d4070">Produto Cartesiano e Ordem Lexicográfica</a></li>
+<li><a href="#org767a5fb">Morfismos Monótonos</a></li>
+<li><a href="#orgf230688">Conexões de Galois (\( f \dashv g \))</a></li>
+<li><a href="#orgbbe6dbf">Representações</a>
 <ul>
-<li><a href="#orge15a985"><code>Display</code></a></li>
+<li><a href="#org46b6878"><code>Display</code></a></li>
 </ul>
 </li>
 </ul>
@@ -79,16 +79,16 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-org8219c54" class="outline-2">
-<h2 id="org8219c54">Implementação</h2>
-<div class="outline-text-2" id="text-org8219c54">
+<div id="outline-container-orgbb77286" class="outline-2">
+<h2 id="orgbb77286">Implementação</h2>
+<div class="outline-text-2" id="text-orgbb77286">
 <p>
 Este módulo completa a estrutura categórica de pré-ordens, definindo construções de produto (\( P \times Q \)), morfismos que preservam ordem e adjunções (conexões de Galois).
 </p>
 </div>
-<div id="outline-container-orgccecf8c" class="outline-3">
-<h3 id="orgccecf8c">Importações</h3>
-<div class="outline-text-3" id="text-orgccecf8c">
+<div id="outline-container-org0330b30" class="outline-3">
+<h3 id="org0330b30">Importações</h3>
+<div class="outline-text-3" id="text-org0330b30">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{HashMap, HashSet};
 use std::error::Error;
@@ -100,9 +100,9 @@ use crate::{Preorder, PreorderSet, Relation};
 </div>
 </div>
 </div>
-<div id="outline-container-orgce53ff9" class="outline-3">
-<h3 id="orgce53ff9">Erros de Morfismo e Adjunção</h3>
-<div class="outline-text-3" id="text-orgce53ff9">
+<div id="outline-container-org9229642" class="outline-3">
+<h3 id="org9229642">Erros de Morfismo e Adjunção</h3>
+<div class="outline-text-3" id="text-org9229642">
 <p>
 Ao construir morfismos finitos \( f: P \to Q \) e conexões de Galois \( f \dashv g \), as seguintes invariantes devem ser verificadas:
 </p>
@@ -157,9 +157,9 @@ impl Error for MorphismError {}
 </div>
 </div>
 </div>
-<div id="outline-container-org09bfb73" class="outline-3">
-<h3 id="org09bfb73">Produto Cartesiano e Ordem Lexicográfica</h3>
-<div class="outline-text-3" id="text-org09bfb73">
+<div id="outline-container-orge0d4070" class="outline-3">
+<h3 id="orge0d4070">Produto Cartesiano e Ordem Lexicográfica</h3>
+<div class="outline-text-3" id="text-orge0d4070">
 <p>
 Dadas duas pré-ordens \( (P, \preceq_P) \) e \( (Q, \preceq_Q) \), existem duas formas canônicas de estruturar o produto cartesiano \( P \times Q \):
 </p>
@@ -246,9 +246,9 @@ impl&lt;T: Eq + Hash + Clone&gt; PreorderSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org28c3368" class="outline-3">
-<h3 id="org28c3368">Morfismos Monótonos</h3>
-<div class="outline-text-3" id="text-org28c3368">
+<div id="outline-container-org767a5fb" class="outline-3">
+<h3 id="org767a5fb">Morfismos Monótonos</h3>
+<div class="outline-text-3" id="text-org767a5fb">
 <p>
 Vendo pré-ordens como categorias finas (onde há no máximo um morfismo \( x \to y \) sempre que \( x \preceq y \)), um <b>funtor</b> entre pré-ordens é exatamente uma <b>função monótona</b> \( f: P \to Q \):
 </p>
@@ -374,9 +374,9 @@ impl&lt;A: Eq + Hash + Clone, B: Eq + Hash + Clone&gt; MonotoneMap&lt;A, B&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org6571839" class="outline-3">
-<h3 id="org6571839">Conexões de Galois (\( f \dashv g \))</h3>
-<div class="outline-text-3" id="text-org6571839">
+<div id="outline-container-orgf230688" class="outline-3">
+<h3 id="orgf230688">Conexões de Galois (\( f \dashv g \))</h3>
+<div class="outline-text-3" id="text-orgf230688">
 <p>
 Uma <b>conexão de Galois</b> entre duas pré-ordens \( P \) e \( Q \) consiste em um par de morfismos monótonos \( f: P \to Q \) (adjunto à esquerda / inferior) e \( g: Q \to P \) (adjunto à direita / superior) tais que:
 </p>
@@ -486,13 +486,13 @@ impl&lt;A: Eq + Hash + Clone, B: Eq + Hash + Clone&gt; GaloisConnection&lt;A, B&
 </div>
 </div>
 </div>
-<div id="outline-container-orgf4e68af" class="outline-3">
-<h3 id="orgf4e68af">Representações</h3>
-<div class="outline-text-3" id="text-orgf4e68af">
+<div id="outline-container-orgbbe6dbf" class="outline-3">
+<h3 id="orgbbe6dbf">Representações</h3>
+<div class="outline-text-3" id="text-orgbbe6dbf">
 </div>
-<div id="outline-container-orge15a985" class="outline-4">
-<h4 id="orge15a985"><code>Display</code></h4>
-<div class="outline-text-4" id="text-orge15a985">
+<div id="outline-container-org46b6878" class="outline-4">
+<h4 id="org46b6878"><code>Display</code></h4>
+<div class="outline-text-4" id="text-org46b6878">
 <div class="org-src-container">
 <pre class="src src-rust">impl&lt;A: fmt::Display, B: fmt::Display&gt; fmt::Display for Product&lt;A, B&gt; {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {

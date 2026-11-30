@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:59 -->
+<!-- 2026-11-30 Mon 00:10 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Estendendo Truth-Values para Álgebras Booleanas e Anéis Booleanos em Lean 4</title>
@@ -62,53 +62,53 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8c1ec57">Extensão da Especificação em Maude: O Módulo <code>BOOLEAN</code></a></li>
-<li><a href="#org42c520d">Extensão <code>TruthValue</code> em Lean 4</a>
+<li><a href="#org4dc2862">Extensão da Especificação em Maude: O Módulo <code>BOOLEAN</code></a></li>
+<li><a href="#orga0860b6">Extensão <code>TruthValue</code> em Lean 4</a>
 <ul>
-<li><a href="#org9def84b">Importação e Operadores Derivados</a></li>
-<li><a href="#orga049577">Notação Mixfix Estendida</a></li>
+<li><a href="#orgd417dab">Importação e Operadores Derivados</a></li>
+<li><a href="#org9105b55">Notação Mixfix Estendida</a></li>
 </ul>
 </li>
-<li><a href="#org331916d">Teoremas Lógicos, Provas em LaTeX e Construção em Lean 4</a>
+<li><a href="#org87ecf0e">Teoremas Lógicos, Provas em LaTeX e Construção em Lean 4</a>
 <ul>
-<li><a href="#orge1b2f65">Metodologia de Prova: Reescrita Simbólica vs. Análise de Casos</a></li>
-<li><a href="#orgab99768">1. Caracterização da Implicação e Contraposição</a>
+<li><a href="#org287a6dc">Metodologia de Prova: Reescrita Simbólica vs. Análise de Casos</a></li>
+<li><a href="#org5d559d2">1. Caracterização da Implicação e Contraposição</a>
 <ul>
-<li><a href="#org732bee7">Prova Matemática (LaTeX)</a></li>
-<li><a href="#orgc5d9b2d">Implementação em Lean 4</a></li>
+<li><a href="#org852ac49">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org1cf9bce">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#orgf1b67c5">2. Propriedades da Equivalência (\(\Leftrightarrow\))</a>
+<li><a href="#orgb410b3c">2. Propriedades da Equivalência (\(\Leftrightarrow\))</a>
 <ul>
-<li><a href="#org1a11be8">Prova Matemática (LaTeX)</a></li>
-<li><a href="#orgb931db2">Implementação em Lean 4</a></li>
+<li><a href="#orgeaea467">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org0884ca4">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#orgec531e9">3. Estrutura de Grupo Abeliano e Anel Booleano (\(\oplus, \land\))</a>
+<li><a href="#orga49cd8e">3. Estrutura de Grupo Abeliano e Anel Booleano (\(\oplus, \land\))</a>
 <ul>
-<li><a href="#org97924ea">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org55da367">Implementação em Lean 4</a></li>
+<li><a href="#orga918b9c">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org0ef1633">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#org587b171">4. Leis de Absorção (Estrutura de Reticulado Distributivo)</a>
+<li><a href="#orgccc88c1">4. Leis de Absorção (Estrutura de Reticulado Distributivo)</a>
 <ul>
-<li><a href="#org0bb05bb">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org9a1b347">Implementação em Lean 4</a></li>
+<li><a href="#org34a889e">Prova Matemática (LaTeX)</a></li>
+<li><a href="#orga09845d">Implementação em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org6043ea6">Integrando com a Hierarquia Algébrica (<code>StrangeAlgebras</code>)</a>
+<li><a href="#org2c9b872">Integrando com a Hierarquia Algébrica (<code>StrangeAlgebras</code>)</a>
 <ul>
-<li><a href="#org258d6d2">Compilação Conjunta via Org-Babel</a></li>
+<li><a href="#org5a430a0">Compilação Conjunta via Org-Babel</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org8c1ec57" class="outline-2">
-<h2 id="org8c1ec57">Extensão da Especificação em Maude: O Módulo <code>BOOLEAN</code></h2>
-<div class="outline-text-2" id="text-org8c1ec57">
+<div id="outline-container-org4dc2862" class="outline-2">
+<h2 id="org4dc2862">Extensão da Especificação em Maude: O Módulo <code>BOOLEAN</code></h2>
+<div class="outline-text-2" id="text-org4dc2862">
 <p>
 Na especificação algébrica em Maude (Clavel et al., <i>All About Maude</i>), o módulo funcional <code>BOOLEAN</code> importa (<code>protecting</code>) o módulo básico <code>TRUTH-VALUES</code> e introduz conectivos derivados — implicação (<code>_implies_</code>), equivalência (<code>_iff_</code>) e disjunção exclusiva (<code>_xor_</code>) — definidos por equações redutoras sobre os construtores <code>true</code> e <code>false</code>.
 </p>
@@ -141,16 +141,16 @@ endfm
 </div>
 </div>
 </div>
-<div id="outline-container-org42c520d" class="outline-2">
-<h2 id="org42c520d">Extensão <code>TruthValue</code> em Lean 4</h2>
-<div class="outline-text-2" id="text-org42c520d">
+<div id="outline-container-orga0860b6" class="outline-2">
+<h2 id="orga0860b6">Extensão <code>TruthValue</code> em Lean 4</h2>
+<div class="outline-text-2" id="text-orga0860b6">
 <p>
 No Lean 4, estendemos o módulo anterior importando <code>TruthValues</code> (ou definindo os novos operadores diretamente no <i>namespace</i> <code>TruthValue</code>). Além de reproduzir as equações do Maude, estabelecemos a ponte com a Álgebra Abstrata (Lang, Capítulos I e II): provamos que \((\mathsf{TruthValue}, \oplus, \land, \mathsf{f}, \mathsf{t})\) forma um <b><b>Anel Booleano</b></b> (um anel comutativo com unidade onde todo elemento é idempotente: \(x^2 = x\)).
 </p>
 </div>
-<div id="outline-container-org9def84b" class="outline-3">
-<h3 id="org9def84b">Importação e Operadores Derivados</h3>
-<div class="outline-text-3" id="text-org9def84b">
+<div id="outline-container-orgd417dab" class="outline-3">
+<h3 id="orgd417dab">Importação e Operadores Derivados</h3>
+<div class="outline-text-3" id="text-orgd417dab">
 <div class="org-src-container">
 <pre class="src src-lean4">import TruthValues
 
@@ -174,9 +174,9 @@ def xor : TruthValue → TruthValue → TruthValue
 </div>
 </div>
 </div>
-<div id="outline-container-orga049577" class="outline-3">
-<h3 id="orga049577">Notação Mixfix Estendida</h3>
-<div class="outline-text-3" id="text-orga049577">
+<div id="outline-container-org9105b55" class="outline-3">
+<h3 id="org9105b55">Notação Mixfix Estendida</h3>
+<div class="outline-text-3" id="text-org9105b55">
 <p>
 Atribuímos precedências compatíveis com a hierarquia lógica padrão: negação (<code>75</code>) \(>\) conjunção (<code>35</code>) \(>\) disjunção/XOR (<code>30</code>) \(>\) implicação (<code>25</code>, associativa à direita) \(>\) equivalência (<code>20</code>).
 </p>
@@ -190,13 +190,13 @@ scoped infixl:30 " ⊕ " =&gt; xor
 </div>
 </div>
 </div>
-<div id="outline-container-org331916d" class="outline-2">
-<h2 id="org331916d">Teoremas Lógicos, Provas em LaTeX e Construção em Lean 4</h2>
-<div class="outline-text-2" id="text-org331916d">
+<div id="outline-container-org87ecf0e" class="outline-2">
+<h2 id="org87ecf0e">Teoremas Lógicos, Provas em LaTeX e Construção em Lean 4</h2>
+<div class="outline-text-2" id="text-org87ecf0e">
 </div>
-<div id="outline-container-orge1b2f65" class="outline-3">
-<h3 id="orge1b2f65">Metodologia de Prova: Reescrita Simbólica vs. Análise de Casos</h3>
-<div class="outline-text-3" id="text-orge1b2f65">
+<div id="outline-container-org287a6dc" class="outline-3">
+<h3 id="org287a6dc">Metodologia de Prova: Reescrita Simbólica vs. Análise de Casos</h3>
+<div class="outline-text-3" id="text-org287a6dc">
 <p>
 Neste módulo avançado, combinamos duas técnicas complementares no Lean 4:
 </p>
@@ -210,13 +210,13 @@ Neste módulo avançado, combinamos duas técnicas complementares no Lean 4:
 </p>
 </div>
 </div>
-<div id="outline-container-orgab99768" class="outline-3">
-<h3 id="orgab99768">1. Caracterização da Implicação e Contraposição</h3>
-<div class="outline-text-3" id="text-orgab99768">
+<div id="outline-container-org5d559d2" class="outline-3">
+<h3 id="org5d559d2">1. Caracterização da Implicação e Contraposição</h3>
+<div class="outline-text-3" id="text-org5d559d2">
 </div>
-<div id="outline-container-org732bee7" class="outline-4">
-<h4 id="org732bee7">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org732bee7">
+<div id="outline-container-org852ac49" class="outline-4">
+<h4 id="org852ac49">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org852ac49">
 <p>
 <b>Proposição 1.1 (Eliminação da Implicação).</b> Para quaisquer \(p, q \in \mathsf{TruthValue}\),
 \[(p \Rightarrow q) = (\neg p) \lor q.\]
@@ -241,9 +241,9 @@ Neste módulo avançado, combinamos duas técnicas complementares no Lean 4:
 </p>
 </div>
 </div>
-<div id="outline-container-orgc5d9b2d" class="outline-4">
-<h4 id="orgc5d9b2d">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-orgc5d9b2d">
+<div id="outline-container-org1cf9bce" class="outline-4">
+<h4 id="org1cf9bce">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org1cf9bce">
 <p>
 Abaixo, demonstramos <code>implies_eq_not_or</code> por casos e derivamos <code>contraposition</code> simbolicamente usando <code>calc</code> e <code>rw</code>:
 </p>
@@ -266,13 +266,13 @@ theorem contraposition (p q : TruthValue) : (p ⇒ q) = (¬ q ⇒ ¬ p) := by
 </div>
 </div>
 </div>
-<div id="outline-container-orgf1b67c5" class="outline-3">
-<h3 id="orgf1b67c5">2. Propriedades da Equivalência (\(\Leftrightarrow\))</h3>
-<div class="outline-text-3" id="text-orgf1b67c5">
+<div id="outline-container-orgb410b3c" class="outline-3">
+<h3 id="orgb410b3c">2. Propriedades da Equivalência (\(\Leftrightarrow\))</h3>
+<div class="outline-text-3" id="text-orgb410b3c">
 </div>
-<div id="outline-container-org1a11be8" class="outline-4">
-<h4 id="org1a11be8">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org1a11be8">
+<div id="outline-container-orgeaea467" class="outline-4">
+<h4 id="orgeaea467">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-orgeaea467">
 <p>
 <b>Proposição 2.1 (Reflexividade e Comutatividade de \(\Leftrightarrow\)).</b> Para quaisquer \(p, q \in \mathsf{TruthValue}\):
 </p>
@@ -309,9 +309,9 @@ theorem contraposition (p q : TruthValue) : (p ⇒ q) = (¬ q ⇒ ¬ p) := by
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb931db2" class="outline-4">
-<h4 id="orgb931db2">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-orgb931db2">
+<div id="outline-container-org0884ca4" class="outline-4">
+<h4 id="org0884ca4">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org0884ca4">
 <div class="org-src-container">
 <pre class="src src-lean4">theorem iff_refl (p : TruthValue) : (p ⇔ p) = t := by
   cases p &lt;;&gt; rfl
@@ -330,16 +330,16 @@ theorem iff_eq_implies_and (p q : TruthValue) : (p ⇔ q) = ((p ⇒ q) ∧ (q �
 </div>
 </div>
 </div>
-<div id="outline-container-orgec531e9" class="outline-3">
-<h3 id="orgec531e9">3. Estrutura de Grupo Abeliano e Anel Booleano (\(\oplus, \land\))</h3>
-<div class="outline-text-3" id="text-orgec531e9">
+<div id="outline-container-orga49cd8e" class="outline-3">
+<h3 id="orga49cd8e">3. Estrutura de Grupo Abeliano e Anel Booleano (\(\oplus, \land\))</h3>
+<div class="outline-text-3" id="text-orga49cd8e">
 <p>
 Na Álgebra de Lang (Capítulo II, §1), um <b><b>Anel Booleano</b></b> é um anel com unidade \((R, +, \cdot, 0, 1)\) em que todo elemento é idempotente (\(x \cdot x = x\)). Em \(\mathsf{TruthValue}\), o papel da adição \(+\) é desempenhado pelo \(\mathsf{xor}\) (\(\oplus\)), com elemento neutro \(0 = \mathsf{f}\), e o papel da multiplicação \(\cdot\) é desempenhado pelo \(\mathsf{and}\) (\(\land\)), com unidade \(1 = \mathsf{t}\).
 </p>
 </div>
-<div id="outline-container-org97924ea" class="outline-4">
-<h4 id="org97924ea">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org97924ea">
+<div id="outline-container-orga918b9c" class="outline-4">
+<h4 id="orga918b9c">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-orga918b9c">
 <p>
 <b>Teorema 3.1 (Grupo Abeliano Aditivo).</b> \((\mathsf{TruthValue}, \oplus, \mathsf{f})\) é um grupo abeliano em que todo elemento é seu próprio inverso aditivo (\(p \oplus p = \mathsf{f}\), i.e., anel de característica \(2\)).
 </p>
@@ -374,9 +374,9 @@ Na Álgebra de Lang (Capítulo II, §1), um <b><b>Anel Booleano</b></b> é um an
 </ol>
 </div>
 </div>
-<div id="outline-container-org55da367" class="outline-4">
-<h4 id="org55da367">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-org55da367">
+<div id="outline-container-org0ef1633" class="outline-4">
+<h4 id="org0ef1633">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org0ef1633">
 <div class="org-src-container">
 <pre class="src src-lean4">-- Axiomas de Grupo Abeliano para (TruthValue, ⊕, f)
 theorem xor_comm (p q : TruthValue) : (p ⊕ q) = (q ⊕ p) := by
@@ -409,16 +409,16 @@ theorem land_idem (p : TruthValue) : (p ∧ p) = p := by
 </div>
 </div>
 </div>
-<div id="outline-container-org587b171" class="outline-3">
-<h3 id="org587b171">4. Leis de Absorção (Estrutura de Reticulado Distributivo)</h3>
-<div class="outline-text-3" id="text-org587b171">
+<div id="outline-container-orgccc88c1" class="outline-3">
+<h3 id="orgccc88c1">4. Leis de Absorção (Estrutura de Reticulado Distributivo)</h3>
+<div class="outline-text-3" id="text-orgccc88c1">
 <p>
 Para completar a caracterização de \((\mathsf{TruthValue}, \land, \lor, \neg, \mathsf{f}, \mathsf{t})\) como uma <b><b>Álgebra Booleana</b></b> no sentido estrito, provamos as duas leis de absorção e as leis de complementaridade.
 </p>
 </div>
-<div id="outline-container-org0bb05bb" class="outline-4">
-<h4 id="org0bb05bb">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org0bb05bb">
+<div id="outline-container-org34a889e" class="outline-4">
+<h4 id="org34a889e">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org34a889e">
 <p>
 <b>Proposição 4.1 (Leis de Absorção e Complementaridade).</b> Para quaisquer \(p, q \in \mathsf{TruthValue}\):
 </p>
@@ -436,9 +436,9 @@ Para completar a caracterização de \((\mathsf{TruthValue}, \land, \lor, \neg, 
 </ol>
 </div>
 </div>
-<div id="outline-container-org9a1b347" class="outline-4">
-<h4 id="org9a1b347">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-org9a1b347">
+<div id="outline-container-orga09845d" class="outline-4">
+<h4 id="orga09845d">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-orga09845d">
 <div class="org-src-container">
 <pre class="src src-lean4">theorem land_lor_absorb (p q : TruthValue) : (p ∧ (p ∨ q)) = p := by
   cases p &lt;;&gt; rfl
@@ -459,9 +459,9 @@ end TruthValue
 </div>
 </div>
 </div>
-<div id="outline-container-org6043ea6" class="outline-2">
-<h2 id="org6043ea6">Integrando com a Hierarquia Algébrica (<code>StrangeAlgebras</code>)</h2>
-<div class="outline-text-2" id="text-org6043ea6">
+<div id="outline-container-org2c9b872" class="outline-2">
+<h2 id="org2c9b872">Integrando com a Hierarquia Algébrica (<code>StrangeAlgebras</code>)</h2>
+<div class="outline-text-2" id="text-org2c9b872">
 <p>
 Com as provas acima verificadas, <code>TruthValue</code> pode instanciar diretamente as classes algébricas que estamos construindo para a Álgebra de Lang:
 </p>
@@ -471,9 +471,9 @@ Com as provas acima verificadas, <code>TruthValue</code> pode instanciar diretam
 <li>A combinação <b>(TruthValue, ⊕, ∧, f, t)</b> instancia <code>BooleanRing</code>, ilustrando a dualidade de Stone clássica entre Álgebras Booleanas e Anéis Booleanos.</li>
 </ol>
 </div>
-<div id="outline-container-org258d6d2" class="outline-3">
-<h3 id="org258d6d2">Compilação Conjunta via Org-Babel</h3>
-<div class="outline-text-3" id="text-org258d6d2">
+<div id="outline-container-org5a430a0" class="outline-3">
+<h3 id="org5a430a0">Compilação Conjunta via Org-Babel</h3>
+<div class="outline-text-3" id="text-org5a430a0">
 <ol class="org-ol">
 <li>No documento anterior, execute <code>C-c C-v t</code> para gerar <code>TruthValues.lean</code>.</li>
 <li>Neste documento, execute <code>C-c C-v t</code> para gerar <code>BooleanAlgebra.lean</code>.</li>

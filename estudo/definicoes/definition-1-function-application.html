@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-30 Mon 00:10 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-4) Função (Aplicação)</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição relacional de função (totalidade e unicidade), injetividade, sobrejetividade, bijetividade e decomposição canônica" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-4) Função (Aplicação)">
+<meta property="og:description" content="Definição relacional de função (totalidade e unicidade), injetividade, sobrejetividade, bijetividade e decomposição canônica">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/definicoes/definition-1-function-application.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-29</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-4) Função (Aplicação)</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+<li><a href="#org376b806">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--function-1-ext" class="semantic-block definition definition">
+<p>
+Sejam \( A \) e \( B \) dois <a href="/estudo/definicoes/definition-1-set.html">conjuntos</a> quaisquer. Uma <b>função</b> (ou <b>aplicação</b>) \( f : A \to B \) é uma <a href="/estudo/definicoes/definition-1-binary-relation.html">relação binária</a> \( f \subseteq A \times B \) que é simultaneamente <i>total</i> (todo \( a \in A \) está relacionado a algum \( b \in B \)) e <i>determinística</i> (cada \( a \in A \) está relacionado a no máximo um \( b \in B \)).
+Uma função \( f : A \to B \) é dita <b>injetiva</b> se elementos distintos têm imagens distintas, <b>sobrejetiva</b> se sua imagem coincide com \( B \), e <b>bijetiva</b> se for injetiva e sobrejetiva.
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--function-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Totalidade:} &\quad \forall a \in A,\; \exists b \in B,\; (a, b) \in f \\
+\text{Unicidade:} &\quad \forall a \in A,\; \forall b_1, b_2 \in B,\; ((a, b_1) \in f \;\land\; (a, b_2) \in f \implies b_1 = b_2) \\
+\text{Injetiva:} &\quad \forall a_1, a_2 \in A,\; (f(a_1) = f(a_2) \implies a_1 = a_2) \\
+\text{Sobrejetiva:} &\quad \forall b \in B,\; \exists a \in A,\; f(a) = b \\
+\text{Bijetiva:} &\quad \mathrm{Inj}(f) \;\land\; \mathrm{Surj}(f) \iff \exists!\,f^{-1} : B \to A,\; (f^{-1} \circ f = \mathrm{id}_A \;\land\; f \circ f^{-1} = \mathrm{id}_B) \\
+\text{Núcleo de Equivalência:} &\quad a_1 \sim_f a_2 :\iff f(a_1) = f(a_2)
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--function-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/Function1.lean
+import StrangeAlgebras.Definitions.BinaryRelation1
+import StrangeAlgebras.Definitions.EquivalenceRelation1
+</p>
+
+<p>
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+<i>&#x2013; Predicado relacional caracterizando uma relação binária funcional (total e unívoca) -</i>
+structure IsFunctionalRel {A : Type u} {B : Type v} (r : BinaryRelation A B) : Prop where
+  total  : ∀ a : A, ∃ b : B, r.mem (a, b)
+  unique : ∀ (a : A) (b₁ b₂ : B), r.mem (a, b₁) → r.mem (a, b₂) → b₁ = b₂
+</p>
+
+<p>
+<i>&#x2013; Grafo de uma função primitiva `f : A → B` como `BinaryRelation A B` -</i>
+def graphRel {A : Type u} {B : Type v} (f : A → B) : BinaryRelation A B where
+  mem pair := f pair.1 = pair.2
+</p>
+
+<p>
+<i>&#x2013; Todo grafo funcional satisfaz totalidade e unicidade -</i>
+theorem graphRel<sub>isFunctional</sub> {A : Type u} {B : Type v} (f : A → B) :
+    IsFunctionalRel (graphRel f) where
+  total a := ⟨f a, rfl⟩
+  unique _ _ _ h₁ h₂ := h₁.symm.trans h₂
+</p>
+
+<p>
+<i>&#x2013; Definições de Injetividade, Sobrejetividade e Bijetividade -</i>
+def IsInjective {A : Type u} {B : Type v} (f : A → B) : Prop :=
+  ∀ {a₁ a₂ : A}, f a₁ = f a₂ → a₁ = a₂
+</p>
+
+<p>
+def IsSurjective {A : Type u} {B : Type v} (f : A → B) : Prop :=
+  ∀ b : B, ∃ a : A, f a = b
+</p>
+
+<p>
+def IsBijective {A : Type u} {B : Type v} (f : A → B) : Prop :=
+  IsInjective f ∧ IsSurjective f
+</p>
+
+<p>
+<i>&#x2013; Núcleo de Equivalência `ker(f)` sobre A induzido por `f : A → B` -</i>
+def kernelEquiv {A : Type u} {B : Type v} (f : A → B) : EquivalenceRelation A where
+  rel   := { mem := fun pair <code>&gt; f pair.1 = f pair.2 }
+  refl  :</code> fun _ <code>&gt; rfl
+  symm  :</code> fun h <code>&gt; h.symm
+  trans :</code> fun h₁ h₂ =&gt; h₁.trans h₂
+</p>
+
+<p>
+<i>&#x2013; Fatoração canônica `f̄ : A / ker(f) → B` sempre injetiva -</i>
+def quotientFactor {A : Type u} {B : Type v} (f : A → B) :
+    Quotient (kernelEquiv f).toSetoid → B :=
+  (kernelEquiv f).lift f (fun _ _ h =&gt; h)
+</p>
+
+<p>
+theorem quotientFactor<sub>injective</sub> {A : Type u} {B : Type v} (f : A → B) :
+    IsInjective (quotientFactor f) := by
+  intro q₁ q₂ h
+  induction q₁ using Quotient.ind with
+</p>
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">_ a₁ =&gt;</td>
+</tr>
+</tbody>
+</table>
+<p>
+induction q₂ using Quotient.ind with
+</p>
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+</colgroup>
+<tbody>
+<tr>
+<td class="org-left">_ a₂ =&gt;</td>
+</tr>
+</tbody>
+</table>
+<p>
+exact Quotient.sound h
+</p>
+
+<p>
+end StrangeAlgebras.Definitions
+</p>
+</div>
+</div>
+<div id="outline-container-org376b806" class="outline-2">
+<h2 id="org376b806">Citada em</h2>
+<div class="outline-text-2" id="text-org376b806">
+<ul class="backlinks">
+<li><a href="/estudo/definicoes/definition-2-binary-operation.html">(definition-5) Operação Binária</a></li>
+<li><a href="/estudo/conceitos/definition-2-binary-operation.html">(definition-5) Operação Binária</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

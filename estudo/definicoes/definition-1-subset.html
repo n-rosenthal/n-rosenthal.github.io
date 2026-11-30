@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-30 Mon 00:10 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-3) Subconjunto</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição de subconjunto, inclusão estrita, conjunto das partes e propriedades de pré-ordem/ordem parcial" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-3) Subconjunto">
+<meta property="og:description" content="Definição de subconjunto, inclusão estrita, conjunto das partes e propriedades de pré-ordem/ordem parcial">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/definicoes/definition-1-subset.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-29</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-3) Subconjunto</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+<li><a href="#org4a1a100">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--subset-1-ext" class="semantic-block definition definition">
+<p>
+Sejam \( A \) e \( B \) dois <a href="/estudo/definicoes/definition-1-set.html">conjuntos</a> quaisquer.
+Dizemos que \( A \) é um <b>subconjunto</b> de \( B \) (ou que \( A \) está contido em \( B \)), denotado por \( A \subseteq B \), se todo elemento de \( A \) é também elemento de \( B \).
+Quando \( A \subseteq B \) e \( A \neq B \), dizemos que \( A \) é um <b>subconjunto próprio</b> de \( B \) (\( A \subsetneq B \)).
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--subset-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Inclusão:} &\quad A \subseteq B :\iff \forall x,\; (x \in A \implies x \in B) \\
+\text{Inclusão Própria:} &\quad A \subsetneq B :\iff (A \subseteq B) \;\land\; (A \neq B) \\
+\text{Reflexividade:} &\quad \forall A : \mathbf{Set},\; A \subseteq A \\
+\text{Antissimetria:} &\quad (A \subseteq B \;\land\; B \subseteq A) \implies A = B \\
+\text{Transitividade:} &\quad (A \subseteq B \;\land\; B \subseteq C) \implies A \subseteq C \\
+\text{Conjunto das Partes:} &\quad \mathcal{P}(B) := \{ A : \mathbf{Set} \mid A \subseteq B \}
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--subset-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/Subset1.lean
+import StrangeAlgebras.Definitions.Set1
+</p>
+
+<p>
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+namespace Set
+</p>
+
+<p>
+<i>&#x2013; Inclusão própria `A ⊂ₛ B`: A está contido em B e A ≠ B -</i>
+def ProperSubset {α : Type u} (A B : Set α) : Prop :=
+  (A ⊆ₛ B) ∧ (A ≠ B)
+</p>
+
+<p>
+infix:50 " ⊂ₛ " =&gt; ProperSubset
+</p>
+
+<p>
+<i>&#x2013; Reflexividade da inclusão: `A ⊆ A` -</i>
+theorem subset<sub>refl</sub> {α : Type u} (A : Set α) : A ⊆ₛ A :=
+  fun _ hx =&gt; hx
+</p>
+
+<p>
+<i>&#x2013; Transitividade da inclusão: `A ⊆ B → B ⊆ C → A ⊆ C` -</i>
+theorem subset<sub>trans</sub> {α : Type u} {A B C : Set α}
+    (hAB : A ⊆ₛ B) (hBC : B ⊆ₛ C) : A ⊆ₛ C :=
+  fun x hx =&gt; hBC x (hAB x hx)
+</p>
+
+<p>
+<i>&#x2013; Conjunto das Partes `𝒫(B)`: coleção de todos os subconjuntos de B -</i>
+def powerset {α : Type u} (B : Set α) : Set (Set α) where
+  mem A := A ⊆ₛ B
+</p>
+
+<p>
+prefix:75 "𝒫ₛ " =&gt; powerset
+</p>
+
+<p>
+<i>&#x2013; Caracterização de pertinência no Conjunto das Partes: `A ∈ 𝒫(B) ↔ A ⊆ B` -</i>
+theorem mem<sub>powerset</sub><sub>iff</sub> {α : Type u} (A B : Set α) :
+    A ∈ₛ (𝒫ₛ B) ↔ A ⊆ₛ B :=
+  Iff.rfl
+</p>
+
+<p>
+<i>&#x2013; Todo conjunto pertence ao seu próprio conjunto das partes: `B ∈ 𝒫(B)` -</i>
+theorem self<sub>mem</sub><sub>powerset</sub> {α : Type u} (B : Set α) :
+    B ∈ₛ (𝒫ₛ B) :=
+  subset<sub>refl</sub> B
+</p>
+
+<p>
+end Set
+end StrangeAlgebras.Definitions
+</p>
+</div>
+</div>
+<div id="outline-container-org4a1a100" class="outline-2">
+<h2 id="org4a1a100">Citada em</h2>
+<div class="outline-text-2" id="text-org4a1a100">
+<ul class="backlinks">
+<li><a href="/estudo/definicoes/definition-1-equivalence-relation.html">(definition-3) Relação de Equivalência e Quociente</a></li>
+<li><a href="/estudo/conceitos/definition-1-equivalence-relation.html">(definition-3) Relação de Equivalência e Quociente</a></li>
+<li><a href="/estudo/definicoes/definition-2-binary-operation.html">(definition-5) Operação Binária</a></li>
+<li><a href="/estudo/conceitos/definition-2-binary-operation.html">(definition-5) Operação Binária</a></li>
+<li><a href="/estudo/definicoes/definition-1-set-operations.html">(definition-5) Operações Conjuntistas</a></li>
+<li><a href="/estudo/conceitos/definition-1-set-operations.html">(definition-5) Operações Conjuntistas</a></li>
+<li><a href="/estudo/definicoes/definition-1-subset-closed-under-a-binary-relation.html">(definition-5) Subconjunto fechado sob uma operação binária</a></li>
+<li><a href="/estudo/conceitos/definition-1-subset-closed-under-a-binary-relation.html">(definition-5) Subconjunto fechado sob uma operação binária</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

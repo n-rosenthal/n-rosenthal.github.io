@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-30 Mon 00:10 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-2) Operações e Propriedades de Relações</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição de relação identidade, relação inversa, composição de relações e propriedades de endorrelações" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-2) Operações e Propriedades de Relações">
+<meta property="og:description" content="Definição de relação identidade, relação inversa, composição de relações e propriedades de endorrelações">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/definicoes/definition-1-relation-operations.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>3 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-29</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-2) Operações e Propriedades de Relações</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+<li><a href="#orga4244d7">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--relation-ops-1-ext" class="semantic-block definition definition">
+<p>
+Sejam \( \dot{r} \subseteq A \times B \) e \( \dot{s} \subseteq B \times C \) duas <a href="/estudo/definicoes/definition-1-binary-relation.html">relações binárias</a>:
+</p>
+<ul class="org-ul">
+<li>A <b>relação identidade</b> \( \mathrm{id}_A \subseteq A \times A \) relaciona cada elemento de \( A \) apenas consigo mesmo.</li>
+<li>A <b>relação inversa</b> (ou <b>transposta</b>) \( \dot{r}^{-1} \subseteq B \times A \) contém os pares \( (b, a) \) tais que \( (a, b) \in \dot{r} \).</li>
+<li>A <b>composição</b> \( \dot{s} \circ \dot{r} \subseteq A \times C \) relaciona \( a \in A \) com \( c \in C \) quando existe algum intermediário \( b \in B \) tal que \( a \mathrel{\dot{r}} b \) e \( b \mathrel{\dot{s}} c \).</li>
+</ul>
+<p>
+Uma endorrelação \( \dot{r} \subseteq A \times A \) é dita <b>reflexiva</b>, <b>simétrica</b>, <b>antissimétrica</b> ou <b>transitiva</b> conforme satisfaça os axiomas estruturais abaixo.
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--relation-ops-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Identidade:} &\quad \mathrm{id}_A := \{ (a, a) \mid a \in A \} \\
+\text{Inversa:} &\quad \dot{r}^{-1} := \{ (b, a) \in B \times A \mid (a, b) \in \dot{r} \} \\
+\text{Composição:} &\quad \dot{s} \circ \dot{r} := \{ (a, c) \in A \times C \mid \exists b \in B,\; (a, b) \in \dot{r} \;\land\; (b, c) \in \dot{s} \} \\
+\text{Reflexiva:} &\quad \forall a \in A,\; (a, a) \in \dot{r} \iff \mathrm{id}_A \subseteq \dot{r} \\
+\text{Simétrica:} &\quad \forall a, b \in A,\; ((a, b) \in \dot{r} \implies (b, a) \in \dot{r}) \iff \dot{r} = \dot{r}^{-1} \\
+\text{Antissimétrica:} &\quad \forall a, b \in A,\; ((a, b) \in \dot{r} \;\land\; (b, a) \in \dot{r} \implies a = b) \iff \dot{r} \cap \dot{r}^{-1} \subseteq \mathrm{id}_A \\
+\text{Transitiva:} &\quad \forall a, b, c \in A,\; ((a, b) \in \dot{r} \;\land\; (b, c) \in \dot{r} \implies (a, c) \in \dot{r}) \iff \dot{r} \circ \dot{r} \subseteq \dot{r}
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--relation-ops-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/RelationOps1.lean
+import StrangeAlgebras.Definitions.BinaryRelation1
+</p>
+
+<p>
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+namespace BinaryRelation
+</p>
+
+<p>
+<i>&#x2013; Relação Identidade `id<sub>A</sub>` sobre o tipo A -</i>
+def id (A : Type u) : BinaryRelation A A where
+  mem pair := pair.1 = pair.2
+</p>
+
+<p>
+<i>&#x2013; Relação Inversa `r⁻¹ : BinaryRelation B A` -</i>
+def inv {A : Type u} {B : Type v} (r : BinaryRelation A B) : BinaryRelation B A where
+  mem pair := r.mem (pair.2, pair.1)
+</p>
+
+<p>
+postfix:max "⁻¹ᵣ" =&gt; inv
+</p>
+
+<p>
+<i>&#x2013; Composição de relações `s ∘ᵣ r : BinaryRelation A C` -</i>
+def comp {A : Type u} {B : Type v} {C : Type w}
+    (s : BinaryRelation B C) (r : BinaryRelation A B) : BinaryRelation A C where
+  mem pair := ∃ b : B, r.mem (pair.1, b) ∧ s.mem (b, pair.2)
+</p>
+
+<p>
+infixr:80 " ∘ᵣ " =&gt; comp
+</p>
+
+<p>
+<i>&#x2013; Propriedades estruturais de endorrelações `r : BinaryRelation A A` -</i>
+def IsReflexive {A : Type u} (r : BinaryRelation A A) : Prop :=
+  ∀ a : A, r.mem (a, a)
+</p>
+
+<p>
+def IsSymmetric {A : Type u} (r : BinaryRelation A A) : Prop :=
+  ∀ {a b : A}, r.mem (a, b) → r.mem (b, a)
+</p>
+
+<p>
+def IsAntisymmetric {A : Type u} (r : BinaryRelation A A) : Prop :=
+  ∀ {a b : A}, r.mem (a, b) → r.mem (b, a) → a = b
+</p>
+
+<p>
+def IsTransitive {A : Type u} (r : BinaryRelation A A) : Prop :=
+  ∀ {a b c : A}, r.mem (a, b) → r.mem (b, c) → r.mem (a, c)
+</p>
+
+<p>
+<i>&#x2013; Involução da inversa: `(r⁻¹)⁻¹ = r` -</i>
+theorem inv<sub>inv</sub> {A : Type u} {B : Type v} (r : BinaryRelation A B) :
+    (r⁻¹ᵣ)⁻¹ᵣ = r := by
+  apply ext
+  intro a b
+  exact Iff.rfl
+</p>
+
+<p>
+<i>&#x2013; Contravariância da inversa na composição: `(s ∘ r)⁻¹ = r⁻¹ ∘ s⁻¹` -</i>
+theorem inv<sub>comp</sub> {A : Type u} {B : Type v} {C : Type w}
+    (s : BinaryRelation B C) (r : BinaryRelation A B) :
+    (s ∘ᵣ r)⁻¹ᵣ = (r⁻¹ᵣ ∘ᵣ s⁻¹ᵣ) := by
+  apply ext
+  intro c a
+  constructor
+  · rintro ⟨b, hab, hbc⟩
+    exact ⟨b, hbc, hab⟩
+  · rintro ⟨b, hbc, hab⟩
+    exact ⟨b, hab, hbc⟩
+</p>
+
+<p>
+end BinaryRelation
+end StrangeAlgebras.Definitions
+</p>
+</div>
+</div>
+<div id="outline-container-orga4244d7" class="outline-2">
+<h2 id="orga4244d7">Citada em</h2>
+<div class="outline-text-2" id="text-orga4244d7">
+<ul class="backlinks">
+<li><a href="/estudo/definicoes/definition-1-equivalence-relation.html">(definition-3) Relação de Equivalência e Quociente</a></li>
+<li><a href="/estudo/conceitos/definition-1-equivalence-relation.html">(definition-3) Relação de Equivalência e Quociente</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

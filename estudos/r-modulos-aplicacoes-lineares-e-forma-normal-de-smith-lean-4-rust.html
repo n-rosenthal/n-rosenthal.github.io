@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-29 Sun 23:59 -->
+<!-- 2026-11-30 Mon 00:10 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>R-Módulos, Aplicações Lineares e Forma Normal de Smith (Lean 4 + Rust)</title>
@@ -62,28 +62,28 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb63cff2">Visão Geral: Módulos sobre PIDs e Fatores Invariantes (Lang, Cap. III e Cap. XV)</a></li>
-<li><a href="#orgb26adc2">Camada Formal em Lean 4 (<code>Modules.lean</code>)</a>
+<li><a href="#org4808dc7">Visão Geral: Módulos sobre PIDs e Fatores Invariantes (Lang, Cap. III e Cap. XV)</a></li>
+<li><a href="#org12a7f64">Camada Formal em Lean 4 (<code>Modules.lean</code>)</a>
 <ul>
-<li><a href="#orge58ca02">Estrutura de $R$-Módulo e Submódulo</a></li>
-<li><a href="#orgb8cfa9e">Aplicações $R$-Lineares e o Núcleo (\(\ker \phi\))</a>
+<li><a href="#org200449f">Estrutura de $R$-Módulo e Submódulo</a></li>
+<li><a href="#org338956b">Aplicações $R$-Lineares e o Núcleo (\(\ker \phi\))</a>
 <ul>
-<li><a href="#org4636ec9">Prova Matemática (LaTeX)</a></li>
-<li><a href="#orga3bddfa">Implementação e Provas em Lean 4</a></li>
+<li><a href="#orgad18db6">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org8b4a618">Implementação e Provas em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org05b3220">Motor Computacional em Rust: Domínios Euclidianos e Forma Normal de Smith</a></li>
-<li><a href="#orgc36c0c0">Cada elemento não-nulo possui uma medida inteira `euclidean<sub>norm</sub>(&amp;self) -&gt; Option&lt;usize&gt;` (valor absoluto \(|a|\) em \(\mathbb{Z}\), ou \(\deg(f)\) em \(K[x]\)).</a></li>
-<li><a href="#org08f6b8b">Dispõe de divisão com resto `div<sub>rem</sub>` e <b><b>Algoritmo de Euclides Estendido (`extended<sub>gcd</sub>`)</b></b> que retorna \((g, u, v)\) com \(ua + vb = g\).</a></li>
-<li><a href="#orgc6bac89">Próximo Passo: Álgebra Linear Avançada — Autovalores, Decomposição Primária e Formas de Jordan (Lang, Cap. XIV e XV)</a></li>
+<li><a href="#org32a611a">Motor Computacional em Rust: Domínios Euclidianos e Forma Normal de Smith</a></li>
+<li><a href="#orgcf7444c">Cada elemento não-nulo possui uma medida inteira `euclidean<sub>norm</sub>(&amp;self) -&gt; Option&lt;usize&gt;` (valor absoluto \(|a|\) em \(\mathbb{Z}\), ou \(\deg(f)\) em \(K[x]\)).</a></li>
+<li><a href="#org5e7342f">Dispõe de divisão com resto `div<sub>rem</sub>` e <b><b>Algoritmo de Euclides Estendido (`extended<sub>gcd</sub>`)</b></b> que retorna \((g, u, v)\) com \(ua + vb = g\).</a></li>
+<li><a href="#org3740f54">Próximo Passo: Álgebra Linear Avançada — Autovalores, Decomposição Primária e Formas de Jordan (Lang, Cap. XIV e XV)</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgb63cff2" class="outline-2">
-<h2 id="orgb63cff2">Visão Geral: Módulos sobre PIDs e Fatores Invariantes (Lang, Cap. III e Cap. XV)</h2>
-<div class="outline-text-2" id="text-orgb63cff2">
+<div id="outline-container-org4808dc7" class="outline-2">
+<h2 id="org4808dc7">Visão Geral: Módulos sobre PIDs e Fatores Invariantes (Lang, Cap. III e Cap. XV)</h2>
+<div class="outline-text-2" id="text-org4808dc7">
 <p>
 Nos estudos anteriores, construímos a hierarquia <b><b>Grupo \(\rightarrow\) Anel Comutativo \(\rightarrow\) Domínio Euclidiano (\(K[x]\)) \(\rightarrow\) Corpo (\(\mathbb{F}_{p^n}\))</b></b>. Agora damos o salto para a <b><b>Álgebra Linear sobre Anéis</b></b> (Lang, Capítulo III, §1–§7): substituímos o corpo de escalares por um anel comutativo arbitrário \(R\), generalizando espaços vetoriais para <b><b>$R$-módulos</b></b>.
 </p>
@@ -102,13 +102,13 @@ Esse único algoritmo resolve dois teoremas centrais do Lang simultaneamente:
 </ol>
 </div>
 </div>
-<div id="outline-container-orgb26adc2" class="outline-2">
-<h2 id="orgb26adc2">Camada Formal em Lean 4 (<code>Modules.lean</code>)</h2>
-<div class="outline-text-2" id="text-orgb26adc2">
+<div id="outline-container-org12a7f64" class="outline-2">
+<h2 id="org12a7f64">Camada Formal em Lean 4 (<code>Modules.lean</code>)</h2>
+<div class="outline-text-2" id="text-org12a7f64">
 </div>
-<div id="outline-container-orge58ca02" class="outline-3">
-<h3 id="orge58ca02">Estrutura de $R$-Módulo e Submódulo</h3>
-<div class="outline-text-3" id="text-orge58ca02">
+<div id="outline-container-org200449f" class="outline-3">
+<h3 id="org200449f">Estrutura de $R$-Módulo e Submódulo</h3>
+<div class="outline-text-3" id="text-org200449f">
 <p>
 Um <b><b>$R$-módulo à esquerda</b></b> \(M\) consiste em um grupo abeliano aditivo \((M, +, 0, -)\) equipado com uma ação escalar \(\cdot : R \times M \to M\) distributiva e associativa (Lang, Cap. III, §1).
 </p>
@@ -152,13 +152,13 @@ structure Submodule (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] [Mod
 </div>
 </div>
 </div>
-<div id="outline-container-orgb8cfa9e" class="outline-3">
-<h3 id="orgb8cfa9e">Aplicações $R$-Lineares e o Núcleo (\(\ker \phi\))</h3>
-<div class="outline-text-3" id="text-orgb8cfa9e">
+<div id="outline-container-org338956b" class="outline-3">
+<h3 id="org338956b">Aplicações $R$-Lineares e o Núcleo (\(\ker \phi\))</h3>
+<div class="outline-text-3" id="text-org338956b">
 </div>
-<div id="outline-container-org4636ec9" class="outline-4">
-<h4 id="org4636ec9">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org4636ec9">
+<div id="outline-container-orgad18db6" class="outline-4">
+<h4 id="orgad18db6">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-orgad18db6">
 <p>
 <b>Proposição 1.1 (Propriedade do Zero e Submódulo Núcleo).</b> Seja \(\phi : M \to N\) uma aplicação $R$-linear entre $R$-módulos (isto é, \(\phi(x + y) = \phi(x) + \phi(y)\) e \(\phi(r \cdot x) = r \cdot \phi(x)\)). Então:
 </p>
@@ -181,9 +181,9 @@ structure Submodule (R : Type u) (M : Type v) [CommRing R] [AddCommGroup M] [Mod
 </ol>
 </div>
 </div>
-<div id="outline-container-orga3bddfa" class="outline-4">
-<h4 id="orga3bddfa">Implementação e Provas em Lean 4</h4>
-<div class="outline-text-4" id="text-orga3bddfa">
+<div id="outline-container-org8b4a618" class="outline-4">
+<h4 id="org8b4a618">Implementação e Provas em Lean 4</h4>
+<div class="outline-text-4" id="text-org8b4a618">
 <div class="org-src-container">
 <pre class="src src-lean4">section LinearMaps
 variable {R : Type u} {M : Type v} {N : Type w}
@@ -256,20 +256,20 @@ end StrangeAlgebras.Modules
 </div>
 </div>
 </div>
-<div id="outline-container-org05b3220" class="outline-2">
-<h2 id="org05b3220">Motor Computacional em Rust: Domínios Euclidianos e Forma Normal de Smith</h2>
-<div class="outline-text-2" id="text-org05b3220">
+<div id="outline-container-org32a611a" class="outline-2">
+<h2 id="org32a611a">Motor Computacional em Rust: Domínios Euclidianos e Forma Normal de Smith</h2>
+<div class="outline-text-2" id="text-org32a611a">
 <p>
 Para que o algoritmo da <b><b>Forma Normal de Smith</b></b> funcione tanto para matrizes de inteiros (\(\mathbb{Z}\), classificando grupos abelianos) quanto para matrizes de polinômios (\(K[x]\), classificando operadores lineares), abstraímos a noção de <b><b>Domínio Euclidiano</b></b> através da <b>trait</b> `EuclideanDomain`:
 </p>
 </div>
 </div>
-<div id="outline-container-orgc36c0c0" class="outline-2">
-<h2 id="orgc36c0c0">Cada elemento não-nulo possui uma medida inteira `euclidean<sub>norm</sub>(&amp;self) -&gt; Option&lt;usize&gt;` (valor absoluto \(|a|\) em \(\mathbb{Z}\), ou \(\deg(f)\) em \(K[x]\)).</h2>
+<div id="outline-container-orgcf7444c" class="outline-2">
+<h2 id="orgcf7444c">Cada elemento não-nulo possui uma medida inteira `euclidean<sub>norm</sub>(&amp;self) -&gt; Option&lt;usize&gt;` (valor absoluto \(|a|\) em \(\mathbb{Z}\), ou \(\deg(f)\) em \(K[x]\)).</h2>
 </div>
-<div id="outline-container-org08f6b8b" class="outline-2">
-<h2 id="org08f6b8b">Dispõe de divisão com resto `div<sub>rem</sub>` e <b><b>Algoritmo de Euclides Estendido (`extended<sub>gcd</sub>`)</b></b> que retorna \((g, u, v)\) com \(ua + vb = g\).</h2>
-<div class="outline-text-2" id="text-org08f6b8b">
+<div id="outline-container-org5e7342f" class="outline-2">
+<h2 id="org5e7342f">Dispõe de divisão com resto `div<sub>rem</sub>` e <b><b>Algoritmo de Euclides Estendido (`extended<sub>gcd</sub>`)</b></b> que retorna \((g, u, v)\) com \(ua + vb = g\).</h2>
+<div class="outline-text-2" id="text-org5e7342f">
 <p>
 Com `extended<sub>gcd</sub>`, quando encontramos um pivô \(a_{kk}\) que não divide algum elemento \(a_{kj}\) na mesma linha (ou \(a_{ik}\) na mesma coluna), aplicamos uma <b><b>transformação unimodular \(2 \times 2\)</b></b> (de determinante \(u \cdot (a_{kj}/g) - v \cdot (a_{kk}/g) = 1\)) que substitui \((a_{kk}, a_{kj})\) por \((g, 0)\), reduzindo estritamente a norma euclidiana do pivô até que ele divida toda a linha, toda a coluna e toda a submatriz restante!
 </p>
@@ -628,9 +628,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-orgc6bac89" class="outline-2">
-<h2 id="orgc6bac89">Próximo Passo: Álgebra Linear Avançada — Autovalores, Decomposição Primária e Formas de Jordan (Lang, Cap. XIV e XV)</h2>
-<div class="outline-text-2" id="text-orgc6bac89">
+<div id="outline-container-org3740f54" class="outline-2">
+<h2 id="org3740f54">Próximo Passo: Álgebra Linear Avançada — Autovalores, Decomposição Primária e Formas de Jordan (Lang, Cap. XIV e XV)</h2>
+<div class="outline-text-2" id="text-org3740f54">
 <p>
 Com a Forma Normal de Smith operacional tanto sobre \(\mathbb{Z}\) quanto sobre \(K[x]\), fechamos a base estrutural dos capítulos principais do Lang:
 </p>

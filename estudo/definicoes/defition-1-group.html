@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-11-30 Mon 00:10 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>(definition-1) Grupo</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="description" content="Definição formal de grupo e grupo abeliano segundo Serge Lang (Cap. I, §1), leis de cancelamento e inverso do produto" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="(definition-1) Grupo">
+<meta property="og:description" content="Definição formal de grupo e grupo abeliano segundo Serge Lang (Cap. I, §1), leis de cancelamento e inverso do produto">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/definicoes/defition-1-group.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-11-28</span><span>atualizada em 2026-11-29</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">(definition-1) Grupo</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#def-ext">Definição</a></li>
+<li><a href="#def-form">Formalização</a></li>
+<li><a href="#def-lean">Realização</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-def-ext" class="outline-2">
+<h2 id="def-ext">Definição</h2>
+<div class="outline-text-2" id="text-def-ext">
+<div id="definition--algebra--group-1-ext" class="semantic-block definition definition">
+<p>
+Um <b>grupo</b> é um <a href="/estudo/definicoes/definition-1-set.html">conjunto</a> \( G \) munido de uma [BROKEN LINK: definition&#x2013;algebra&#x2013;binary-operation-1] \( \cdot : G \times G \to G \) (ou [BROKEN LINK: algebra&#x2013;monoid&#x2013;def] \( (G, \cdot, e) \)) que satisfaz três axiomas:
+</p>
+<ol class="org-ol">
+<li><b>Associatividade:</b> \( (a \cdot b) \cdot c = a \cdot (b \cdot c) \) para quaisquer \( a, b, c \in G \).</li>
+<li><b>Elemento Neutro:</b> Existe \( e \in G \) tal que \( e \cdot a = a \cdot e = a \) para todo \( a \in G \).</li>
+<li><b>Elemento Inverso:</b> Para cada \( a \in G \), existe \( a^{-1} \in G \) tal que \( a \cdot a^{-1} = a^{-1} \cdot a = e \).</li>
+</ol>
+
+<p>
+Quando a operação também é comutativa (\( a \cdot b = b \cdot a \)), dizemos que \( G \) é um <b>grupo abeliano</b> (ou <b>comutativo</b>).
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-form" class="outline-2">
+<h2 id="def-form">Formalização</h2>
+<div class="outline-text-2" id="text-def-form">
+<div id="definition--algebra--group-1-form" class="semantic-block formalization formalization">
+\begin{aligned}
+\text{Estrutura:} &\quad \mathbf{Group} := (G : \mathbf{Set},\; \cdot : G \times G \to G,\; e \in G,\; (\cdot)^{-1} : G \to G) \\
+\text{Associatividade:} &\quad \forall a, b, c \in G,\quad (a \cdot b) \cdot c = a \cdot (b \cdot c) \\
+\text{Identidade:} &\quad \forall a \in G,\quad e \cdot a = a \;\land\; a \cdot e = a \\
+\text{Inverso:} &\quad \forall a \in G,\quad a \cdot a^{-1} = e \;\land\; a^{-1} \cdot a = e \\
+\text{Cancelamento:} &\quad a \cdot b = a \cdot c \implies b = c \qquad \text{e} \qquad b \cdot a = c \cdot a \implies b = c \\
+\text{Inverso do Produto:} &\quad (a \cdot b)^{-1} = b^{-1} \cdot a^{-1} \qquad \text{e} \qquad (a^{-1})^{-1} = a
+\end{aligned}
+
+</div>
+</div>
+</div>
+<div id="outline-container-def-lean" class="outline-2">
+<h2 id="def-lean">Realização</h2>
+<div class="outline-text-2" id="text-def-lean">
+<p id="definition--algebra--group-1-lean">
+#+begin<sub>src</sub> lean4 :tangle lean/StrangeAlgebras/Definitions/Group1.lean
+namespace StrangeAlgebras.Definitions
+</p>
+
+<p>
+<i>&#x2013; Capítulo I, §1 (Lang): Estrutura algébrica de Grupo sobre um tipo G -</i>
+class Group (G : Type u) where
+  mul       : G → G → G
+  one       : G
+  inv       : G → G
+  mul<sub>assoc</sub> : ∀ a b c : G, mul (mul a b) c = mul a (mul b c)
+  one<sub>mul</sub>   : ∀ a : G, mul one a = a
+  mul<sub>one</sub>   : ∀ a : G, mul a one = a
+  mul<sub>left</sub><sub>inv</sub>  : ∀ a : G, mul (inv a) a = one
+  mul<sub>right</sub><sub>inv</sub> : ∀ a : G, mul a (inv a) = one
+</p>
+
+<p>
+infixl:70 " *ᵍ " =&gt; Group.mul
+postfix:max "⁻¹ᵍ" =&gt; Group.inv
+</p>
+
+<p>
+<i>&#x2013; Grupo Abeliano (Comutativo): Grupo com lei de comutatividade `mul<sub>comm</sub>` -</i>
+class AbelianGroup (G : Type u) extends Group G where
+  mul<sub>comm</sub> : ∀ a b : G, a *ᵍ b = b *ᵍ a
+</p>
+
+<p>
+namespace Group
+</p>
+
+<p>
+variable {G : Type u} [Group G]
+</p>
+
+<p>
+<i>&#x2013; Lei do cancelamento à esquerda: a * b = a * c → b = c -</i>
+theorem mul<sub>left</sub><sub>cancel</sub> {a b c : G} (h : a *ᵍ b = a *ᵍ c) : b = c := by
+  calc b = Group.one *ᵍ b         := (Group.one<sub>mul</sub> b).symm
+       _ = (a⁻¹ᵍ *ᵍ a) *ᵍ b       := by rw [Group.mul<sub>left</sub><sub>inv</sub>]
+       _ = a⁻¹ᵍ *ᵍ (a *ᵍ b)       := Group.mul<sub>assoc</sub> _ _ _
+       _ = a⁻¹ᵍ *ᵍ (a *ᵍ c)       := by rw [h]
+       _ = (a⁻¹ᵍ *ᵍ a) *ᵍ c       := (Group.mul<sub>assoc</sub> _ _ _).symm
+       _ = Group.one *ᵍ c         := by rw [Group.mul<sub>left</sub><sub>inv</sub>]
+       _ = c                      := Group.one<sub>mul</sub> c
+</p>
+
+<p>
+<i>&#x2013; Involução do inverso: (a⁻¹)⁻¹ = a -</i>
+theorem inv<sub>inv</sub> (a : G) : (a⁻¹ᵍ)⁻¹ᵍ = a := by
+  apply mul<sub>left</sub><sub>cancel</sub> (a := a⁻¹ᵍ)
+  rw [Group.mul<sub>right</sub><sub>inv</sub>, Group.mul<sub>left</sub><sub>inv</sub>]
+</p>
+
+<p>
+<i>&#x2013; Inverso do produto (anti-automorfismo): (a * b)⁻¹ = b⁻¹ * a⁻¹ -</i>
+theorem mul<sub>inv</sub><sub>rev</sub> (a b : G) : (a *ᵍ b)⁻¹ᵍ = b⁻¹ᵍ *ᵍ a⁻¹ᵍ := by
+  apply mul<sub>left</sub><sub>cancel</sub> (a := a *ᵍ b)
+  calc (a *ᵍ b) *ᵍ (a *ᵍ b)⁻¹ᵍ
+    _ = Group.one                        := Group.mul<sub>right</sub><sub>inv</sub> (a *ᵍ b)
+    _ = a *ᵍ a⁻¹ᵍ                        := (Group.mul<sub>right</sub><sub>inv</sub> a).symm
+    _ = a *ᵍ (Group.one *ᵍ a⁻¹ᵍ)         := by rw [Group.one<sub>mul</sub>]
+    _ = a *ᵍ ((b *ᵍ b⁻¹ᵍ) *ᵍ a⁻¹ᵍ)       := by rw [Group.mul<sub>right</sub><sub>inv</sub>]
+    _ = a *ᵍ (b *ᵍ (b⁻¹ᵍ *ᵍ a⁻¹ᵍ))       := by rw [Group.mul<sub>assoc</sub>]
+    _ = (a *ᵍ b) *ᵍ (b⁻¹ᵍ *ᵍ a⁻¹ᵍ)       := (Group.mul<sub>assoc</sub> _ _ _).symm
+</p>
+
+<p>
+end Group
+end StrangeAlgebras.Definitions
+</p>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="definition"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="algebra"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="group-theory"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>
