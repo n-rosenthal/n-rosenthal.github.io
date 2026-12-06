@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-06 Sun 22:42 -->
+<!-- 2026-12-06 Sun 23:12 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Ordem em Maude</title>
@@ -62,25 +62,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org0a37dff">Visão Geral</a></li>
-<li><a href="#orgb08d431">Módulo Funcional <code>PARTIAL-ORDER</code></a></li>
-<li><a href="#orgf68ca21">Redução Executável</a></li>
-<li><a href="#org0579a15">Conexões</a></li>
-<li><a href="#org4c5a01c">Citada em</a></li>
+<li><a href="#org5c523ff">Visão Geral</a></li>
+<li><a href="#orgee10d79">Módulo Funcional <code>PARTIAL-ORDER</code></a></li>
+<li><a href="#orge4462fc">Redução Executável</a></li>
+<li><a href="#orgaa1e914">Conexões</a></li>
+<li><a href="#org26987f7">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org0a37dff" class="outline-2">
-<h2 id="org0a37dff">Visão Geral</h2>
-<div class="outline-text-2" id="text-org0a37dff">
+<div id="outline-container-org5c523ff" class="outline-2">
+<h2 id="org5c523ff">Visão Geral</h2>
+<div class="outline-text-2" id="text-org5c523ff">
 <p>
 Esta nota concretiza o conceito de <a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a> em Maude. Modelamos um poset finito (como o reticulado de divisibilidade de um inteiro) tanto relacionalmente (a partir da <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a> de ordem \(\le\)) quanto algebricamente, verificando a caracterização \(a \le b \iff a \wedge b = a\).
 </p>
 </div>
 </div>
-<div id="outline-container-orgb08d431" class="outline-2">
-<h2 id="orgb08d431">Módulo Funcional <code>PARTIAL-ORDER</code></h2>
-<div class="outline-text-2" id="text-orgb08d431">
+<div id="outline-container-orgee10d79" class="outline-2">
+<h2 id="orgee10d79">Módulo Funcional <code>PARTIAL-ORDER</code></h2>
+<div class="outline-text-2" id="text-orgee10d79">
 <div class="org-src-container">
 <pre class="src src-maude">fmod PARTIAL-ORDER is
   protecting BOOL .
@@ -150,9 +150,9 @@ endfm
 </div>
 </div>
 </div>
-<div id="outline-container-orgf68ca21" class="outline-2">
-<h2 id="orgf68ca21">Redução Executável</h2>
-<div class="outline-text-2" id="text-orgf68ca21">
+<div id="outline-container-orge4462fc" class="outline-2">
+<h2 id="orge4462fc">Redução Executável</h2>
+<div class="outline-text-2" id="text-orge4462fc">
 <div class="org-src-container">
 <pre class="src src-maude">--- Ordem de divisibilidade sobre {1, 2, 3, 6}:
 reduce isPoset(d1 | d2 | d3 | d6,
@@ -163,9 +163,9 @@ reduce isPoset(d1 | d2 | d3 | d6,
 </div>
 </div>
 </div>
-<div id="outline-container-org0579a15" class="outline-2">
-<h2 id="org0579a15">Conexões</h2>
-<div class="outline-text-2" id="text-org0579a15">
+<div id="outline-container-orgaa1e914" class="outline-2">
+<h2 id="orgaa1e914">Conexões</h2>
+<div class="outline-text-2" id="text-orgaa1e914">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
 <li>Base relacional em Maude: <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a></li>
@@ -174,9 +174,9 @@ reduce isPoset(d1 | d2 | d3 | d6,
 </ul>
 </div>
 </div>
-<div id="outline-container-org4c5a01c" class="outline-2">
-<h2 id="org4c5a01c">Citada em</h2>
-<div class="outline-text-2" id="text-org4c5a01c">
+<div id="outline-container-org26987f7" class="outline-2">
+<h2 id="org26987f7">Citada em</h2>
+<div class="outline-text-2" id="text-org26987f7">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-ordem-em-lean-4.html">Relações de Ordem em Lean 4</a></li>

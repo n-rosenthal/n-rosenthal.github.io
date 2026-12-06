@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-06 Sun 22:42 -->
+<!-- 2026-12-06 Sun 23:12 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações em Maude</title>
@@ -30,25 +30,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfa5f662">Visão Geral</a></li>
-<li><a href="#org84b7f4e">Módulo Funcional <code>BINARY-RELATION</code></a></li>
-<li><a href="#orgfaa0f6d">Redução e Verificação Executável</a></li>
-<li><a href="#orgf9fe3e6">Conexões</a></li>
-<li><a href="#orge33aaa0">Citada em</a></li>
+<li><a href="#orgd178930">Visão Geral</a></li>
+<li><a href="#orgc63fdda">Módulo Funcional <code>BINARY-RELATION</code></a></li>
+<li><a href="#orgec2026e">Redução e Verificação Executável</a></li>
+<li><a href="#orgcd7df9b">Conexões</a></li>
+<li><a href="#org94aaf31">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgfa5f662" class="outline-2">
-<h2 id="orgfa5f662">Visão Geral</h2>
-<div class="outline-text-2" id="text-orgfa5f662">
+<div id="outline-container-orgd178930" class="outline-2">
+<h2 id="orgd178930">Visão Geral</h2>
+<div class="outline-text-2" id="text-orgd178930">
 <p>
 Esta nota concretiza o conceito de <a href="/estudo/conceitos/relacao.html">Relação</a> na lógica equacional de reescrita do Maude. Como Maude modela tipos de dados como álgebras iniciais de termos módulo equações associativas, comutativas e idempotentes (<code>assoc comm id:</code>), representamos uma relação finita sobre um sorte <code>Elt</code> como um multiconjunto idempotente (conjunto) de pares ordenados <code>pair(X, Y)</code>.
 </p>
 </div>
 </div>
-<div id="outline-container-org84b7f4e" class="outline-2">
-<h2 id="org84b7f4e">Módulo Funcional <code>BINARY-RELATION</code></h2>
-<div class="outline-text-2" id="text-org84b7f4e">
+<div id="outline-container-orgc63fdda" class="outline-2">
+<h2 id="orgc63fdda">Módulo Funcional <code>BINARY-RELATION</code></h2>
+<div class="outline-text-2" id="text-orgc63fdda">
 <div class="org-src-container">
 <pre class="src src-maude">fmod BINARY-RELATION is
   protecting BOOL .
@@ -98,9 +98,9 @@ endfm
 </div>
 </div>
 </div>
-<div id="outline-container-orgfaa0f6d" class="outline-2">
-<h2 id="orgfaa0f6d">Redução e Verificação Executável</h2>
-<div class="outline-text-2" id="text-orgfaa0f6d">
+<div id="outline-container-orgec2026e" class="outline-2">
+<h2 id="orgec2026e">Redução e Verificação Executável</h2>
+<div class="outline-text-2" id="text-orgec2026e">
 <p>
 No interpretador do Maude, podemos reduzir expressões equacionais para verificar a involução <code>inv(inv(R))</code> e a composição <code>S o R</code>:
 </p>
@@ -115,9 +115,9 @@ reduce ((b, c) ; (b, a)) o ((a, b)) .
 </div>
 </div>
 </div>
-<div id="outline-container-orgf9fe3e6" class="outline-2">
-<h2 id="orgf9fe3e6">Conexões</h2>
-<div class="outline-text-2" id="text-orgf9fe3e6">
+<div id="outline-container-orgcd7df9b" class="outline-2">
+<h2 id="orgcd7df9b">Conexões</h2>
+<div class="outline-text-2" id="text-orgcd7df9b">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao.html">Relação</a></li>
 <li>Formalização e provas em assistente de provas: <a href="/estudo/conceitos/relacoes-em-lean-4.html">Relações em Lean 4</a></li>
@@ -125,9 +125,9 @@ reduce ((b, c) ; (b, a)) o ((a, b)) .
 </ul>
 </div>
 </div>
-<div id="outline-container-orge33aaa0" class="outline-2">
-<h2 id="orge33aaa0">Citada em</h2>
-<div class="outline-text-2" id="text-orge33aaa0">
+<div id="outline-container-org94aaf31" class="outline-2">
+<h2 id="org94aaf31">Citada em</h2>
+<div class="outline-text-2" id="text-org94aaf31">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao.html">Relação</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-maude.html">Relações de Equivalência em Maude</a></li>
