@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-06 Sun 22:19 -->
+<!-- 2026-12-06 Sun 22:42 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Grafos, Condensação e Diagramas de Hasse em Rust</title>
@@ -62,15 +62,15 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd7eaa2f">Implementação</a>
+<li><a href="#org1e690e5">Implementação</a>
 <ul>
-<li><a href="#org00ece74">Importações</a></li>
-<li><a href="#org46ff413">Alcançabilidade e Condensação de Grafos Direcionados</a></li>
-<li><a href="#orgef9777a">Extensão Linear (Teorema de Szpilrajn)</a></li>
-<li><a href="#org0c488af">Relação de Cobertura e Diagrama de Hasse</a></li>
-<li><a href="#org14f121a">Representações</a>
+<li><a href="#org120d1db">Importações</a></li>
+<li><a href="#org36e320a">Alcançabilidade e Condensação de Grafos Direcionados</a></li>
+<li><a href="#orgf55b9a8">Extensão Linear (Teorema de Szpilrajn)</a></li>
+<li><a href="#orgad7838a">Relação de Cobertura e Diagrama de Hasse</a></li>
+<li><a href="#org354136f">Representações</a>
 <ul>
-<li><a href="#orge6caeec"><code>Display</code></a></li>
+<li><a href="#org4f3166b"><code>Display</code></a></li>
 </ul>
 </li>
 </ul>
@@ -78,16 +78,16 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgd7eaa2f" class="outline-2">
-<h2 id="orgd7eaa2f">Implementação</h2>
-<div class="outline-text-2" id="text-orgd7eaa2f">
+<div id="outline-container-org1e690e5" class="outline-2">
+<h2 id="org1e690e5">Implementação</h2>
+<div class="outline-text-2" id="text-org1e690e5">
 <p>
 Este módulo estabelece a equivalência estrutural entre grafos direcionados finitos e pré-ordens, implementando alcançabilidade, condensação em DAG, extensão linear (Teorema de Szpilrajn) e redução transitiva (Diagrama de Hasse).
 </p>
 </div>
-<div id="outline-container-org00ece74" class="outline-3">
-<h3 id="org00ece74">Importações</h3>
-<div class="outline-text-3" id="text-org00ece74">
+<div id="outline-container-org120d1db" class="outline-3">
+<h3 id="org120d1db">Importações</h3>
+<div class="outline-text-3" id="text-org120d1db">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{HashMap, HashSet, VecDeque};
 use std::fmt;
@@ -99,9 +99,9 @@ use crate::{PartialOrderSet, PreorderSet, Relation, TotalOrderSet};
 </div>
 </div>
 </div>
-<div id="outline-container-org46ff413" class="outline-3">
-<h3 id="org46ff413">Alcançabilidade e Condensação de Grafos Direcionados</h3>
-<div class="outline-text-3" id="text-org46ff413">
+<div id="outline-container-org36e320a" class="outline-3">
+<h3 id="org36e320a">Alcançabilidade e Condensação de Grafos Direcionados</h3>
+<div class="outline-text-3" id="text-org36e320a">
 <p>
 Dado um grafo direcionado \( G = (V, E) \) com conjunto de vértices \( V \) e arestas direcionadas \( E \subseteq V \times V \), a <b>relação de alcançabilidade</b> \( (\preceq_G) \) é definida por:
 </p>
@@ -169,9 +169,9 @@ impl&lt;T: Ord + Hash + Clone&gt; PreorderSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-orgef9777a" class="outline-3">
-<h3 id="orgef9777a">Extensão Linear (Teorema de Szpilrajn)</h3>
-<div class="outline-text-3" id="text-orgef9777a">
+<div id="outline-container-orgf55b9a8" class="outline-3">
+<h3 id="orgf55b9a8">Extensão Linear (Teorema de Szpilrajn)</h3>
+<div class="outline-text-3" id="text-orgf55b9a8">
 <p>
 O <b>Teorema de Szpilrajn</b> garante que toda ordem parcial \( (P, \le) \) pode ser estendida a uma ordem total \( (P, \le_{\text{tot}}) \) compatível (\( x \le y \implies x \le_{\text{tot}} y \)).
 </p>
@@ -248,9 +248,9 @@ Em conjuntos finitos, uma extensão linear corresponde exatamente a uma <b>orden
 </div>
 </div>
 </div>
-<div id="outline-container-org0c488af" class="outline-3">
-<h3 id="org0c488af">Relação de Cobertura e Diagrama de Hasse</h3>
-<div class="outline-text-3" id="text-org0c488af">
+<div id="outline-container-orgad7838a" class="outline-3">
+<h3 id="orgad7838a">Relação de Cobertura e Diagrama de Hasse</h3>
+<div class="outline-text-3" id="text-orgad7838a">
 <p>
 Em uma ordem parcial \( (P, \le) \), dizemos que \( y \) <b>cobre</b> \( x \) (denotado \( x \lessdot y \)) se \( y \) é estritamente maior que \( x \) e não existe nenhum elemento intermediário entre ambos:
 </p>
@@ -350,13 +350,13 @@ impl&lt;T: Eq + Hash + Clone&gt; HasseDiagram&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org14f121a" class="outline-3">
-<h3 id="org14f121a">Representações</h3>
-<div class="outline-text-3" id="text-org14f121a">
+<div id="outline-container-org354136f" class="outline-3">
+<h3 id="org354136f">Representações</h3>
+<div class="outline-text-3" id="text-org354136f">
 </div>
-<div id="outline-container-orge6caeec" class="outline-4">
-<h4 id="orge6caeec"><code>Display</code></h4>
-<div class="outline-text-4" id="text-orge6caeec">
+<div id="outline-container-org4f3166b" class="outline-4">
+<h4 id="org4f3166b"><code>Display</code></h4>
+<div class="outline-text-4" id="text-org4f3166b">
 <div class="org-src-container">
 <pre class="src src-rust">impl&lt;T: Eq + Hash + fmt::Display&gt; fmt::Display for HasseDiagram&lt;T&gt; {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {

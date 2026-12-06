@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-06 Sun 22:19 -->
+<!-- 2026-12-06 Sun 22:42 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Extensões Algébricas Simples K[x]/(f(x)) e Corpos Finitos F_{p^n} (Lean 4 + Rust)</title>
@@ -62,25 +62,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge83fe81">Visão Geral: Construindo Corpos por Quocientes de Polinômios (Lang, Cap. V, §1–§5)</a></li>
-<li><a href="#org3567a84">Camada Formal em Lean 4 (<code>AlgebraicExtensions.lean</code>)</a>
+<li><a href="#orged12ccd">Visão Geral: Construindo Corpos por Quocientes de Polinômios (Lang, Cap. V, §1–§5)</a></li>
+<li><a href="#orgac07164">Camada Formal em Lean 4 (<code>AlgebraicExtensions.lean</code>)</a>
 <ul>
-<li><a href="#orgace198d">Aritmética Modular Polinomial e o Teorema de Bézout</a>
+<li><a href="#org84cbf73">Aritmética Modular Polinomial e o Teorema de Bézout</a>
 <ul>
-<li><a href="#orgcb72e34">Prova Matemática (LaTeX)</a></li>
-<li><a href="#orgd0528df">Implementação em Lean 4</a></li>
+<li><a href="#org03718ec">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org2116fa3">Implementação em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org3b0b229">Motor Computacional em Rust: Extensões \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\)</a></li>
-<li><a href="#org51d687b">Conexão com os Próximos Capítulos do Lang (Teoria de Galois — Cap. VI)</a></li>
+<li><a href="#org2cdd879">Motor Computacional em Rust: Extensões \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\)</a></li>
+<li><a href="#org8d7cbc9">Conexão com os Próximos Capítulos do Lang (Teoria de Galois — Cap. VI)</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orge83fe81" class="outline-2">
-<h2 id="orge83fe81">Visão Geral: Construindo Corpos por Quocientes de Polinômios (Lang, Cap. V, §1–§5)</h2>
-<div class="outline-text-2" id="text-orge83fe81">
+<div id="outline-container-orged12ccd" class="outline-2">
+<h2 id="orged12ccd">Visão Geral: Construindo Corpos por Quocientes de Polinômios (Lang, Cap. V, §1–§5)</h2>
+<div class="outline-text-2" id="text-orged12ccd">
 <p>
 No documento anterior, estabelecemos que o anel de polinômios \(K[x]\) sobre um corpo \(K\) é um <b><b>Domínio Euclidiano</b></b> (e, portanto, um Domínio de Ideais Principais — PID). 
 </p>
@@ -100,17 +100,17 @@ Neste estudo:
 </ol>
 </div>
 </div>
-<div id="outline-container-org3567a84" class="outline-2">
-<h2 id="org3567a84">Camada Formal em Lean 4 (<code>AlgebraicExtensions.lean</code>)</h2>
-<div class="outline-text-2" id="text-org3567a84">
+<div id="outline-container-orgac07164" class="outline-2">
+<h2 id="orgac07164">Camada Formal em Lean 4 (<code>AlgebraicExtensions.lean</code>)</h2>
+<div class="outline-text-2" id="text-orgac07164">
 </div>
-<div id="outline-container-orgace198d" class="outline-3">
-<h3 id="orgace198d">Aritmética Modular Polinomial e o Teorema de Bézout</h3>
-<div class="outline-text-3" id="text-orgace198d">
+<div id="outline-container-org84cbf73" class="outline-3">
+<h3 id="org84cbf73">Aritmética Modular Polinomial e o Teorema de Bézout</h3>
+<div class="outline-text-3" id="text-org84cbf73">
 </div>
-<div id="outline-container-orgcb72e34" class="outline-4">
-<h4 id="orgcb72e34">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-orgcb72e34">
+<div id="outline-container-org03718ec" class="outline-4">
+<h4 id="org03718ec">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org03718ec">
 <p>
 <b>Teorema 1.1 (Existência de Inverso em \(K[x]/(f(x))\)).</b> Seja \(K\) um corpo e \(f \in K[x]\) um polinômio irredutível. Para todo polinômio \(a \in K[x]\) não divisível por \(f\) (isto é, \(a \not\equiv 0 \pmod{f}\)), tem-se \(\gcd(a, f) = 1\). Pela Identidade de Bézout em \(K[x]\), existem \(u, v \in K[x]\) tais que
 \[u(x)a(x) + v(x)f(x) = 1.\]
@@ -120,9 +120,9 @@ provando que \(\overline{u(x)}\) é o inverso multiplicativo de \(\overline{a(x)
 </p>
 </div>
 </div>
-<div id="outline-container-orgd0528df" class="outline-4">
-<h4 id="orgd0528df">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-orgd0528df">
+<div id="outline-container-org2116fa3" class="outline-4">
+<h4 id="org2116fa3">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org2116fa3">
 <p>
 Abaixo formalizamos a relação de congruência módulo \(f\) em um anel comutativo abstrato de polinômios (via relação de divisibilidade `f ∣ (a - b)`) e provamos formalmente que a identidade de Bézout \(u \cdot a + v \cdot f = 1\) implica \(u \cdot a \equiv 1 \pmod{f}\):
 </p>
@@ -191,9 +191,9 @@ end StrangeAlgebras.Extensions
 </div>
 </div>
 </div>
-<div id="outline-container-org3b0b229" class="outline-2">
-<h2 id="org3b0b229">Motor Computacional em Rust: Extensões \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\)</h2>
-<div class="outline-text-2" id="text-org3b0b229">
+<div id="outline-container-org2cdd879" class="outline-2">
+<h2 id="org2cdd879">Motor Computacional em Rust: Extensões \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\)</h2>
+<div class="outline-text-2" id="text-org2cdd879">
 <p>
 No Rust, utilizamos uma <b>trait</b> `ModulusPoly&lt;K&gt;` para encapsular o polinômio irredutível \(f(x) \in K[x]\) em nível de tipo. Isso permite construir corpos finitos distintos — como \(\mathbb{F}_{2^4}\) (com \(x^4 + x + 1\)) e \(\mathbb{F}_{2^8}\) (corpo do padrão criptográfico AES, com \(x^8 + x^4 + x^3 + x + 1\)) — com segurança estática de tipos (impedindo somar elementos de corpos diferentes!).
 </p>
@@ -457,9 +457,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org51d687b" class="outline-2">
-<h2 id="org51d687b">Conexão com os Próximos Capítulos do Lang (Teoria de Galois — Cap. VI)</h2>
-<div class="outline-text-2" id="text-org51d687b">
+<div id="outline-container-org8d7cbc9" class="outline-2">
+<h2 id="org8d7cbc9">Conexão com os Próximos Capítulos do Lang (Teoria de Galois — Cap. VI)</h2>
+<div class="outline-text-2" id="text-org8d7cbc9">
 <p>
 Com `ExtField&lt;K, M&gt;` e `is<sub>irreducible</sub><sub>fp</sub>` implementados, o próximo passo natural no projeto `StrangeAlgebras` é o <b><b>Capítulo VI do Lang (Teoria de Galois)</b></b>:
 </p>

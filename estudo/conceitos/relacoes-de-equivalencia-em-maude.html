@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-06 Sun 22:19 -->
+<!-- 2026-12-06 Sun 22:42 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Equivalência em Maude</title>
@@ -62,25 +62,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgfff0eda">Visão Geral</a></li>
-<li><a href="#org87ca524">Módulo Funcional <code>EQUIVALENCE-RELATION</code></a></li>
-<li><a href="#org582fce4">Redução Executável</a></li>
-<li><a href="#orgcb3924f">Conexões</a></li>
-<li><a href="#orge3b65a9">Citada em</a></li>
+<li><a href="#org707d063">Visão Geral</a></li>
+<li><a href="#orgb370ac7">Módulo Funcional <code>EQUIVALENCE-RELATION</code></a></li>
+<li><a href="#org9befa5e">Redução Executável</a></li>
+<li><a href="#org2a1520d">Conexões</a></li>
+<li><a href="#org6a78631">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgfff0eda" class="outline-2">
-<h2 id="orgfff0eda">Visão Geral</h2>
-<div class="outline-text-2" id="text-orgfff0eda">
+<div id="outline-container-org707d063" class="outline-2">
+<h2 id="org707d063">Visão Geral</h2>
+<div class="outline-text-2" id="text-org707d063">
 <p>
 Na lógica equacional do Maude, toda igualdade <code>eq t1 = t2</code> já define implicitamente uma <b><b>congruência</b></b> (uma <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a> compatível com os construtores). Quando queremos computar explicitamente o quociente de uma <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a> finita \(R\), construímos o <b><b>fecho reflexivo-simétrico-transitivo</b></b> de \(R\) e extraímos a classe de equivalência \([x]_{\sim}\).
 </p>
 </div>
 </div>
-<div id="outline-container-org87ca524" class="outline-2">
-<h2 id="org87ca524">Módulo Funcional <code>EQUIVALENCE-RELATION</code></h2>
-<div class="outline-text-2" id="text-org87ca524">
+<div id="outline-container-orgb370ac7" class="outline-2">
+<h2 id="orgb370ac7">Módulo Funcional <code>EQUIVALENCE-RELATION</code></h2>
+<div class="outline-text-2" id="text-orgb370ac7">
 <div class="org-src-container">
 <pre class="src src-maude">fmod EQUIVALENCE-RELATION is
   protecting BOOL .
@@ -146,9 +146,9 @@ endfm
 </div>
 </div>
 </div>
-<div id="outline-container-org582fce4" class="outline-2">
-<h2 id="org582fce4">Redução Executável</h2>
-<div class="outline-text-2" id="text-org582fce4">
+<div id="outline-container-org9befa5e" class="outline-2">
+<h2 id="org9befa5e">Redução Executável</h2>
+<div class="outline-text-2" id="text-org9befa5e">
 <div class="org-src-container">
 <pre class="src src-maude">--- Partindo apenas de a ~ b e b ~ c sobre {a, b, c, d}:
 reduce classOf(a, equivClosure(a | b | c | d, (a, b) ; (b, c))) .
@@ -160,9 +160,9 @@ reduce classOf(d, equivClosure(a | b | c | d, (a, b) ; (b, c))) .
 </div>
 </div>
 </div>
-<div id="outline-container-orgcb3924f" class="outline-2">
-<h2 id="orgcb3924f">Conexões</h2>
-<div class="outline-text-2" id="text-orgcb3924f">
+<div id="outline-container-org2a1520d" class="outline-2">
+<h2 id="org2a1520d">Conexões</h2>
+<div class="outline-text-2" id="text-org2a1520d">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li>Base relacional em Maude: <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a></li>
@@ -171,9 +171,9 @@ reduce classOf(d, equivClosure(a | b | c | d, (a, b) ; (b, c))) .
 </ul>
 </div>
 </div>
-<div id="outline-container-orge3b65a9" class="outline-2">
-<h2 id="orge3b65a9">Citada em</h2>
-<div class="outline-text-2" id="text-orge3b65a9">
+<div id="outline-container-org6a78631" class="outline-2">
+<h2 id="org6a78631">Citada em</h2>
+<div class="outline-text-2" id="text-org6a78631">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-lean-4.html">Relações de Equivalência em Lean 4</a></li>
