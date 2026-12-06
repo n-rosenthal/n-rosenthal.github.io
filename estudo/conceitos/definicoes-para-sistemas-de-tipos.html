@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-11-30 Mon 00:10 -->
+<!-- 2026-12-06 Sun 22:19 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Definições para Sistemas de Tipos</title>
@@ -29,41 +29,41 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org4a9be66">Definições</a>
+<li><a href="#orgeb0ae2a">Definições</a>
 <ul>
-<li><a href="#org608faf5">Uma Definição Geral (Peirce, 2002)</a>
+<li><a href="#orgedae210">Uma Definição Geral (Peirce, 2002)</a>
 <ul>
-<li><a href="#org967bf21">Breve Histórico da <i>Teoria dos Tipos</i></a></li>
-<li><a href="#orgd169944">Classificação quanto à Praticidade</a></li>
-<li><a href="#org97f6254">Para que serve um sistema de tipos</a></li>
+<li><a href="#org5036566">Breve Histórico da <i>Teoria dos Tipos</i></a></li>
+<li><a href="#org0e3fee8">Classificação quanto à Praticidade</a></li>
+<li><a href="#org4671938">Para que serve um sistema de tipos</a></li>
 </ul>
 </li>
-<li><a href="#orgfe99c82">Sistemas de Tipos Estáticos e Dinâmicos</a></li>
+<li><a href="#orgf36b7c8">Sistemas de Tipos Estáticos e Dinâmicos</a></li>
 </ul>
 </li>
-<li><a href="#org42e3995">Citada em</a></li>
+<li><a href="#org3d830ae">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org4a9be66" class="outline-2">
-<h2 id="org4a9be66">Definições</h2>
-<div class="outline-text-2" id="text-org4a9be66">
+<div id="outline-container-orgeb0ae2a" class="outline-2">
+<h2 id="orgeb0ae2a">Definições</h2>
+<div class="outline-text-2" id="text-orgeb0ae2a">
 <p>
 Sistemas de Tipos são <a href="/estudo/conceitos/frameworks-de-metodos-formais.html">um tipo de <i>framework</i> em Métodos Formais</a>
 </p>
 </div>
-<div id="outline-container-org608faf5" class="outline-3">
-<h3 id="org608faf5">Uma Definição Geral (Peirce, 2002)</h3>
-<div class="outline-text-3" id="text-org608faf5">
+<div id="outline-container-orgedae210" class="outline-3">
+<h3 id="orgedae210">Uma Definição Geral (Peirce, 2002)</h3>
+<div class="outline-text-3" id="text-orgedae210">
 <blockquote>
 <p>
 A type system is a tractable syntactic method for proving the absence of certain program behaviors by classifying phrases according to the kinds of values they compute.
 </p>
 </blockquote>
 </div>
-<div id="outline-container-org967bf21" class="outline-4">
-<h4 id="org967bf21">Breve Histórico da <i>Teoria dos Tipos</i></h4>
-<div class="outline-text-4" id="text-org967bf21">
+<div id="outline-container-org5036566" class="outline-4">
+<h4 id="org5036566">Breve Histórico da <i>Teoria dos Tipos</i></h4>
+<div class="outline-text-4" id="text-org5036566">
 <p>
 São, portantom <i>ferramentas</i> para o estudo de <code>[programas]</code> e para a análise de Linguagens de Programação. São frutos da <code>[Teoria dos Tipos]</code>, um vasto campo interseccional da Lógica, da Matemática e da Filosofia, formalizado no início do século XX por <code>[Bertrand Russel]</code> <code>(1902... )</code> para o tratamento de paradoxos na formalização das fundações da Matemática. Ao longo do século XX, <i>tipos</i> foram utilizados como ferramentas na <code>[Teoria das Provas]</code> e permearam tanto a Filosofia quanto a Ciência, no geral.
 </p>
@@ -75,9 +75,9 @@ Major landmarks in this area include Russell’s original <code>ramified theory 
 </blockquote>
 </div>
 </div>
-<div id="outline-container-orgd169944" class="outline-4">
-<h4 id="orgd169944">Classificação quanto à Praticidade</h4>
-<div class="outline-text-4" id="text-orgd169944">
+<div id="outline-container-org0e3fee8" class="outline-4">
+<h4 id="org0e3fee8">Classificação quanto à Praticidade</h4>
+<div class="outline-text-4" id="text-org0e3fee8">
 <p>
 Em Ciência da Computação, podemos dividir os sistemas de tipos em duas categorias, <b>para fins pragmáticos</b>,
 </p>
@@ -97,14 +97,14 @@ mas ambas comunidades utilizam conceitos, notações e técnicas em comum, apesa
 </p>
 </div>
 </div>
-<div id="outline-container-org97f6254" class="outline-4">
-<h4 id="org97f6254">Para que serve um sistema de tipos</h4>
-<div class="outline-text-4" id="text-org97f6254">
+<div id="outline-container-org4671938" class="outline-4">
+<h4 id="org4671938">Para que serve um sistema de tipos</h4>
+<div class="outline-text-4" id="text-org4671938">
 <p>
 Sistemas de Tipos servem, dentre outras finalidades, à <b>classificação</b> de termos de uma linguagem, de acordo com <b>os valores que os termos produzem</b> (uma vez reduzidos à sua <code>[forma normal]</code>, isto é, quando <i>executados</i>). Um sistema de tipos pode ser visto como uma maneira de <b>computar, <i>aproximada</i> e <i>estaticamente</i>, o comportamento de um termo em um programa.</b>
 </p>
 
-<div class="nota" id="org2506c69">
+<div class="nota" id="orgfce52e2">
 <p>
 Dizemos que sistemas de tipos computam tipos à termos de forma <b>composicional</b>, isto é, (em sistemas <i>estáticos</i>) o <b>tipo de uma expressão</b> depende única e exclusivamente dos <b>tipos de suas sub-expressões</b>.
 </p>
@@ -113,9 +113,9 @@ Dizemos que sistemas de tipos computam tipos à termos de forma <b>composicional
 </div>
 </div>
 </div>
-<div id="outline-container-orgfe99c82" class="outline-3">
-<h3 id="orgfe99c82">Sistemas de Tipos Estáticos e Dinâmicos</h3>
-<div class="outline-text-3" id="text-orgfe99c82">
+<div id="outline-container-orgf36b7c8" class="outline-3">
+<h3 id="orgf36b7c8">Sistemas de Tipos Estáticos e Dinâmicos</h3>
+<div class="outline-text-3" id="text-orgf36b7c8">
 <p>
 Um sistema de tipos é &#x2026;&#x2026;&#x2026;. <b>latente</b> quando <i>type tags</i>, ou <b>rótulos de tipos</b>, são utilizados para diferenciar estruturas no <code>[heap]</code>.
 </p>
@@ -162,9 +162,9 @@ The bad behaviors that can be eliminated by the type system in a given language 
 </div>
 </div>
 </div>
-<div id="outline-container-org42e3995" class="outline-2">
-<h2 id="org42e3995">Citada em</h2>
-<div class="outline-text-2" id="text-org42e3995">
+<div id="outline-container-org3d830ae" class="outline-2">
+<h2 id="org3d830ae">Citada em</h2>
+<div class="outline-text-2" id="text-org3d830ae">
 <ul class="backlinks">
 <li><a href="/sinteses/introducao-aos-metodos-formais.html">Introdução aos Métodos Formais</a></li>
 </ul>

@@ -4,7 +4,13 @@
   <link href="https://n-rosenthal.github.io/feed.xml" rel="self"/>
   <link href="https://n-rosenthal.github.io/"/>
   <id>https://n-rosenthal.github.io/</id>
-  <updated>2026-11-28T00:00:00Z</updated>
+  <updated>2026-12-06T00:00:00Z</updated>
+  <entry>
+    <title>Anotações em Interação Humano-Computador e Experiência de Usuário</title>
+    <link href="https://n-rosenthal.github.io/estudos/anotacoes-em-interacao-humano-computador-e-experiencia-de-usuario.html"/>
+    <id>https://n-rosenthal.github.io/estudos/anotacoes-em-interacao-humano-computador-e-experiencia-de-usuario.html</id>
+    <updated>2026-12-06T00:00:00Z</updated>
+  </entry>
   <entry>
     <title>(definition-1) Relação Binária</title>
     <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-binary-relation.html"/>
@@ -207,12 +213,5 @@
     <id>https://n-rosenthal.github.io/estudo/conceitos/magmas-e-semigrupos-em-rust.html</id>
     <updated>2026-11-27T00:00:00Z</updated>
     <summary>Implementação das traits Magma e Semigroup em Rust, redução paralela/associativa (sconcat), semigrupo livre e tabela de Cayley finita.</summary>
-  </entry>
-  <entry>
-    <title>Operação Binária</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/operacao-binaria.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/operacao-binaria.html</id>
-    <updated>2026-11-27T00:00:00Z</updated>
-    <summary>Definição de lei de composição interna (operação binária), associatividade, comutatividade, elemento neutro, inversos e distributividade.</summary>
   </entry>
 </feed>
