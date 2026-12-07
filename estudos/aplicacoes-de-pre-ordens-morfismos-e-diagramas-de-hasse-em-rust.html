@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-06 Sun 23:12 -->
+<!-- 2026-12-07 Mon 10:53 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Aplicações de Pré-ordens, Morfismos e Diagramas de Hasse em Rust</title>
@@ -62,29 +62,29 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1957148">Aplicações Integradas</a>
+<li><a href="#orge81f48d">Aplicações Integradas</a>
 <ul>
-<li><a href="#org42e98f1">Importações</a></li>
-<li><a href="#org6169ce1">Aplicação 1: Resolução de Dependências e Detecção de Ciclos Mútuos</a></li>
-<li><a href="#org7363193">Aplicação 2: Reticulado de Divisibilidade nos Inteiros</a></li>
-<li><a href="#orgc2a7e4f">Aplicação 3: Interpretação Abstrata e Análise de Sinais via Conexão de Galois</a></li>
-<li><a href="#org14726c2">Aplicação 4: Triagem Multicritério (Produto, Ordem Lexicográfica e Dualidade)</a></li>
-<li><a href="#org5b8fde0">Suíte de Verificação (<code>cargo test</code>)</a></li>
+<li><a href="#org5b07de2">Importações</a></li>
+<li><a href="#orgae5cf00">Aplicação 1: Resolução de Dependências e Detecção de Ciclos Mútuos</a></li>
+<li><a href="#org0a8f7d5">Aplicação 2: Reticulado de Divisibilidade nos Inteiros</a></li>
+<li><a href="#org31b4bd5">Aplicação 3: Interpretação Abstrata e Análise de Sinais via Conexão de Galois</a></li>
+<li><a href="#org90eb68e">Aplicação 4: Triagem Multicritério (Produto, Ordem Lexicográfica e Dualidade)</a></li>
+<li><a href="#orgcc662e5">Suíte de Verificação (<code>cargo test</code>)</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org1957148" class="outline-2">
-<h2 id="org1957148">Aplicações Integradas</h2>
-<div class="outline-text-2" id="text-org1957148">
+<div id="outline-container-orge81f48d" class="outline-2">
+<h2 id="orge81f48d">Aplicações Integradas</h2>
+<div class="outline-text-2" id="text-orge81f48d">
 <p>
 Este estudo reúne quatro domínios práticos que exercitam todo o ecossistema construído nos módulos anteriores (<code>lib.rs</code>, <code>operations.rs</code>, <code>morphisms.rs</code> e <code>hasse.rs</code>), conectando teoria da ordem, análise estática e algoritmos em grafos.
 </p>
 </div>
-<div id="outline-container-org42e98f1" class="outline-3">
-<h3 id="org42e98f1">Importações</h3>
-<div class="outline-text-3" id="text-org42e98f1">
+<div id="outline-container-org5b07de2" class="outline-3">
+<h3 id="org5b07de2">Importações</h3>
+<div class="outline-text-3" id="text-org5b07de2">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{BTreeSet, HashMap, HashSet};
 
@@ -96,9 +96,9 @@ use crate::{OrderError, PartialOrderSet, Preorder, PreorderSet, Relation};
 </div>
 </div>
 </div>
-<div id="outline-container-org6169ce1" class="outline-3">
-<h3 id="org6169ce1">Aplicação 1: Resolução de Dependências e Detecção de Ciclos Mútuos</h3>
-<div class="outline-text-3" id="text-org6169ce1">
+<div id="outline-container-orgae5cf00" class="outline-3">
+<h3 id="orgae5cf00">Aplicação 1: Resolução de Dependências e Detecção de Ciclos Mútuos</h3>
+<div class="outline-text-3" id="text-orgae5cf00">
 <p>
 Considere um sistema de compilação ou gerenciador de pacotes em que uma aresta direcionada \( u \to v \) significa <b>"\( u \) deve ser compilado antes de \( v \)"</b> (isto é, \( v \) depende de \( u \)).
 </p>
@@ -169,9 +169,9 @@ pub fn analyze_build_dependencies() -&gt; BuildPlanReport {
 </div>
 </div>
 </div>
-<div id="outline-container-org7363193" class="outline-3">
-<h3 id="org7363193">Aplicação 2: Reticulado de Divisibilidade nos Inteiros</h3>
-<div class="outline-text-3" id="text-org7363193">
+<div id="outline-container-org0a8f7d5" class="outline-3">
+<h3 id="org0a8f7d5">Aplicação 2: Reticulado de Divisibilidade nos Inteiros</h3>
+<div class="outline-text-3" id="text-org0a8f7d5">
 <p>
 Sobre o conjunto de inteiros \( \mathbb{Z} \), a relação de divisibilidade \( a \preceq b \iff a \mid b \) é uma <b>pré-ordem genuína</b>, pois \( a \mid -a \) e \( -a \mid a \) implicam \( a \sim -a \) sem que \( a = -a \).
 </p>
@@ -232,9 +232,9 @@ pub fn analyze_divisibility_lattice() -&gt; DivisibilityReport {
 </div>
 </div>
 </div>
-<div id="outline-container-orgc2a7e4f" class="outline-3">
-<h3 id="orgc2a7e4f">Aplicação 3: Interpretação Abstrata e Análise de Sinais via Conexão de Galois</h3>
-<div class="outline-text-3" id="text-orgc2a7e4f">
+<div id="outline-container-org31b4bd5" class="outline-3">
+<h3 id="org31b4bd5">Aplicação 3: Interpretação Abstrata e Análise de Sinais via Conexão de Galois</h3>
+<div class="outline-text-3" id="text-org31b4bd5">
 <p>
 Na verificação estática de programas, aproxima-se um domínio concreto de conjuntos de valores por um domínio abstrato finito usando uma <b>conexão de Galois</b> \( \alpha \dashv \gamma \):
 </p>
@@ -359,9 +359,9 @@ pub fn build_sign_galois_connection() -&gt; SignAnalysisReport {
 </div>
 </div>
 </div>
-<div id="outline-container-org14726c2" class="outline-3">
-<h3 id="org14726c2">Aplicação 4: Triagem Multicritério (Produto, Ordem Lexicográfica e Dualidade)</h3>
-<div class="outline-text-3" id="text-org14726c2">
+<div id="outline-container-org90eb68e" class="outline-3">
+<h3 id="org90eb68e">Aplicação 4: Triagem Multicritério (Produto, Ordem Lexicográfica e Dualidade)</h3>
+<div class="outline-text-3" id="text-org90eb68e">
 <p>
 Na priorização de tarefas de engenharia, cada tarefa \( t \) possui dois atributos: <b>severidade</b> \( s(t) \in \{1, 2, 3\} \) (quanto maior, mais urgente) e <b>esforço</b> \( e(t) \in \{1, 2, 5\} \) (quanto menor, mais desejável — modelado via <code>Dual</code>).
 </p>
@@ -479,9 +479,9 @@ pub fn triage_tasks() -&gt; TriageReport {
 </div>
 </div>
 </div>
-<div id="outline-container-org5b8fde0" class="outline-3">
-<h3 id="org5b8fde0">Suíte de Verificação (<code>cargo test</code>)</h3>
-<div class="outline-text-3" id="text-org5b8fde0">
+<div id="outline-container-orgcc662e5" class="outline-3">
+<h3 id="orgcc662e5">Suíte de Verificação (<code>cargo test</code>)</h3>
+<div class="outline-text-3" id="text-orgcc662e5">
 <p>
 Os testes abaixo validam cada propriedade matemática demonstrada nas quatro aplicações.
 </p>
