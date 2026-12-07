@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-07 Mon 10:53 -->
+<!-- 2026-12-07 Mon 11:03 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Operação Binária Magma e Semigrupo</title>
@@ -63,22 +63,22 @@ Definição formal de magma e semigrupo, associatividade generalizada, elementos
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd7fbf0c">Definição Formal</a></li>
-<li><a href="#org62e744c">Propriedades Fundamentais de uma Operação \(\star : S \times S \to S\)</a></li>
-<li><a href="#org40738d5">Propriedade Mista: Distributividade</a></li>
-<li><a href="#orgadc6e70">Teorema Elementar (Unicidade da Identidade e dos Inversos)</a></li>
-<li><a href="#org78d312b">Conexões</a></li>
-<li><a href="#orgf4d7dfe">Definição Formal</a></li>
-<li><a href="#org5dab919">Subestruturas e Construções Fundamentais</a></li>
-<li><a href="#orgad7c7f7">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</a></li>
-<li><a href="#orgf827db9">Realizações Computacionais e Formais</a></li>
-<li><a href="#org8fa5b30">Citada em</a></li>
+<li><a href="#org01a5c50">Definição Formal</a></li>
+<li><a href="#org4639b1b">Propriedades Fundamentais de uma Operação \(\star : S \times S \to S\)</a></li>
+<li><a href="#orgade3d42">Propriedade Mista: Distributividade</a></li>
+<li><a href="#org437475a">Teorema Elementar (Unicidade da Identidade e dos Inversos)</a></li>
+<li><a href="#org5794d5a">Conexões</a></li>
+<li><a href="#orgfdcea46">Definição Formal</a></li>
+<li><a href="#org87766e9">Subestruturas e Construções Fundamentais</a></li>
+<li><a href="#orgb1ded46">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</a></li>
+<li><a href="#orgb4acfcc">Realizações Computacionais e Formais</a></li>
+<li><a href="#org90cabf2">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgd7fbf0c" class="outline-2">
-<h2 id="orgd7fbf0c">Definição Formal</h2>
-<div class="outline-text-2" id="text-orgd7fbf0c">
+<div id="outline-container-org01a5c50" class="outline-2">
+<h2 id="org01a5c50">Definição Formal</h2>
+<div class="outline-text-2" id="text-org01a5c50">
 <p>
 Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a>. Uma <b><b>operação binária</b></b> (ou <b><b>lei de composição interna</b></b>) sobre \(S\) é uma [BROKEN LINK:  "algebra&#x2013;function&#x2013;def"] definida no <a href="/estudo/conceitos/produto-cartesiano.html">Produto Cartesiano</a> \(S \times S\) com valores em \(S\):
 \[\star : S \times S \to S, \qquad (a, b) \mapsto a \star b.\]
@@ -86,9 +86,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a>. Uma <b><b>
 </p>
 </div>
 </div>
-<div id="outline-container-org62e744c" class="outline-2">
-<h2 id="org62e744c">Propriedades Fundamentais de uma Operação \(\star : S \times S \to S\)</h2>
-<div class="outline-text-2" id="text-org62e744c">
+<div id="outline-container-org4639b1b" class="outline-2">
+<h2 id="org4639b1b">Propriedades Fundamentais de uma Operação \(\star : S \times S \to S\)</h2>
+<div class="outline-text-2" id="text-org4639b1b">
 <ol class="org-ol">
 <li><b>Associatividade:</b>
 \[\forall a, b, c \in S,\quad (a \star b) \star c = a \star (b \star c).\]
@@ -103,9 +103,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a>. Uma <b><b>
 </ol>
 </div>
 </div>
-<div id="outline-container-org40738d5" class="outline-2">
-<h2 id="org40738d5">Propriedade Mista: Distributividade</h2>
-<div class="outline-text-2" id="text-org40738d5">
+<div id="outline-container-orgade3d42" class="outline-2">
+<h2 id="orgade3d42">Propriedade Mista: Distributividade</h2>
+<div class="outline-text-2" id="text-orgade3d42">
 <p>
 Dadas duas operações binárias \(+\) (adição) e \(\cdot\) (multiplicação) sobre o mesmo conjunto \(S\), dizemos que \(\cdot\) é <b><b>distributiva</b></b> em relação a \(+\) se, para quaisquer \(a, b, c \in S\):
 </p>
@@ -115,9 +115,9 @@ Dadas duas operações binárias \(+\) (adição) e \(\cdot\) (multiplicação) 
 </ul>
 </div>
 </div>
-<div id="outline-container-orgadc6e70" class="outline-2">
-<h2 id="orgadc6e70">Teorema Elementar (Unicidade da Identidade e dos Inversos)</h2>
-<div class="outline-text-2" id="text-orgadc6e70">
+<div id="outline-container-org437475a" class="outline-2">
+<h2 id="org437475a">Teorema Elementar (Unicidade da Identidade e dos Inversos)</h2>
+<div class="outline-text-2" id="text-org437475a">
 <p>
 <b>Proposição.</b> Seja \(\star : S \times S \to S\) uma operação binária:
 </p>
@@ -135,9 +135,9 @@ Dadas duas operações binárias \(+\) (adição) e \(\cdot\) (multiplicação) 
 </ol>
 </div>
 </div>
-<div id="outline-container-org78d312b" class="outline-2">
-<h2 id="org78d312b">Conexões</h2>
-<div class="outline-text-2" id="text-org78d312b">
+<div id="outline-container-org5794d5a" class="outline-2">
+<h2 id="org5794d5a">Conexões</h2>
+<div class="outline-text-2" id="text-org5794d5a">
 <ul class="org-ul">
 <li>Domínio da operação: <a href="/estudo/conceitos/produto-cartesiano.html">Produto Cartesiano</a></li>
 <li>Natureza funcional: [BROKEN LINK:  "algebra&#x2013;function&#x2013;def"]</li>
@@ -148,9 +148,9 @@ Dadas duas operações binárias \(+\) (adição) e \(\cdot\) (multiplicação) 
 </p>
 </div>
 </div>
-<div id="outline-container-orgf4d7dfe" class="outline-2">
-<h2 id="orgf4d7dfe">Definição Formal</h2>
-<div class="outline-text-2" id="text-orgf4d7dfe">
+<div id="outline-container-orgfdcea46" class="outline-2">
+<h2 id="orgfdcea46">Definição Formal</h2>
+<div class="outline-text-2" id="text-orgfdcea46">
 <p>
 Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de uma <a href="/estudo/conceitos/operacao-binaria.html">Operação Binária</a> interna \(\star : S \times S \to S\):
 </p>
@@ -161,9 +161,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ol>
 </div>
 </div>
-<div id="outline-container-org5dab919" class="outline-2">
-<h2 id="org5dab919">Subestruturas e Construções Fundamentais</h2>
-<div class="outline-text-2" id="text-org5dab919">
+<div id="outline-container-org87766e9" class="outline-2">
+<h2 id="org87766e9">Subestruturas e Construções Fundamentais</h2>
+<div class="outline-text-2" id="text-org87766e9">
 <ul class="org-ul">
 <li><b>Subsemigrupo:</b> Um subconjunto \(T \subseteq S\) tal que \(\forall a, b \in T,\; a \star b \in T\) (fechado sob \(\star\); a associatividade é herdada de \(S\)).</li>
 <li><b>Semigrupo Oposto (\(S^{\mathrm{op}}\)):</b> Dado um semigrupo \((S, \star)\), definimos \((S, \star^{\mathrm{op}})\) por \(a \star^{\mathrm{op}} b := b \star a\).</li>
@@ -172,9 +172,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ul>
 </div>
 </div>
-<div id="outline-container-orgad7c7f7" class="outline-2">
-<h2 id="orgad7c7f7">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</h2>
-<div class="outline-text-2" id="text-orgad7c7f7">
+<div id="outline-container-orgb1ded46" class="outline-2">
+<h2 id="orgb1ded46">Teorema Fundamental (Associatividade Generalizada — Lang, Cap. I, §1)</h2>
+<div class="outline-text-2" id="text-orgb1ded46">
 <p>
 <b>Teorema.</b> Seja \((S, \star)\) um semigrupo. Para qualquer sequência finita \(a_1, a_2, \dots, a_n \in S\) (\(n \ge 1\)), todas as parentizações possíveis da expressão \(a_1 \star a_2 \star \dots \star a_n\) produzem exatamente o mesmo elemento de \(S\).
 </p>
@@ -193,9 +193,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf827db9" class="outline-2">
-<h2 id="orgf827db9">Realizações Computacionais e Formais</h2>
-<div class="outline-text-2" id="text-orgf827db9">
+<div id="outline-container-orgb4acfcc" class="outline-2">
+<h2 id="orgb4acfcc">Realizações Computacionais e Formais</h2>
+<div class="outline-text-2" id="text-orgb4acfcc">
 <ul class="org-ul">
 <li>Especificação equacional com atributo <code>[assoc]</code> em Maude: <a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
 <li>Formalização dependente e prova da associatividade em Lean 4: <a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
@@ -203,9 +203,9 @@ Seja \(S\) um <a href="/estudo/conceitos/conjunto.html">Conjunto</a> munido de u
 </ul>
 </div>
 </div>
-<div id="outline-container-org8fa5b30" class="outline-2">
-<h2 id="org8fa5b30">Citada em</h2>
-<div class="outline-text-2" id="text-org8fa5b30">
+<div id="outline-container-org90cabf2" class="outline-2">
+<h2 id="org90cabf2">Citada em</h2>
+<div class="outline-text-2" id="text-org90cabf2">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
 <li><a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>

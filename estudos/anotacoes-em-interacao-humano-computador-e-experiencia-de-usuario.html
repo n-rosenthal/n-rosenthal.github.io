@@ -1,11 +1,12 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-07 Mon 10:53 -->
+<!-- 2026-12-07 Mon 11:03 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Anotações em Interação Humano-Computador e Experiência de Usuário</title>
+<title>Interação Humano-Computador e Experiência do Usuário</title>
 <meta name="author" content="n-rosenthal" />
+<meta name="description" content="Material de revisão sobre Interação Humano-Computador, ergonomia, usabilidade e experiência do usuário." />
 <meta name="generator" content="Org Mode" />
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/estudo.css">
@@ -14,1561 +15,4267 @@
 <link rel="stylesheet" href="/css/previa.css">
 <script defer src="/js/previa.js"></script>
 <meta property="og:type" content="article">
-<meta property="og:title" content="Anotações em Interação Humano-Computador e Experiência de Usuário">
-<meta property="og:description" content="">
+<meta property="og:title" content="Interação Humano-Computador e Experiência do Usuário">
+<meta property="og:description" content="Material de revisão sobre Interação Humano-Computador, ergonomia, usabilidade e experiência do usuário.">
 <meta property="og:url" content="https://n-rosenthal.github.io/estudos/anotacoes-em-interacao-humano-computador-e-experiencia-de-usuario.html">
-<script>
-  window.MathJax = {
-    tex: {
-      ams: {
-        multlineWidth: '85%'
-      },
-      tags: 'ams',
-      tagSide: 'right',
-      tagIndent: '.8em'
-    },
-    chtml: {
-      scale: 1.0,
-      displayAlign: 'center',
-      displayIndent: '0em'
-    },
-    svg: {
-      scale: 1.0,
-      displayAlign: 'center',
-      displayIndent: '0em'
-    },
-    output: {
-      font: 'mathjax-modern',
-      displayOverflow: 'overflow'
-    }
-  };
-</script>
-
-<script
-  id="MathJax-script"
-  async
-  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-</script>
 </head>
 <body>
 <div id="preamble" class="status">
-<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>43 min de leitura</span><span>criada em 2026-12-06</span><span>atualizada em 2026-12-07</span></div>
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-outro">estudo</span><span>41 min de leitura</span><span>criada em 2026-12-07</span><span>atualizada em 2026-12-07</span></div>
 </div>
 <div id="content" class="content">
 <header>
-<h1 class="title">Anotações em Interação Humano-Computador e Experiência de Usuário</h1>
+<h1 class="title">Interação Humano-Computador e Experiência do Usuário</h1>
+<p class="subtitle" role="doc-subtitle">Resumo e questões para a avaliação final</p>
 </header><nav id="table-of-contents" role="doc-toc">
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5d781a6">Questionários</a>
+<li><a href="#org46c1efc">1. Fundamentos de Interação Humano-Computador</a>
 <ul>
-<li><a href="#org0b702d2">Aspectos Cognitivos da <i>Interação Humano-Computador</i></a>
+<li><a href="#org010f59d">1.1. O que é IHC?</a></li>
+<li><a href="#orga843a95">1.2. Evolução histórica da interação</a></li>
+<li><a href="#orgb2b3850">1.3. Interface e núcleo funcional</a></li>
+<li><a href="#org6ab6a49">1.4. Affordance e Signifier</a>
 <ul>
-<li><a href="#org9646926">\( \aleph_1 \)</a></li>
-<li><a href="#orgafd6c73">\( \aleph_2 \)</a></li>
+<li><a href="#orgc5f4171">Affordance</a></li>
+<li><a href="#org1f06db8">Signifier</a></li>
+<li><a href="#orge5481b5">Diferença fundamental</a></li>
 </ul>
 </li>
-<li><a href="#org314398f">Estilos e Metáforas</a>
+</ul>
+</li>
+<li><a href="#orgcc20ce3">2. Aspectos Cognitivos da Interação</a>
 <ul>
-<li><a href="#org9a3dbb3">\( \beth_1 \)</a></li>
-<li><a href="#org837abd1">\( \beth_2 \)</a></li>
-<li><a href="#orgfa80b1a">\( \beth_3 \)</a></li>
-</ul>
-</li>
-<li><a href="#orgf53f6da"><i>Design</i> de Interação</a>
+<li><a href="#orgdf5a3c1">2.1. Percepção</a>
 <ul>
-<li><a href="#org4de9dd3">Fases do <i>design</i> e perguntas pertinentes</a></li>
-<li><a href="#orgf653710">Golfos e Execução e de Avaliação</a></li>
+<li><a href="#org1fd201a">Processamento pré-atentivo</a></li>
 </ul>
 </li>
-<li><a href="#orga200595">Introdução à <b>XR</b></a></li>
-<li><a href="#orge83a9ca">Avaliação Preditiva</a></li>
-<li><a href="#orgb45f844">Avaliação Formativa</a></li>
-</ul>
-</li>
-<li><a href="#org9207a37">Avaliação \( \gimel_1 \)</a>
+<li><a href="#org784faea">2.2. Atenção</a>
 <ul>
-<li><a href="#org190f8c0">\( Q_1 \)</a></li>
-<li><a href="#org5ee24c0">\( Q_2 \)</a></li>
-<li><a href="#org4aa74fe">\( \text{Etapas do Ciclo de Concepção Ergonômica de Interfaces} \)</a></li>
-<li><a href="#orgf12efb3">\( Q_3 \) Conceitos</a></li>
+<li><a href="#orgae0cb50">Como direcionar a atenção do usuário?</a></li>
 </ul>
 </li>
-<li><a href="#orgf3c4239">Anotações</a>
+<li><a href="#org2f0ebd0">2.3. Memória</a>
 <ul>
-<li><a href="#org89b4b98">Critérios de Qualidade de Interação</a>
+<li><a href="#org5640ce2">Reconhecimento versus recordação</a></li>
+<li><a href="#orgce6f411">Influência do contexto</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org06c7dab">3. Estilos e Paradigmas de Interação</a>
 <ul>
-<li><a href="#org583c316">Usabilidade</a></li>
-<li><a href="#org332de74">Experiência do Usuêrio (UX)</a></li>
-<li><a href="#orgc84b1eb">Acessibilidade</a></li>
-<li><a href="#org7950813">Comunicabilidade</a></li>
-</ul>
-</li>
-<li><a href="#org2302b27">Heurísticas de Nielsen</a></li>
-<li><a href="#org72bfc0f">Avaliações Preditiva e Formativa</a></li>
-<li><a href="#org33fd488">Diferença entre imersão e presença em Realidade Virtual (RV)</a></li>
-<li><a href="#orga19947f">Dicas para a prova de IHC</a>
+<li><a href="#orgb24fc1e">3.1. Paradigmas de interação</a></li>
+<li><a href="#org3512745">3.2. Estilos de interação</a>
 <ul>
-<li><a href="#org4d13c48">Respostas</a></li>
+<li><a href="#orgb97a9c1">Interação baseada em comandos</a></li>
+<li><a href="#org5f45208">Interação por menus</a></li>
+<li><a href="#org583b763">Interação direta</a></li>
+<li><a href="#orgd7a6560">Interação por linguagem natural</a></li>
+<li><a href="#org8eb56ca">Interação por gestos</a></li>
+<li><a href="#orga690ca3">Interação multimodal</a></li>
 </ul>
 </li>
-<li><a href="#org9532e02">Concepção Ergonômica de Interfaces</a>
+<li><a href="#orgc54137c">3.3. Metáforas de interação</a></li>
+</ul>
+</li>
+<li><a href="#org81c31b1">4. Qualidade da Interação</a>
 <ul>
-<li><a href="#org771b7db">Um pouco mais</a></li>
+<li><a href="#orgc43b723">4.1. Critérios de qualidade</a></li>
+<li><a href="#org5a4e27f">4.2. Utilidade e Usabilidade</a>
+<ul>
+<li><a href="#org9c2c3a7">Utilidade</a></li>
+<li><a href="#org60d307e">Usabilidade</a></li>
+<li><a href="#org0a5db4c">Metas de usabilidade</a></li>
 </ul>
 </li>
-<li><a href="#orgf798044">Usabilidade e Experiência de Usuário</a></li>
-<li><a href="#org3109b72">Atenção</a></li>
+<li><a href="#org8ca4c13">4.3. Experiência do Usuário (UX)</a>
+<ul>
+<li><a href="#org0b6cba2">Metas de experiência do usuário</a></li>
+<li><a href="#org8f01e15">Diferença entre metas de usabilidade e metas de UX</a></li>
 </ul>
 </li>
+<li><a href="#org0dd494e">4.4. Acessibilidade</a></li>
+<li><a href="#org666e288">4.5. Comunicabilidade</a></li>
+</ul>
+</li>
+<li><a href="#orgc361adc">5. Heurísticas de Usabilidade de Nielsen</a>
+<ul>
+<li><a href="#org5de6d87">5.1. As dez heurísticas</a></li>
+<li><a href="#org2bcafa2">5.2. Resumo para memorizar</a></li>
+<li><a href="#org7f7f3ac">5.3. Pegadinhas</a></li>
+</ul>
+</li>
+<li><a href="#org60423db">6. Teoria da Ação de Norman</a>
+<ul>
+<li><a href="#orgb429999">6.1. Introdução</a></li>
+<li><a href="#org474c100">6.2. Golfo de Execução</a></li>
+<li><a href="#orgd8f7c12">6.3. Golfo de Avaliação</a></li>
+<li><a href="#orgc2f2dcb">6.4. As sete etapas do ciclo</a></li>
+<li><a href="#org4d8bddc">6.5. Relação entre cognição e atividade motora</a></li>
+<li><a href="#org00666c8">6.6. Como reduzir os golfos?</a></li>
+<li><a href="#org8059497">6.7. Relação com os métodos de avaliação</a></li>
+</ul>
+</li>
+<li><a href="#org1e7a582">7. Avaliação de Interfaces</a>
+<ul>
+<li><a href="#orgf5d1bde">7.1. Objetivos da avaliação</a></li>
+<li><a href="#org43a81b5">7.2. Avaliação preditiva</a>
+<ul>
+<li><a href="#org86d6f0c">Como é feita?</a></li>
+<li><a href="#org9cfa96f">Métodos importantes</a></li>
+<li><a href="#org4eabf45">Exemplo</a></li>
+</ul>
+</li>
+<li><a href="#orga6ac175">7.3. Avaliação formativa</a>
+<ul>
+<li><a href="#orgb260e85">Como é feita?</a></li>
+<li><a href="#org9c9d91f">Técnicas importantes</a></li>
+<li><a href="#org93691ac">Exemplo</a></li>
+</ul>
+</li>
+<li><a href="#org0ef77d5">7.4. Avaliação somativa</a></li>
+<li><a href="#orgf2e9ba3">7.5. Comparação entre as avaliações</a></li>
+<li><a href="#org78e77dc">7.6. Ensaios de interação</a>
+<ul>
+<li><a href="#orgd3700eb">Thinking Aloud</a></li>
+<li><a href="#orge82a977">Questionários pós-ensaio</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org4701185">8. Concepção Ergonômica de Interfaces</a>
+<ul>
+<li><a href="#org59c368e">8.1. Conceito</a></li>
+<li><a href="#org555f08a">8.2. Etapas do ciclo de concepção ergonômica</a></li>
+<li><a href="#org5bb6f8b">8.3. Análise da situação existente</a>
+<ul>
+<li><a href="#orge03c293">Principais ações</a></li>
+<li><a href="#org02bdbdf">Conhecimentos utilizados</a></li>
+<li><a href="#org4d719b4">Resultado</a></li>
+</ul>
+</li>
+<li><a href="#orgce1115e">8.4. Especificação dos requisitos</a>
+<ul>
+<li><a href="#org5fd6bcc">Principais ações</a></li>
+<li><a href="#orgdbac64d">Conhecimentos utilizados</a></li>
+<li><a href="#org1bf45cb">Resultado</a></li>
+</ul>
+</li>
+<li><a href="#org2b455a2">8.5. Projeto da interface</a>
+<ul>
+<li><a href="#orgc340cf6">Principais ações</a></li>
+<li><a href="#org3f442e9">Conhecimentos utilizados</a></li>
+<li><a href="#org47fc761">Elementos produzidos</a></li>
+<li><a href="#org3e7b022">Objetivo</a></li>
+</ul>
+</li>
+<li><a href="#org7868b93">8.6. Prototipação</a>
+<ul>
+<li><a href="#org17df3cf">Principais ações</a></li>
+<li><a href="#org3213df8">Níveis de fidelidade</a></li>
+</ul>
+</li>
+<li><a href="#orgffa33ef">8.7. Avaliação da interface</a>
+<ul>
+<li><a href="#orgf902a2f">Principais ações</a></li>
+<li><a href="#org4c3a8b4">Métodos utilizados</a></li>
+</ul>
+</li>
+<li><a href="#org89a80c8">8.8. Implementação e validação</a>
+<ul>
+<li><a href="#org84176e4">Principais ações</a></li>
+<li><a href="#org43568c3">Resultado</a></li>
+</ul>
+</li>
+<li><a href="#org32520b4">8.9. Resumo das etapas</a>
+<ul>
+<li><a href="#org3b9bf06">Associações importantes para a prova</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgd72aa24">9. Interfaces Móveis</a>
+<ul>
+<li><a href="#orgb7c4a97">9.1. Diferenças entre interfaces móveis e desktop</a>
+<ul>
+<li><a href="#orgc86ec09">Principais diferenças</a></li>
+</ul>
+</li>
+<li><a href="#orge7f5ed9">9.2. Premissas da análise contextual em dispositivos móveis</a>
+<ul>
+<li><a href="#org50672f3">Mobilidade</a></li>
+<li><a href="#org89e2a33">Diversidade de contextos</a></li>
+<li><a href="#orga17b645">Atenção dividida</a></li>
+<li><a href="#orgb17fac9">Interações curtas e frequentes</a></li>
+<li><a href="#org3b36611">Variabilidade da conectividade</a></li>
+<li><a href="#org0bac437">Limitações físicas</a></li>
+</ul>
+</li>
+<li><a href="#org42fcf22">9.3. Consequências para o projeto</a></li>
+</ul>
+</li>
+<li><a href="#orgd2fc1d8">10. Realidade Estendida (XR)</a>
+<ul>
+<li><a href="#org76dfa0a">10.1. Conceitos fundamentais</a></li>
+<li><a href="#org8c7b327">10.2. Realidade Virtual (RV)</a></li>
+<li><a href="#org4476d71">10.3. Realidade Aumentada (RA)</a></li>
+<li><a href="#org2fbe203">10.4. Realidade Mista (RM)</a></li>
+<li><a href="#org540917d">10.5. Imersão</a></li>
+<li><a href="#org8cbfa80">10.6. Presença</a></li>
+<li><a href="#orgc60ba8b">10.7. Diferença entre imersão e presença</a></li>
+<li><a href="#org35328f0">10.8. Interação isomórfica e não-isomórfica</a>
+<ul>
+<li><a href="#org3207946">Interação isomórfica</a></li>
+<li><a href="#orgba40c60">Interação não-isomórfica</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgf72a2e1">11. Experimentos Controlados</a>
+<ul>
+<li><a href="#org04f2002">11.1. Conceito</a></li>
+<li><a href="#orga30a96c">11.2. Variáveis experimentais</a>
+<ul>
+<li><a href="#orgd3c3158">Variável independente</a></li>
+<li><a href="#org04a147e">Variável dependente</a></li>
+<li><a href="#org9ff7864">Variáveis de controle</a></li>
+<li><a href="#orgde508b9">Hipótese</a></li>
+</ul>
+</li>
+<li><a href="#orgef9a45a">11.3. Exemplo de experimento</a></li>
+<li><a href="#org756ed4e">11.4. Ordem das tarefas e efeitos experimentais</a>
+<ul>
+<li><a href="#orgb36e200">Contrabalançagem</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org8ed07b8">12. Questões de Revisão</a>
+<ul>
+<li><a href="#org833206b">12.1. Aspectos Cognitivos</a>
+<ul>
+<li><a href="#org0574b9a">Questão 1</a></li>
+<li><a href="#org4d119d8">Respostas comentadas</a></li>
+</ul>
+</li>
+<li><a href="#orge4eef9b">12.2. Estilos e Metáforas</a>
+<ul>
+<li><a href="#org5257059">Questão 2</a></li>
+<li><a href="#org089e2ec">Questão 3</a></li>
+<li><a href="#org3c38a8f">Questão 4</a></li>
+</ul>
+</li>
+<li><a href="#org56be81c">12.3. Teoria da Ação</a>
+<ul>
+<li><a href="#org388ae8d">Questão 5</a></li>
+</ul>
+</li>
+<li><a href="#org903a447">12.4. Interfaces móveis</a>
+<ul>
+<li><a href="#orgdd06de3">Questão 6</a></li>
+</ul>
+</li>
+<li><a href="#org401e503">12.5. Avaliações</a>
+<ul>
+<li><a href="#org264ac60">Questão 7</a></li>
+<li><a href="#orgc165198">Questão 8</a></li>
+<li><a href="#orge02fef0">Questão 9</a></li>
+</ul>
+</li>
+<li><a href="#orgabb1f35">12.6. Concepção ergonômica</a>
+<ul>
+<li><a href="#org104241a">Questão 10</a></li>
+<li><a href="#orgc0729b4">Questão 11</a></li>
+</ul>
+</li>
+<li><a href="#org6b7d579">12.7. Realidade Virtual</a>
+<ul>
+<li><a href="#org04a60ca">Questão 12</a></li>
+<li><a href="#orgd5a11c9">Questão 13</a></li>
+</ul>
+</li>
+<li><a href="#org6c4dc36">12.8. Usabilidade e UX</a>
+<ul>
+<li><a href="#org11f8317">Questão 14</a></li>
+<li><a href="#org850cd2f">Questão 15</a></li>
+</ul>
+</li>
+<li><a href="#org1d54e89">12.9. Experimentos controlados</a>
+<ul>
+<li><a href="#orgbf95a29">Questão 16</a></li>
+<li><a href="#orgad8a6d7">Questão 17</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgaa17ac0">13. Dicas para a Avaliação</a>
+<ul>
+<li><a href="#org8f2416f">13.1. Conceitos que devem ser memorizados</a></li>
+<li><a href="#org5af3abe">13.2. Distinções importantes</a></li>
+<li><a href="#org16506d8">13.3. Pegadinhas de verdadeiro ou falso</a></li>
+<li><a href="#org1f9c143">13.4. Estratégia para responder questões discursivas</a></li>
+<li><a href="#org1ca5a9e">13.5. Dez perguntas para testar seus conhecimentos</a></li>
+<li><a href="#org3d877fb">13.6. Checklist final</a></li>
+</ul>
+</li>
+<li><a href="#org05279da">14. Referências conceituais</a></li>
 </ul>
 </div>
 </nav>
 <p>
-Este documento reúne questões resolvidas e resumos escritos para estudo à avaliação final da disciplina acadêmica.
+Este documento reúne conceitos, explicações, questões resolvidas e
+anotações para revisão dos conteúdos da disciplina de Interação
+Humano-Computador (IHC).
 </p>
-<div id="outline-container-org5d781a6" class="outline-2">
-<h2 id="org5d781a6">Questionários</h2>
-<div class="outline-text-2" id="text-org5d781a6">
+<div id="outline-container-org46c1efc" class="outline-2">
+<h2 id="org46c1efc">1. Fundamentos de Interação Humano-Computador</h2>
+<div class="outline-text-2" id="text-org46c1efc">
 </div>
-<div id="outline-container-org0b702d2" class="outline-3">
-<h3 id="org0b702d2">Aspectos Cognitivos da <i>Interação Humano-Computador</i></h3>
-<div class="outline-text-3" id="text-org0b702d2">
-</div>
-<div id="outline-container-org9646926" class="outline-4">
-<h4 id="org9646926">\( \aleph_1 \)</h4>
-<div class="outline-text-4" id="text-org9646926">
-<blockquote>
+<div id="outline-container-org010f59d" class="outline-3">
+<h3 id="org010f59d">1.1. O que é IHC?</h3>
+<div class="outline-text-3" id="text-org010f59d">
 <p>
-I. O uso de bordas visuais numa interface dificulta a busca de informações por usuários humanos
-II. O desempenho de um usuário, em uma tarefa interativa, geralmente está correlacionado com a atenção que ele dedica aos elementos da interface importantes para a tarefa em questão.
-III. Cores podem ser usadas para dirigir a atenção do usuário para informação relevante no display.
-</p>
-</blockquote>
-
-<p>
-As <i>bordas visuais</i> (<code>def?</code>) não interferem, necessariamente, à busca de informações.
-É esperado que atenção seja necessária à execução de alguma tarefa, especificamente atenção aos elementos necessários à resolução da tarefa.
-As cores são, dentre outros elementos possíveis, utilizadas para direcionamento do usuário aos elementos que desejamos expôr.
-</p>
-</div>
-</div>
-<div id="outline-container-orgafd6c73" class="outline-4">
-<h4 id="orgafd6c73">\( \aleph_2 \)</h4>
-<div class="outline-text-4" id="text-orgafd6c73">
-<blockquote>
-<p>
-Sobre percepção em IHC pode-se afirmar que: (Escolha uma ou mais)
-a. (<code>F</code>) Em se tratando de pré atenção, é melhor combinar várias dimensões do que usar apenas uma.
-b. (<code>V</code>) Refere-se a como a informação é adquirida do ambiente pelos órgãos sensitivos e transformada em experiência
-c. (<code>V</code>) Lembrar das datas de aniversário dos seus avós é mais difícil do que lembrar da capa dos 2 últimos DVDs que comprou ou alugou porque as pessoas são muito boas em lembrar elementos visuais das coisas.
-d. (<code>F</code>) Cor é um mecanismo de pré-atenção mas movimento não é.
-e. (<code>F</code>) Sabemos que o contexto afeta a memória e é mais fácil lembrar do que reconhecer.
-</p>
-</blockquote>
-
-<p>
-<code>investigar</code>: por que é <b>não</b> é melhor combinar várias dimenões
+A <b>Interação Humano-Computador (IHC)</b> é uma disciplina dedicada ao
+projeto, à implementação e à avaliação de sistemas computacionais
+interativos para uso humano, bem como ao estudo dos fenômenos
+relacionados a esse uso.
 </p>
 
 <p>
-<i>Movimento</i> é tanto um mecanismo de pré-atenção quanto <i>cor</i>.
-É muito mais fácil <i>reconhecer</i> do que <i>revocar</i> (lembrar sob demanda).
+Seu objetivo é compreender e aperfeiçoar a interação entre pessoas e
+sistemas computacionais.
 </p>
-</div>
-</div>
-</div>
-<div id="outline-container-org314398f" class="outline-3">
-<h3 id="org314398f">Estilos e Metáforas</h3>
-<div class="outline-text-3" id="text-org314398f">
-</div>
-<div id="outline-container-org9a3dbb3" class="outline-4">
-<h4 id="org9a3dbb3">\( \beth_1 \)</h4>
-<div class="outline-text-4" id="text-org9a3dbb3">
-<blockquote>
-<p>
-No contexto da Interação Humano-Computador, o uso de <b>metáforas</b> é importante para:
-a. Evitar o uso de ícones e imagens, promovendo o uso exclusivo de texto na interface.
-b. Garantir que o sistema funcione de forma automática e sem necessidade de intervenção do usuário.
-c. Criar uma correspondência direta entre os comandos do sistema e os gestos naturais do usuário.
-d. Substituir a interface gráfica por comandos de voz e realidade aumentada.
-e. <b>Facilitar o aprendizado do usuário, utilizando conceitos familiares para representar funções e interações no sistema.</b>
-</p>
-</blockquote>
-</div>
-</div>
-<div id="outline-container-org837abd1" class="outline-4">
-<h4 id="org837abd1">\( \beth_2 \)</h4>
-<div class="outline-text-4" id="text-org837abd1">
-<blockquote>
-<p>
-Qual dos seguintes <b>paradigmas de interação</b> é baseado na ideia de que os usuários manipulam diretamente objetos visuais na interface, como se estivessem interagindo com objetos físicos?
-a. Interação baseada em comandos
-b. <b>Interação direta</b>
-c. Interação multimodal
-d. Interação por <i>menus</i>
-e. Interação por assistente virtual
-</p>
-</blockquote>
 
 <p>
-<code>investigar</code> interação direta e interação multimodal; e os demais estilos e paradigmas de interação.
+A IHC estuda questões como:
 </p>
-</div>
-</div>
-<div id="outline-container-orgfa80b1a" class="outline-4">
-<h4 id="orgfa80b1a">\( \beth_3 \)</h4>
-<div class="outline-text-4" id="text-orgfa80b1a">
-<blockquote>
-<p>
-Qual <b>estilo de interação</b> envolve o usuário selecionando opções a partir de uma lista ou conjunto predefinido de escolhas, geralmente navegando por uma hierarquia de opções?
-a. Interação multimodal
-b. <b>Interação por menus</b>
-c. Interação baseada em gestos
-d. Interação por linguagem natural
-e. Interação direta
-</p>
-</blockquote>
-</div>
-</div>
-</div>
-<div id="outline-container-orgf53f6da" class="outline-3">
-<h3 id="orgf53f6da"><i>Design</i> de Interação</h3>
-<div class="outline-text-3" id="text-orgf53f6da">
-</div>
-<div id="outline-container-org4de9dd3" class="outline-4">
-<h4 id="org4de9dd3">Fases do <i>design</i> e perguntas pertinentes</h4>
-<div class="outline-text-4" id="text-org4de9dd3">
+
 <ul class="org-ul">
-<li>Como provocar as críticas/sugestões dos usuários? → Prototipação de Interfaces</li>
-<li>Como os componentes da interface serão apresentados aos usuários? → Projeto de Interfaces</li>
-<li>Quais são os usuários? → Análise Contextual</li>
-<li>Qual o contexto de realização destas tarefas? → Análise Contextual</li>
-<li>Quais tarefas serão suportadas? → Análise Contextual</li>
-<li>O sistema e sua interface suportam adequadamente as tarefas dos usuários? → Avaliação de Interfaces</li>
-<li>Quais comandos e ações o usuário pode realizar através da interface? → Projeto de Interfaces.</li>
+<li>Como os usuários comunicam seus objetivos ao computador?</li>
+<li>Como as informações devem ser apresentadas?</li>
+<li>Como facilitar a realização de tarefas?</li>
+<li>Como reduzir erros e dificuldades de utilização?</li>
+<li>Como tornar a interação eficiente, acessível e agradável?</li>
+<li>Como considerar as características cognitivas, físicas e sociais
+dos usuários?</li>
+</ul>
+
+<p>
+A IHC é interdisciplinar e utiliza conhecimentos de:
+</p>
+
+<ul class="org-ul">
+<li>Ciência da Computação;</li>
+<li>Psicologia Cognitiva;</li>
+<li>Ergonomia e Fatores Humanos;</li>
+<li>Design;</li>
+<li>Linguística;</li>
+<li>Ciências Sociais.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf653710" class="outline-4">
-<h4 id="orgf653710">Golfos e Execução e de Avaliação</h4>
-<div class="outline-text-4" id="text-orgf653710">
-<div class="definicao" id="org30ed2d0">
+<div id="outline-container-orga843a95" class="outline-3">
+<h3 id="orga843a95">1.2. Evolução histórica da interação</h3>
+<div class="outline-text-3" id="text-orga843a95">
 <p>
-A diferença entre o que o usuário deseja fazer e o que o sistema permite (<b>golfo de execução</b>) e entre o que o sistema apresenta e o que o usuário compreende (<b>golfo de avaliação</b>).
+Algumas transformações importantes:
 </p>
 
+<table>
+
+
+<colgroup>
+<col  class="org-right">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Período</th>
+<th scope="col" class="org-left">Característica predominante</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1960-1970</td>
+<td class="org-left">Processamento em lote (<b>batch processing</b>) e interação limitada.</td>
+</tr>
+
+<tr>
+<td class="org-right">1980-1990</td>
+<td class="org-left">Popularização dos computadores pessoais e das interfaces gráficas.</td>
+</tr>
+
+<tr>
+<td class="org-right">2000</td>
+<td class="org-left">Expansão da Internet e dos sistemas distribuídos.</td>
+</tr>
+
+<tr>
+<td class="org-right">2010</td>
+<td class="org-left">Computação ubíqua, móvel e pervasiva.</td>
+</tr>
+
+<tr>
+<td class="org-right">Atualidade</td>
+<td class="org-left">Interfaces multimodais, inteligência artificial, realidade estendida e interação contextual.</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-</div>
-</div>
-<div id="outline-container-orga200595" class="outline-3">
-<h3 id="orga200595">Introdução à <b>XR</b></h3>
-<div class="outline-text-3" id="text-orga200595">
+<div id="outline-container-orgb2b3850" class="outline-3">
+<h3 id="orgb2b3850">1.3. Interface e núcleo funcional</h3>
+<div class="outline-text-3" id="text-orgb2b3850">
 <p>
-Realiadde virtual, aumentada, &#x2026;
+O sistema interativo pode ser compreendido a partir de dois
+componentes conceituais:
 </p>
 
 <ul class="org-ul">
-<li><b>Imersão</b> ocorre quando um ou mais sentidos do usuário são bloqueados e substituídos por estímulos do mundo virtual.</li>
-<li><b>Presença</b> ocorre quando o usuário sente que participa do ambiente e não é apenas um espectador.</li>
-<li>A <b>Realidade Virtual</b> <i>substitui completamente o mundo real por um ambiente digital imersivo</i>, enquanto a <b>Realidade Aumentada</b> <i>sobrepõe elementos virtuais ao ambiente real</i>.</li>
+<li><b>Núcleo funcional</b>: responsável pela execução dos processos e
+operações disponibilizados pelo sistema.</li>
+<li><b>Interface</b>: parte do sistema com a qual o usuário entra em contato,
+física, perceptiva ou conceitualmente.</li>
+</ul>
+
+<p>
+A interface pode ser compreendida como a <b>sintaxe da interação</b>,
+enquanto o núcleo funcional está relacionado à <b>semântica das
+operações</b>.
+</p>
+
+<p>
+A interação compreende o ciclo de ações do usuário sobre o sistema
+e a interpretação das respostas produzidas por ele.
+</p>
+</div>
+</div>
+<div id="outline-container-org6ab6a49" class="outline-3">
+<h3 id="org6ab6a49">1.4. Affordance e Signifier</h3>
+<div class="outline-text-3" id="text-org6ab6a49">
+</div>
+<div id="outline-container-orgc5f4171" class="outline-4">
+<h4 id="orgc5f4171">Affordance</h4>
+<div class="outline-text-4" id="text-orgc5f4171">
+<p>
+<b>Affordance</b> refere-se às possibilidades de ação oferecidas por um
+objeto ou elemento em relação a um agente.
+</p>
+
+<p>
+Em interfaces, está relacionada às possibilidades de interação que
+um componente disponibiliza ao usuário.
+</p>
+
+<p>
+Exemplos:
+</p>
+
+<ul class="org-ul">
+<li>Um botão permite pressionamento.</li>
+<li>Uma caixa de texto permite entrada de informações.</li>
+<li>Uma barra de rolagem permite navegar pelo conteúdo.</li>
+<li>Um controle deslizante permite selecionar um valor dentro de
+determinado intervalo.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-orge83a9ca" class="outline-3">
-<h3 id="orge83a9ca">Avaliação Preditiva</h3>
-<div class="outline-text-3" id="text-orge83a9ca">
+<div id="outline-container-org1f06db8" class="outline-4">
+<h4 id="org1f06db8">Signifier</h4>
+<div class="outline-text-4" id="text-org1f06db8">
 <p>
-A etapa de avaliação preditiva antecede à avaliação com usuários, e busca garantir a conformidade do sistema contra normas, diretrizes e heurísticas consolidadas.
-</p>
-
-<ol class="org-ol">
-<li>O principal objetivo da inspeção de conformidade é garantir que a interface atenda às normas e diretrizes estabelecidas;</li>
-<li><b>Heurísticas de Nielsen</b> são amplamente utilizadas na avaliação e no <i>design</i>;</li>
-<li><b>Comparar a interface com legislações e padrões técnicos</b>;</li>
-<li><b>Identificar problemas comparando a interface com princípios de usabilidade</b>; e</li>
-<li>Na avaliação preditiva, podemos estabelecer <b>percursos cognitivos</b> para execução das tarefas, onde queremos <b>simular os passos de um usuário ao tentar realizar uma tarefa</b>.</li>
-</ol>
-</div>
-</div>
-<div id="outline-container-orgb45f844" class="outline-3">
-<h3 id="orgb45f844">Avaliação Formativa</h3>
-<div class="outline-text-3" id="text-orgb45f844">
-<p>
-É a etapa avaliativa <b>com usuários</b>.
-</p>
-
-<ol class="org-ol">
-<li>Técnica <b>thinking aloud</b> &#x2026;</li>
-<li>A <b>avaliação formativa</b> é usuada para <b>refinar <i>widgets</i>, técnicas e metáforas de interação</b> e se baseia em <b>estudos observacionais com usuários</b>;</li>
-<li>Em ensaios de interação humano-computador, a definição de um protocolo é essencial para garantir a padronização e a validade do experimento. O protocolo deve incluir etapas claras, como a explicação inicial, a execução das tarefas pelos participantes e a coleta de dados qualitativos e quantitativos. Um protocolo bem estruturado garante consistência entre os ensaios e permite que os dados coletados sejam comparáveis. Ele deve conter instruções detalhadas e padronizadas, contemplando todas as etapas do experimento. As outras alternativas sugerem práticas que podem comprometer a validade e a confiabilidade dos resultados obtidos; e</li>
-<li><b>Questionários pós-ensaio</b> são úteis para <b>capturar percepções subjetivas</b> dos usuários sobre a <i>usabilidade</i> e a <i>satisfação</i> com o sistema.</li>
-</ol>
-</div>
-</div>
-</div>
-<div id="outline-container-org9207a37" class="outline-2">
-<h2 id="org9207a37">Avaliação \( \gimel_1 \)</h2>
-<div class="outline-text-2" id="text-org9207a37">
-</div>
-<div id="outline-container-org190f8c0" class="outline-3">
-<h3 id="org190f8c0">\( Q_1 \)</h3>
-<div class="outline-text-3" id="text-org190f8c0">
-<blockquote>
-<p>
-A teoria da ação foi proposta por Norman em 1991 com o objetivo de explicar a atividade mental envolvida no processo de interação entre uma pessoa e um computador. Para tanto, Norman identificou 2 golfos e apresenta cada um deles dividido em 3 etapas importantes. Explique quais são os golfos, as etapas de cada um e como funciona a parte cognitiva (atividade mental) e motora (atividade física) desse processo.  Explique, também, qual a importância dos métodos de avaliação que aprendemos na disciplina sobre esses golfos. 
-</p>
-</blockquote>
-
-<p>
-A Teoria da Ação, proposta por Donald Norman (1991), procura explicar os processos cognitivos e motores envolvidos na interação entre uma pessoa e um sistema computacional. Segundo essa teoria, a interação ocorre por meio de um ciclo de ação composto por sete etapas, dividido em dois grandes momentos: a execução de uma ação e a avaliação de seus resultados.
+<b>Signifier</b> é um sinal perceptível que comunica ao usuário onde e
+como uma ação pode ser realizada.
 </p>
 
 <p>
-Entre esses dois momentos existem dois obstáculos conceituais chamados Golfo de Execução e Golfo de Avaliação.
-</p>
-<ol class="org-ol">
-<li>Golfo de Execução (Gulf of Execution)</li>
-</ol>
-<p>
-O Golfo de Execução representa a distância entre aquilo que o usuário deseja realizar e as ações que o sistema disponibiliza para que ele alcance seu objetivo. Em outras palavras, corresponde à dificuldade de descobrir como utilizar uma interface para executar determinada tarefa.
+Exemplos:
 </p>
 
-<p>
-Esse golfo é dividido em três etapas:
-</p>
-<ol class="org-ol">
-<li>Formação do objetivo: o usuário identifica aquilo que deseja alcançar. Por exemplo, deseja enviar uma mensagem.</li>
-<li>Formulação da intenção: o usuário determina qual ação deve realizar para atingir seu objetivo. Por exemplo, decide utilizar a função de envio de mensagens.</li>
-<li>Especificação da ação: o usuário define concretamente quais operações deve executar na interface. Por exemplo, abrir a conversa, digitar o texto e clicar no botão de enviar.</li>
-</ol>
-<p>
-Nesse processo, predominam as atividades cognitivas de planejamento, tomada de decisão e interpretação das possibilidades oferecidas pela interface. Entretanto, também existe uma dimensão motora, pois o usuário precisa executar fisicamente as ações planejadas, como movimentar o mouse, clicar e digitar.
-</p>
-<ol class="org-ol">
-<li>Golfo de Avaliação (Gulf of Evaluation)</li>
-</ol>
-<p>
-O Golfo de Avaliação representa a distância entre o estado atual do sistema e a capacidade do usuário de compreender e interpretar esse estado, verificando se seu objetivo foi alcançado.
-</p>
-
-<p>
-Esse golfo também é dividido em três etapas:
-</p>
-<ol class="org-ol">
-<li>Percepção do estado do sistema: o usuário observa as informações e os sinais apresentados pela interface após executar uma ação.</li>
-<li>Interpretação do estado do sistema: o usuário atribui significado às informações percebidas, procurando compreender o resultado da ação.</li>
-<li>Avaliação do resultado: o usuário compara o estado observado com seu objetivo inicial, verificando se conseguiu alcançá-lo.</li>
-</ol>
-<p>
-No exemplo anterior, depois de enviar uma mensagem, o usuário observa se ela aparece na conversa, interpreta essa informação como uma confirmação de envio e avalia se a mensagem foi efetivamente enviada.
-</p>
-
-<p>
-Nesse processo, predominam as atividades cognitivas de percepção, interpretação e avaliação. A dimensão motora também está presente, pois o usuário pode precisar movimentar o mouse, rolar a página ou realizar outras ações para visualizar as informações disponibilizadas pelo sistema.
-</p>
-<ol class="org-ol">
-<li>Relação entre os processos cognitivos e motores</li>
-</ol>
-<p>
-Os dois golfos representam momentos complementares do ciclo de interação humano-computador.
-</p>
-
-<p>
-No Golfo de Execução, o usuário parte de um objetivo mental e precisa transformá-lo em ações físicas que possam ser realizadas por meio da interface. No Golfo de Avaliação, ocorre o movimento inverso: o usuário percebe os resultados apresentados pelo sistema e os transforma em informações que permitem avaliar mentalmente se o objetivo foi alcançado.
-</p>
-
-<p>
-Portanto, a interação envolve uma relação contínua entre cognição e ação motora: o usuário pensa, planeja e executa ações; o sistema responde; e o usuário percebe, interpreta e avalia os resultados. Caso perceba que não alcançou seu objetivo, poderá iniciar um novo ciclo de interação.
-</p>
-<ol class="org-ol">
-<li>Importância dos métodos de avaliação de IHC</li>
-</ol>
-<p>
-Os métodos de avaliação estudados na disciplina são importantes porque permitem identificar dificuldades enfrentadas pelos usuários nos dois golfos, fornecendo informações para melhorar a usabilidade e a experiência de uso de um sistema.
-</p>
-
-<p>
-No Golfo de Execução, métodos como a avaliação heurística, a inspeção cognitiva ( cognitive walkthrough ) e os testes de usabilidade ajudam a identificar problemas relacionados à descoberta de funcionalidades, à compreensão dos elementos da interface e à realização de tarefas. Esses métodos permitem verificar, por exemplo, se os usuários conseguem identificar quais ações precisam executar para alcançar seus objetivos.
-</p>
-
-<p>
-No Golfo de Avaliação, esses métodos ajudam a identificar problemas relacionados à apresentação de informações, à compreensão dos resultados e à ausência de feedback adequado. Por exemplo, um sistema que não informa claramente se uma operação foi concluída dificulta a avaliação do seu estado pelo usuário.
-</p>
-
-<p>
-Dessa forma, os métodos de avaliação permitem identificar e reduzir os obstáculos existentes entre as intenções dos usuários e as possibilidades oferecidas pelo sistema, bem como entre as respostas do sistema e a compreensão dessas respostas. Quanto menores forem os dois golfos, mais intuitiva, eficiente e satisfatória tende a ser a interação humano-computador.
-</p>
-
-<p>
-Em síntese, a Teoria da Ação de Norman permite compreender a interação como um ciclo contínuo de execução e avaliação. Os métodos de avaliação de IHC são fundamentais para identificar dificuldades cognitivas e motoras ao longo desse ciclo e orientar melhorias nas interfaces, aproximando o funcionamento do sistema das necessidades e expectativas dos usuários.
-</p>
-
-<div class="definicao" id="org15a1796">
-<p>
-A <b>Teoria da Ação</b> (Donald Norman, 1991) relaciona os processos cognitivos e motores humanos à interação com sistemas computacionais. Segundo a teoria, essa interação ocorre por meio de um <b>ciclo de ação</b> em <b>sete etapas</b>, divididos em <b>dois</b> grandes <b>momentos</b> (execução da ação e avaliação dos resultados desta).
-</p>
-
-<p>
-Entre estes dois momentos, existem <b>obstáculos conceituais</b> denominados <b>golfos</b> de execução e de avaliação.
-</p>
-
-<p>
-O <b>golfo de execução</b> é a distância entre aquilo que o usuário deseja realizar e as ações que o sistema disponibiliza para a execução desta tarefa. É a <b>dificuldade de descobrir como funciona uma interface</b> para <b>realização de determinada tarefa</b>. Este golfo é dividido em três etapas:
-</p>
-
-<ol class="org-ol">
-<li><b>formação do objetivo</b>: identificação do objtivo a ser alcançado. O que eu quero fazer?</li>
-<li><b>formulação da intenção</b>: determinação de qual ação deve ser feita para realiação do objetivo. O que eu devo fazer?</li>
-<li><b>especificação da ação</b>: definição concreta das operações <b>na interface</b> que devem ser feitas para atingir o objetivo. Como eu devo fazer?</li>
-</ol>
-
-<p>
-Este é uma etapa <b>cognitiva</b> de planejametno, tomada de decisão e interpretação das possibilidades oferecidas pela interface. Também é uma etapa <b>motora</b>, porque depende da execução física das ações planejadas.
-</p>
-
-<p>
-O <b>golfo de avaliação</b> é a disténcia entre o estado atual do sistema e a capacidade do usuário de compreender e interpretar o estado. É a verificação que busca responder <b>o objetivo foi alcançado?</b>.
-</p>
-
-<ol class="org-ol">
-<li><b>percepção do estado do sistema</b>: observância das informaçâes e sinais apresentados pela interface após a execução de uma ação. O que o estado atual do sistema quer dizer?</li>
-<li><b>interpretação do estado do sistema</b>: atribuição de significado às informações percebidas (<i>eu fiz isto e o sistema respondeu assim&#x2026;</i>), procurando compreender o resultado da ação. As modificações produzidas pela interface refletem a ação executada?</li>
-<li><b>avaliação do resultado</b>: comparação entre o estado atual e o estado inicial do sistema. O objetivo foi comprido? A ação realizada provocou o efeito esperado?</li>
-</ol>
-
-<p>
-Esta também é uma etapa majoritariamente <b>cognitiva</b>, pois envolve percepçéo, interpretação e avaliação, mas a <b>dimensão motora</b> também pode se fazer presente quando é necessário navegar o sistema para encontrar as informações que caracterizam o estado atual. 
-</p>
-
-<p>
-No <b>golfo de execução</b>, o usuário parte de um modelo mental e precisa transformá-lo em ações físicas sobre a interface para execução de uma tarefa. No <b>golfo de avaliação</b>, o usuário percebe os efeitos da sua ação e os transforma em informação para avaliação e reconstrução do seu modelo mental.
-</p>
-
-<p>
-Em relação aos <b>métodos de avaliação heurística</b>:
-</p>
 <ul class="org-ul">
-<li>no <b>golfo de execução</b>: <i>inspeção cognitiva</i> (cognitive walkthrough) e os <i>testes de usabilidade</i> ajudam a identificar problemas relacionados à descoberta de funcionalidades, à compreensão dos elementos da interface e à realização de tarefas.</li>
-<li>no <b>golfo da avaliação</b>: dentificar problemas relacionados à apresentação de informações, à compreensão dos resultados e à ausência de <i>feedback</i> adequado.</li>
-</ul>
-
-</div>
-</div>
-</div>
-<div id="outline-container-org5ee24c0" class="outline-3">
-<h3 id="org5ee24c0">\( Q_2 \)</h3>
-<div class="outline-text-3" id="text-org5ee24c0">
-<blockquote>
-<p>
-Do ponto de vista da interface, de que forma aplicações interativas desenvolvidas para dispositivos móveis se diferenciam de aplicações interativas para desktop? Em relação à análise contextual, quais as premissas aceitas em relação aos dispositivos móveis?
-</p>
-</blockquote>
-
-<p>
-As aplicações interativas desenvolvidas para dispositivos móveis apresentam diferenças importantes em relação às aplicações para desktop, principalmente em função das características físicas dos dispositivos e dos contextos em que são utilizados.
-</p>
-<ol class="org-ol">
-<li>Diferenças entre interfaces móveis e interfaces desktop</li>
-</ol>
-<p>
-As principais diferenças são:
-</p>
-<ul class="org-ul">
-<li>Tamanho da tela: dispositivos móveis possuem telas menores, exigindo interfaces mais compactas, com priorização de informações e elementos essenciais. Em desktops, há maior espaço disponível para apresentar informações e funcionalidades simultaneamente.</li>
-<li>Forma de interação: dispositivos móveis utilizam principalmente telas sensíveis ao toque (touchscreen), enquanto desktops geralmente utilizam mouse e teclado. Isso exige botões maiores, áreas de interação adequadas aos dedos e gestos como deslizar, ampliar e tocar.</li>
-<li>Entrada de dados: em dispositivos móveis, a digitação pode ser mais limitada e menos confortável, devido ao teclado virtual e ao tamanho reduzido da tela. Em desktops, o teclado físico facilita a entrada de grandes volumes de informação.</li>
-<li>Navegação e organização: interfaces móveis geralmente utilizam menus simplificados, navegação hierárquica e elementos expansíveis para aproveitar melhor o espaço disponível. Em desktops, é possível apresentar menus, barras de ferramentas e múltiplas janelas simultaneamente.</li>
-<li>Recursos disponíveis: dispositivos móveis podem utilizar recursos como GPS, câmera, acelerômetro, giroscópio e sensores de proximidade, permitindo experiências interativas que não são necessariamente disponíveis em desktops.</li>
-<li>Mobilidade e autonomia: dispositivos móveis são utilizados em diferentes ambientes e dependem de bateria e conexões sem fio, exigindo interfaces adaptáveis a diferentes condições de uso.</li>
-<li>Premissas da análise contextual em dispositivos móveis</li>
-</ul>
-<p>
-Na análise contextual, considera-se que dispositivos móveis apresentam características particulares em relação ao ambiente e às condições em que são utilizados. Algumas premissas importantes são:
-</p>
-<ol class="org-ol">
-<li>Mobilidade: presume-se que o usuário pode estar em movimento e utilizar o dispositivo em diferentes locais, não estando limitado a um ambiente fixo de trabalho.</li>
-<li>Diversidade de contextos: presume-se que a utilização pode ocorrer em ambientes variados, como residências, transportes públicos, ambientes de trabalho e espaços externos, sujeitos a diferentes condições de iluminação, ruído e conectividade.</li>
-<li>Atenção dividida: presume-se que o usuário pode realizar outras atividades simultaneamente, dedicando apenas parte de sua atenção à aplicação.</li>
-<li>Interações curtas e frequentes: presume-se que muitas interações acontecem em períodos curtos, com interrupções e retomadas frequentes da atividade.</li>
-<li>Limitações físicas: presume-se que o tamanho reduzido da tela, a utilização dos dedos e as condições de manuseio podem dificultar determinadas tarefas.</li>
-<li>Variabilidade da conectividade: presume-se que a conexão com a internet pode ser instável, limitada ou inexistente em determinados contextos.</li>
-</ol>
-<p>
-Em síntese, aplicações móveis devem ser projetadas considerando não apenas as limitações físicas dos dispositivos, mas também a mobilidade, a diversidade dos ambientes e a atenção variável dos usuários. A análise contextual é importante justamente porque permite compreender onde, quando, como e em quais condições a aplicação será utilizada, orientando o desenvolvimento de interfaces adequadas às necessidades reais dos usuários.
-</p>
-
-<div class="definicao" id="org2dfca16">
-<p>
-Algumas das diferenças entre interfaces móveis e interfaces para <i>desktop</i> são:
-</p>
-<ol class="org-ol">
-<li><b>tamanho da tela</b>. Há maior espaço possível em interfaces <i>desktop</i> em relação às móveis, para as quais é esperado que o conteúdo seja mais compacto e priorize elementos e informações essenciais. Para este obstáculo, existem possibilidades de <i>display</i> para elementos <b>flexíveis</b> que se adaptam a depender a interface (<i>desktop</i> ou móvel) utilizada pelo usuário, de forma que podemos implementar a mesma aplicação para ambos, mas a decisão do que será mostrado dependerá o sistema utilizado pelo usuário;</li>
-<li><b>forma interação</b>. em dispositivos móveis, o usuário dependerá de <i>touchscreen</i> e outros recursos hápticos; em <i>desktop</i>, geralmente <i>mouse</i> e teclado são utilizados.</li>
-<li><b>entrada de dados</b> e <b>formulários</b>, assim como <b>botões</b> e outros recursos, devem ser adaptados para a interface compacta dos dispositivos móveis;</li>
-<li><b>recursos disponíveis em uma interface mas não em outra</b>, como é o caso de GPS, câmeras, acelerômetros e giroscópios, sensores de proximidade são comuns em dispositivs móveis mas raros, ou pelo menos pouco esperados de serem encontrados, em <i>desktop</i>.</li>
-<li><b>mobilidade</b> e <b>dependência de bateria</b> em dispositivos móveis (e <i>laptops</i>, também).</li>
-</ol>
-
-<p>
-Também podemos elencar algumas premissas para a <b>análise conceitual</b> em dispositivos móveis: <b>mobilidade</b> (presumimos que o usuário possa estar em movimento; que a aplicação será utilizada em diversos locais distintos) e <b>diversidade de contexto</b> (diferente de <i>desktops</i> fixos, podendo ocorrer em transforte público, na rua, com menor ou maior iluminação, com ou sem ruído exterior, com maior ou menor acesso à Internet); <b>atenção dividida</b>; <b>frequência e duração das interações</b> (talvez o usuário use um pouco a aplicação, realize outra atividade, e depois retorne à aplicação).
-</p>
-
-</div>
-</div>
-</div>
-<div id="outline-container-org4aa74fe" class="outline-3">
-<h3 id="org4aa74fe">\( \text{Etapas do Ciclo de Concepção Ergonômica de Interfaces} \)</h3>
-<div class="outline-text-3" id="text-org4aa74fe">
-<div class="teorema" id="org24f7871">
-<p>
-análise da situação existente    →
-especificação dos requisitos     →
-projeto da interface → avaliação →
-implementação e validação        &rarr; análise da situação existente 
-</p>
-
-</div>
-
-<p>
-O ciclo de concepção ergonômica de interfaces é um processo iterativo de desenvolvimento que busca garantir que a interface atenda às necessidades dos usuários, considerando suas características, tarefas e contexto de uso.
-</p>
-
-<p>
-Suas principais etapas são:
-</p>
-<ol class="org-ol">
-<li>Análise da situação existente (<b>análise contextual</b>): levantamento e compreensão do contexto de uso, identificando os usuários, suas necessidades, tarefas, dificuldades e características do ambiente.</li>
-<li>Especificação dos requisitos (<b>análise contextual</b>): definição dos requisitos funcionais e ergonômicos que a interface deve atender, considerando as necessidades identificadas na análise.</li>
-<li>Projeto da interface (<b>prototipação</b> ou <b>projeto de interfaces</b>): elaboração de soluções para a interação, incluindo a organização das informações, os elementos visuais, a navegação e os mecanismos de interação. Podem ser desenvolvidos protótipos de diferentes níveis de fidelidade.</li>
-<li>Avaliação da interface (<b>avaliação de interfaces</b>): realização de avaliações com usuários ou especialistas para identificar problemas de usabilidade, verificar se os requisitos foram atendidos e propor melhorias.</li>
-<li>Implementação e validação (<b>avaliação de interfaces</b>): desenvolvimento da solução e verificação de seu funcionamento em situações reais ou representativas de uso.</li>
-</ol>
-<p>
-É importante destacar que o ciclo é iterativo: os resultados das avaliações podem indicar a necessidade de retornar às etapas anteriores, revisar requisitos e modificar o projeto. Assim, a interface é continuamente aperfeiçoada até atender adequadamente às necessidades dos usuários.
-</p>
-</div>
-</div>
-<div id="outline-container-orgf12efb3" class="outline-3">
-<h3 id="orgf12efb3">\( Q_3 \) Conceitos</h3>
-<div class="outline-text-3" id="text-orgf12efb3">
-<ol class="org-ol">
-<li><i>Affordance</i> está relacionada às possibilidades de ação que um objeto ou elemento oferece. Na interface, os elementos devem comunicar ou sugerir como podem ser utilizados.</li>
-<li><b>A mão virtual é uma técnica de manipulação não-isomórfica porque aplica a ideia de realidade melhorada (better reality).</b>  A mão virtual pode ampliar as possibilidades de manipulação, permitindo interações que não seriam possíveis com as mãos físicas, caracterizando uma forma de realidade melhorada.</li>
-<li><b>Presença</b> é a <b>sensação subjetiva de se estar no ambiente virtual</b>, enquanto <b>imersão</b> física diz respeito às características tecnológicas do sistema que envolvem os sentidos do usuário.</li>
-<li>É na etapa de prototipação que o modelo de usuário é traduzido para os comandos e ações que o usuário pode realizar através da interface. <b>Na prototipação, as características e necessidades dos usuários são traduzidas em elementos concretos de interação, incluindo comandos e ações disponíveis.</b></li>
-<li>A avaliação heurística se baseia no julgamento de avaliadores especialistas que realizam uma inspeção sistemática de um protótipo. <b>Especialistas inspecionam a interface com base em princípios e heurísticas de usabilidade para identificar problemas.</b></li>
-<li>A ordem das tarefas pode influenciar os resultados devido a efeitos de aprendizagem, fadiga e familiarização com a interface.</li>
-<li>A avaliação formativa é usada para refinar widgets, técnicas de interação e metáforas de interação e se baseia em estudos observacionais com usuários. <b>A avaliação formativa ocorre durante o desenvolvimento e busca identificar problemas e orientar melhorias na interface por meio da observação da interação dos usuários.</b></li>
-</ol>
-</div>
-</div>
-</div>
-<div id="outline-container-orgf3c4239" class="outline-2">
-<h2 id="orgf3c4239">Anotações</h2>
-<div class="outline-text-2" id="text-orgf3c4239">
-<p>
-IHC é uma disciplina dedicada ao projeto, implementação e avaliação de sistemas computacionais interativos para uso humano, juntamente com os fenômenos relacionados a esse uso (Hewett et al. 1992)
-<b>Estudo do processo de comunicação</b> humano-máquina. Interação Humano-Computador busca estudar o contato entre o usuário (humano) e o sistema (máquina). Estuda tanto os diferentes desenvolvidos no passado e no presente quanto as formas de interação com estes sistemas. Sobre <b>interação</b> (<i>como</i> interagir, <i>quando</i> e <i>de que forma</i>; qual a <i>melhor forma</i> de apresentar <i>resultados</i> ou <i>informações</i>; como <i>comunicar ao computador nosso objetivo ou desejo</i>; como <i>agradar</i> e <i>não irritar</i> o usuário).
-(1960, 1970: sistemas em <i>batch</i>) &sdot; (1980, 1990: <i>desktops</i> para interação direta usuário-máquina) &sdot; (2000: integração usuário-sistemas via Internet) &sdot; (2010: computação ubiqua e pervasiva).
-Problemas de interação &sdot; <b>podem afetar muitos usuários</b> (como em interfaces de sistemas automáticos ou de auto-atendimento em terminais bancários, supermercados) &sdot; afetam a produtividade dos usuáriso e ocasionam gasto de energia inútil.
-<b>Novos contextos de interaço</b>: multimodal, por voz, por gestos, por <i>multitouch</i>, háptica, 3D.
-</p>
-
-<p>
-<b>Núcleo funcional</b>: semântica da interação; execução dos processos determinados pelas ações do usuário;
-<b>Interface</b>: sintaxe da interação; fornece objetos e funções interativas de uso geral e do domínio da aplicaçío.
-</p>
-<ul class="org-ul">
-<li>parte do sistema com a qual o usuário entra em contato – física, perceptiva ou conceitual.</li>
-<li><b>interaçãao</b> é o processo que engloba ações do usuõrio sobre o sistema e interpretação dos resultados.</li>
-<li><b>usuário</b> enquanto ente percebedor (sentidos, influência de contexto, organização e codificação da informação são necessários; memória, raciocínio e compreensão);</li>
-<li><b>affordance</b> são as propriedades percebidas de funcionamento e uso dos <b>artefatos</b> (de <i>software</i> ou de <i>hardware</i>);
-<ul class="org-ul">
-<li>a <i>affordance</i> de um objeto fornece dicas intuitivas do que se pode fazer com ele e como usá-lo;</li>
-<li>a <i>affordance</i> de uma interface é o que ela comunica ao usuário quanto ao seu funcionamento</li>
-</ul></li>
+<li>O relevo ou a aparência de um botão sugerem que ele pode ser
+pressionado.</li>
+<li>Um ícone de lupa sugere uma funcionalidade de pesquisa.</li>
+<li>Um cursor em formato de mão indica um elemento clicável.</li>
 </ul>
 </div>
-<div id="outline-container-org89b4b98" class="outline-3">
-<h3 id="org89b4b98">Critérios de Qualidade de Interação</h3>
-<div class="outline-text-3" id="text-org89b4b98">
+</div>
+<div id="outline-container-orge5481b5" class="outline-4">
+<h4 id="orge5481b5">Diferença fundamental</h4>
+<div class="outline-text-4" id="text-orge5481b5">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Conceito</th>
+<th scope="col" class="org-left">Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Affordance</td>
+<td class="org-left">Possibilidade de ação oferecida pelo objeto.</td>
+</tr>
+
+<tr>
+<td class="org-left">Signifier</td>
+<td class="org-left">Sinal que comunica ou indica essa possibilidade.</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Uma interface deve oferecer possibilidades de interação e comunicar
+claramente como utilizá-las.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgcc20ce3" class="outline-2">
+<h2 id="orgcc20ce3">2. Aspectos Cognitivos da Interação</h2>
+<div class="outline-text-2" id="text-orgcc20ce3">
+</div>
+<div id="outline-container-orgdf5a3c1" class="outline-3">
+<h3 id="orgdf5a3c1">2.1. Percepção</h3>
+<div class="outline-text-3" id="text-orgdf5a3c1">
+<p>
+A <b>percepção</b> é o processo pelo qual as informações captadas pelos
+órgãos sensoriais são organizadas e interpretadas, produzindo uma
+experiência significativa do ambiente.
+</p>
+
+<p>
+Em IHC, a percepção é importante porque os usuários precisam
+identificar, compreender e interpretar os elementos apresentados
+pela interface.
+</p>
+
+<p>
+A percepção depende de fatores como:
+</p>
+
+<ul class="org-ul">
+<li>Características dos estímulos;</li>
+<li>Experiências anteriores;</li>
+<li>Contexto de utilização;</li>
+<li>Atenção;</li>
+<li>Expectativas;</li>
+<li>Organização das informações.</li>
+</ul>
+</div>
+<div id="outline-container-org1fd201a" class="outline-4">
+<h4 id="org1fd201a">Processamento pré-atentivo</h4>
+<div class="outline-text-4" id="text-org1fd201a">
+<p>
+O processamento pré-atentivo corresponde à identificação rápida
+de determinadas características visuais, antes de uma análise
+consciente e detalhada.
+</p>
+
+<p>
+Algumas características visuais que podem ser processadas
+pré-atentivamente:
+</p>
+
+<ul class="org-ul">
+<li>Cor;</li>
+<li>Movimento;</li>
+<li>Orientação;</li>
+<li>Tamanho;</li>
+<li>Forma;</li>
+<li>Comprimento;</li>
+<li>Posição espacial.</li>
+</ul>
+
+<p>
+Exemplo: em uma interface com vários elementos cinzentos, um botão
+vermelho pode se destacar imediatamente.
+</p>
+
+<p>
+O uso de características pré-atentivas permite direcionar a atenção
+para informações relevantes.
+</p>
+
+<p>
+Entretanto, a combinação indiscriminada de diferentes características
+visuais pode prejudicar a organização e a busca de informações.
+É importante utilizar contrastes de maneira consistente e intencional.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org784faea" class="outline-3">
+<h3 id="org784faea">2.2. Atenção</h3>
+<div class="outline-text-3" id="text-org784faea">
+<p>
+A <b>atenção</b> é um mecanismo cognitivo que permite selecionar
+determinadas informações para processamento, priorizando alguns
+estímulos em detrimento de outros.
+</p>
+
+<p>
+O desempenho de um usuário em uma tarefa interativa geralmente está
+relacionado à atenção dedicada aos elementos importantes para sua
+realização.
+</p>
+</div>
+<div id="outline-container-orgae0cb50" class="outline-4">
+<h4 id="orgae0cb50">Como direcionar a atenção do usuário?</h4>
+<div class="outline-text-4" id="text-orgae0cb50">
+<p>
+O designer de interação pode:
+</p>
+
+<ol class="org-ol">
+<li><b>Utilizar destaque visual</b>: empregar cores, contrastes, tamanhos
+e fontes para destacar elementos importantes.</li>
+
+<li><b>Estabelecer hierarquia visual</b>: organizar os elementos conforme
+sua importância, facilitando a identificação das informações
+prioritárias.</li>
+
+<li><b>Reduzir distrações</b>: evitar informações, animações e notificações
+desnecessárias.</li>
+
+<li><b>Agrupar informações relacionadas</b>: utilizar proximidade,
+espaçamento, bordas e agrupamentos para facilitar a compreensão.</li>
+
+<li><b>Posicionar estrategicamente os elementos</b>: colocar informações
+e ações importantes em posições de fácil identificação.</li>
+
+<li><b>Fornecer feedback visual</b>: utilizar indicadores, mudanças de
+estado e mensagens para comunicar os resultados das ações.</li>
+
+<li><b>Manter consistência</b>: utilizar padrões visuais e de interação
+para facilitar o reconhecimento dos elementos.</li>
+</ol>
+
+<p>
+<b><b>Em resumo:</b></b> o designer deve destacar informações relevantes e
+reduzir distrações, facilitando a concentração do usuário na tarefa.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org2f0ebd0" class="outline-3">
+<h3 id="org2f0ebd0">2.3. Memória</h3>
+<div class="outline-text-3" id="text-org2f0ebd0">
+<p>
+A memória permite armazenar, manter e recuperar informações
+necessárias à realização de atividades.
+</p>
+
+<p>
+Em IHC, é importante reduzir a quantidade de informações que o
+usuário precisa memorizar.
+</p>
+</div>
+<div id="outline-container-org5640ce2" class="outline-4">
+<h4 id="org5640ce2">Reconhecimento versus recordação</h4>
+<div class="outline-text-4" id="text-org5640ce2">
+<ul class="org-ul">
+<li><b>Reconhecimento</b>: identificar algo que já foi apresentado
+anteriormente.</li>
+<li><b>Recordação (recall)</b>: recuperar uma informação armazenada na
+memória sem necessariamente ter um estímulo presente.</li>
+</ul>
+
+<p>
+Geralmente, reconhecer uma informação é mais fácil do que
+recordá-la espontaneamente.
+</p>
+
+<p>
+Exemplo:
+</p>
+
+<ul class="org-ul">
+<li>Reconhecer a capa de um filme entre várias opções.</li>
+<li>Recordar o nome de um filme sem qualquer indicação visual.</li>
+</ul>
+
+<p>
+As interfaces devem favorecer o reconhecimento em vez de exigir
+memorização.
+</p>
+
+<p>
+Exemplos:
+</p>
+
+<ul class="org-ul">
+<li>Apresentar opções disponíveis em menus.</li>
+<li>Exibir sugestões durante uma pesquisa.</li>
+<li>Manter informações importantes visíveis.</li>
+<li>Utilizar ícones e rótulos compreensíveis.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgce6f411" class="outline-4">
+<h4 id="orgce6f411">Influência do contexto</h4>
+<div class="outline-text-4" id="text-orgce6f411">
+<p>
+O contexto influencia a memória e a recuperação de informações.
+</p>
+
+<p>
+Informações associadas a determinados ambientes, experiências ou
+situações podem ser mais facilmente recuperadas quando esses
+contextos estão presentes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org06c7dab" class="outline-2">
+<h2 id="org06c7dab">3. Estilos e Paradigmas de Interação</h2>
+<div class="outline-text-2" id="text-org06c7dab">
+</div>
+<div id="outline-container-orgb24fc1e" class="outline-3">
+<h3 id="orgb24fc1e">3.1. Paradigmas de interação</h3>
+<div class="outline-text-3" id="text-orgb24fc1e">
+<p>
+Um paradigma de interação representa uma abordagem geral para
+compreender e organizar a interação entre pessoas e sistemas
+computacionais.
+</p>
+
+<p>
+Alguns exemplos:
+</p>
+
+<ul class="org-ul">
+<li>Computação pessoal;</li>
+<li>Computação ubíqua;</li>
+<li>Computação pervasiva;</li>
+<li>Realidade virtual;</li>
+<li>Realidade aumentada;</li>
+<li>Computação móvel.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3512745" class="outline-3">
+<h3 id="org3512745">3.2. Estilos de interação</h3>
+<div class="outline-text-3" id="text-org3512745">
+<p>
+Os estilos de interação representam maneiras pelas quais o usuário
+pode comunicar comandos e receber respostas do sistema.
+</p>
+</div>
+<div id="outline-container-orgb97a9c1" class="outline-4">
+<h4 id="orgb97a9c1">Interação baseada em comandos</h4>
+<div class="outline-text-4" id="text-orgb97a9c1">
+<p>
+O usuário informa diretamente os comandos que deseja executar,
+geralmente por meio de texto.
+</p>
+
+<p>
+Exemplo: terminal de comandos.
+</p>
+
+<p>
+Vantagens:
+</p>
+<ul class="org-ul">
+<li>Flexibilidade;</li>
+<li>Rapidez para usuários experientes;</li>
+<li>Possibilidade de automatização.</li>
+</ul>
+
+<p>
+Desvantagens:
+</p>
+<ul class="org-ul">
+<li>Exige conhecimento dos comandos;</li>
+<li>Pode apresentar dificuldades para iniciantes;</li>
+<li>Depende de memorização.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org5f45208" class="outline-4">
+<h4 id="org5f45208">Interação por menus</h4>
+<div class="outline-text-4" id="text-org5f45208">
+<p>
+O usuário seleciona opções apresentadas em uma lista ou estrutura
+hierárquica.
+</p>
+
+<p>
+Exemplo: menus de configurações de um aplicativo.
+</p>
+
+<p>
+Vantagens:
+</p>
+<ul class="org-ul">
+<li>Favorece o reconhecimento;</li>
+<li>Reduz a necessidade de memorizar comandos;</li>
+<li>Facilita a descoberta de funcionalidades.</li>
+</ul>
+
+<p>
+Desvantagens:
+</p>
+<ul class="org-ul">
+<li>Muitos níveis podem dificultar a navegação;</li>
+<li>Menus extensos podem sobrecarregar a interface.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org583b763" class="outline-4">
+<h4 id="org583b763">Interação direta</h4>
+<div class="outline-text-4" id="text-org583b763">
+<p>
+O usuário manipula diretamente objetos representados visualmente
+na interface.
+</p>
+
+<p>
+Exemplo: arrastar arquivos entre pastas ou redimensionar uma janela.
+</p>
+
+<p>
+Características:
+</p>
+
+<ul class="org-ul">
+<li>Representação visual dos objetos;</li>
+<li>Manipulação direta;</li>
+<li>Feedback imediato;</li>
+<li>Ações geralmente reversíveis;</li>
+<li>Redução da necessidade de comandos abstratos.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgd7a6560" class="outline-4">
+<h4 id="orgd7a6560">Interação por linguagem natural</h4>
+<div class="outline-text-4" id="text-orgd7a6560">
+<p>
+O usuário comunica suas intenções utilizando linguagem semelhante
+àquela empregada na comunicação humana.
+</p>
+
+<p>
+Exemplo: assistentes virtuais e sistemas conversacionais.
+</p>
+</div>
+</div>
+<div id="outline-container-org8eb56ca" class="outline-4">
+<h4 id="org8eb56ca">Interação por gestos</h4>
+<div class="outline-text-4" id="text-org8eb56ca">
+<p>
+O usuário realiza movimentos corporais ou gestos para controlar
+o sistema.
+</p>
+
+<p>
+Exemplo: deslizar o dedo sobre uma tela ou realizar movimentos
+capturados por sensores.
+</p>
+</div>
+</div>
+<div id="outline-container-orga690ca3" class="outline-4">
+<h4 id="orga690ca3">Interação multimodal</h4>
+<div class="outline-text-4" id="text-orga690ca3">
+<p>
+Combina diferentes modalidades de entrada e saída.
+</p>
+
+<p>
+Exemplos:
+</p>
+
+<ul class="org-ul">
+<li>Voz e toque;</li>
+<li>Gestos e visão;</li>
+<li>Áudio e feedback háptico;</li>
+<li>Movimentos corporais e comandos de voz.</li>
+</ul>
+
+<p>
+A interação multimodal pode ampliar as possibilidades de utilização,
+mas também exige atenção à coordenação entre as modalidades.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc54137c" class="outline-3">
+<h3 id="orgc54137c">3.3. Metáforas de interação</h3>
+<div class="outline-text-3" id="text-orgc54137c">
+<p>
+As metáforas utilizam conceitos familiares para representar
+funcionalidades e interações de um sistema.
+</p>
+
+<p>
+Seu objetivo é facilitar a compreensão e o aprendizado da interface.
+</p>
+
+<p>
+Exemplos:
+</p>
+
+<ul class="org-ul">
+<li>Área de trabalho (<b>desktop</b>);</li>
+<li>Lixeira;</li>
+<li>Pastas e documentos;</li>
+<li>Carrinho de compras;</li>
+<li>Calendário.</li>
+</ul>
+
+<p>
+As metáforas permitem que o usuário utilize conhecimentos
+adquiridos em experiências anteriores para compreender novos
+sistemas.
+</p>
+
+<p>
+Uma metáfora deve ser escolhida cuidadosamente: analogias
+inadequadas podem gerar expectativas incorretas sobre o
+funcionamento da interface.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org81c31b1" class="outline-2">
+<h2 id="org81c31b1">4. Qualidade da Interação</h2>
+<div class="outline-text-2" id="text-org81c31b1">
+</div>
+<div id="outline-container-orgc43b723" class="outline-3">
+<h3 id="orgc43b723">4.1. Critérios de qualidade</h3>
+<div class="outline-text-3" id="text-orgc43b723">
+<p>
+Os principais critérios de qualidade de interação estudados são:
+</p>
+
 <ol class="org-ol">
 <li>Usabilidade;</li>
 <li>Experiência do Usuário (UX);</li>
-<li>Acessibilidade; e</li>
+<li>Acessibilidade;</li>
 <li>Comunicabilidade.</li>
 </ol>
-
-<p>
-<b>Utilidade</b> de um sistema busca responder às perguntas "<i>para que usar?</i>" e "<i>o que isto faz?</i>", enquanto <b>usabilidade</b> refere-se à <i>como utilizar</i> um sistema enquanto ferramenta.
-</p>
 </div>
-<div id="outline-container-org583c316" class="outline-4">
-<h4 id="org583c316">Usabilidade</h4>
-<div class="outline-text-4" id="text-org583c316">
+</div>
+<div id="outline-container-org5a4e27f" class="outline-3">
+<h3 id="org5a4e27f">4.2. Utilidade e Usabilidade</h3>
+<div class="outline-text-3" id="text-org5a4e27f">
+</div>
+<div id="outline-container-org9c2c3a7" class="outline-4">
+<h4 id="org9c2c3a7">Utilidade</h4>
+<div class="outline-text-4" id="text-org9c2c3a7">
 <p>
-<b>Facilidade de uso</b> de um objeto ou interface.
-Relaciona-se com facilidade de aprendizado, robustez (o sistema permanece em funcionamento, mesmo na presença de um cenário de exceção), eficiãncia, satisfação.
+A utilidade está relacionada à capacidade do sistema de oferecer
+funcionalidades que atendam às necessidades dos usuários.
 </p>
 
 <p>
-<b>Metas de usabilidade</b>
+Responde às perguntas:
 </p>
+
 <ul class="org-ul">
-<li>eficiente no uso</li>
-<li>eficaz no uso</li>
-<li>seguro</li>
-<li>de boa utilidade</li>
-<li>fãcil de entender</li>
-<li>fácil de lembrar como usar</li>
+<li>Para que utilizar o sistema?</li>
+<li>O que o sistema permite fazer?</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org332de74" class="outline-4">
-<h4 id="org332de74">Experiência do Usuêrio (UX)</h4>
-<div class="outline-text-4" id="text-org332de74">
+<div id="outline-container-org60d307e" class="outline-4">
+<h4 id="org60d307e">Usabilidade</h4>
+<div class="outline-text-4" id="text-org60d307e">
 <p>
-Medida de qualidade mais ampla do que a usabilidade, e enquadra métricas de diversão, criatividade, apreciação, motivação, aproveitamento, agradabilidade etc.
+A usabilidade está relacionada à facilidade com que os usuários
+conseguem utilizar um sistema para atingir seus objetivos.
 </p>
-</div>
-</div>
-<div id="outline-container-orgc84b1eb" class="outline-4">
-<h4 id="orgc84b1eb">Acessibilidade</h4>
-<div class="outline-text-4" id="text-orgc84b1eb">
+
 <p>
-Medida de usabilidade dos objetos e interfaces por pessoas com diferentes necessidades. Tem relação com a remoção de barreiras ao uso dos sistemas.
-• Informação e elementos de interaçã o perceptíveis
-• Informação e elementos de interação compreensíveis
-• Interface navegável e operável
-• Robustez e confiabilidade
+Considera aspectos como:
 </p>
+
+<ul class="org-ul">
+<li>Eficácia;</li>
+<li>Eficiência;</li>
+<li>Segurança;</li>
+<li>Facilidade de aprendizagem;</li>
+<li>Facilidade de memorização;</li>
+<li>Satisfação.</li>
+</ul>
 </div>
 </div>
-<div id="outline-container-org7950813" class="outline-4">
-<h4 id="org7950813">Comunicabilidade</h4>
-<div class="outline-text-4" id="text-org7950813">
+<div id="outline-container-org0a5db4c" class="outline-4">
+<h4 id="org0a5db4c">Metas de usabilidade</h4>
+<div class="outline-text-4" id="text-org0a5db4c">
 <p>
-Medida de capacidade dos objetos e interfaces de “transmitirem” a seus usuários a lógica do design (as intenções do designer e os princípios de interação resultantes).
+As metas de usabilidade procuram garantir que o sistema possa
+ser utilizado de maneira adequada e eficiente.
 </p>
-</div>
-</div>
-</div>
-<div id="outline-container-org2302b27" class="outline-3">
-<h3 id="org2302b27">Heurísticas de Nielsen</h3>
-<div class="outline-text-3" id="text-org2302b27">
-<p>
-As 10 Heurísticas de Usabilidade de Nielsen, propostas por Jakob Nielsen, são princípios gerais utilizados para avaliar interfaces e identificar problemas de usabilidade. São elas:
-</p>
+
 <ol class="org-ol">
-<li>Visibilidade do estado do sistema: o sistema deve manter o usuário informado sobre o que está acontecendo, fornecendo feedback adequado em tempo razoável.
-Exemplo: apresentar uma barra de progresso durante o carregamento de um arquivo.</li>
-<li>Correspondência entre o sistema e o mundo real: o sistema deve utilizar linguagem, conceitos e símbolos familiares aos usuários, seguindo convenções do mundo real.
-Exemplo: utilizar um ícone de lixeira para representar a exclusão de arquivos.</li>
-<li>Controle e liberdade do usuário: o usuário deve ter liberdade para desfazer ou cancelar ações indesejadas, oferecendo saídas claras para situações inesperadas.
-Exemplo: disponibilizar as opções de desfazer e refazer uma operação.</li>
-<li>Consistência e padronização: elementos semelhantes devem apresentar comportamentos e significados semelhantes, seguindo convenções estabelecidas.
-Exemplo: manter a mesma aparência e localização dos botões de navegação em diferentes páginas.</li>
-<li>Prevenção de erros: a interface deve ser projetada para evitar que problemas aconteçam, em vez de apenas apresentar mensagens quando eles ocorrem.
-Exemplo: solicitar confirmação antes de excluir permanentemente um arquivo.</li>
-<li>Reconhecimento em vez de memorização: os elementos, as opções e as instruções devem estar visíveis ou facilmente acessíveis, reduzindo a necessidade de o usuário memorizar informações.
-Exemplo: apresentar sugestões de pesquisa em vez de exigir que o usuário memorize comandos.</li>
-<li>Flexibilidade e eficiência de uso: a interface deve atender tanto usuários iniciantes quanto experientes, oferecendo mecanismos para acelerar tarefas frequentes.
-Exemplo: disponibilizar atalhos de teclado para usuários avançados.</li>
-<li>Estética e design minimalista: as interfaces não devem apresentar informações irrelevantes ou desnecessárias, pois elas podem competir com as informações importantes e prejudicar a compreensão.
-Exemplo: evitar excesso de elementos visuais e informações em uma mesma tela.</li>
-<li>Auxiliar os usuários a reconhecer, diagnosticar e recuperar erros: as mensagens de erro devem ser claras, indicar o problema e sugerir uma solução.
-Exemplo: informar que uma senha está incorreta e orientar o usuário a tentar novamente.</li>
-<li>Ajuda e documentação: mesmo que seja preferível que o sistema possa ser utilizado sem documentação, deve oferecer ajuda acessível quando necessário, com informações claras e orientadas às tarefas.
-Exemplo: disponibilizar uma seção de perguntas frequentes e tutoriais.</li>
+<li><b>Eficácia</b>: permitir que o usuário alcance seus objetivos e
+realize corretamente suas tarefas.</li>
+
+<li><b>Eficiência</b>: permitir que as tarefas sejam realizadas com
+o mínimo de tempo, esforço e recursos necessários.</li>
+
+<li><b>Segurança</b>: evitar situações perigosas, prevenir erros e
+permitir a recuperação de situações indesejadas.</li>
+
+<li><b>Utilidade</b>: oferecer funcionalidades adequadas às necessidades
+dos usuários.</li>
+
+<li><b>Facilidade de aprendizagem</b>: permitir que novos usuários
+aprendam rapidamente a utilizar o sistema.</li>
+
+<li><b>Facilidade de memorização</b>: permitir que usuários retornem
+ao sistema sem precisar reaprender suas funcionalidades.</li>
 </ol>
-<p>
-Resumo para memorizar
-Nº	Heurística	Palavra-chave
-1	Visibilidade do estado do sistema	Feedback
-2	Correspondência com o mundo real	Linguagem familiar
-3	Controle e liberdade do usuário	Desfazer / Cancelar
-4	Consistência e padronização	Padrões
-5	Prevenção de erros	Evitar erros
-6	Reconhecimento em vez de memorização	Reconhecimento
-7	Flexibilidade e eficiência de uso	Atalhos
-8	Estética e design minimalista	Simplicidade
-9	Reconhecer, diagnosticar e recuperar erros	Recuperação
-10	Ajuda e documentação	Suporte
-</p>
-
-
-<p>
-Dica para a prova: as heurísticas são princípios de avaliação, não regras rígidas de desenvolvimento. Elas servem para orientar a inspeção de interfaces por especialistas, identificando problemas que podem prejudicar a usabilidade e a experiência dos usuários.
-</p>
 </div>
 </div>
-<div id="outline-container-org72bfc0f" class="outline-3">
-<h3 id="org72bfc0f">Avaliações Preditiva e Formativa</h3>
-<div class="outline-text-3" id="text-org72bfc0f">
+</div>
+<div id="outline-container-org8ca4c13" class="outline-3">
+<h3 id="org8ca4c13">4.3. Experiência do Usuário (UX)</h3>
+<div class="outline-text-3" id="text-org8ca4c13">
 <p>
-Na disciplina de Interação Humano-Computador (IHC), as avaliações preditiva e formativa são métodos utilizados para identificar problemas de usabilidade e melhorar a qualidade das interfaces. Elas se diferenciam principalmente pelo momento em que são realizadas e pela maneira como investigam a interação.
+A <b>Experiência do Usuário (User Experience)</b> compreende as
+percepções, respostas e experiências subjetivas de uma pessoa
+resultantes da utilização ou da expectativa de utilização de um
+produto, sistema ou serviço.
 </p>
+
+<p>
+É um conceito mais amplo do que usabilidade.
+</p>
+
+<p>
+Considera aspectos como:
+</p>
+
+<ul class="org-ul">
+<li>Satisfação;</li>
+<li>Prazer;</li>
+<li>Diversão;</li>
+<li>Motivação;</li>
+<li>Engajamento;</li>
+<li>Confiança;</li>
+<li>Estética;</li>
+<li>Criatividade;</li>
+<li>Emoções;</li>
+<li>Significado da experiência.</li>
+</ul>
+</div>
+<div id="outline-container-org0b6cba2" class="outline-4">
+<h4 id="org0b6cba2">Metas de experiência do usuário</h4>
+<div class="outline-text-4" id="text-org0b6cba2">
+<p>
+Alguns exemplos:
+</p>
+
 <ol class="org-ol">
-<li>Avaliação preditiva</li>
+<li><b>Satisfação</b>: proporcionar uma experiência agradável e
+satisfatória.</li>
+
+<li><b>Motivação e engajamento</b>: estimular o interesse e a continuidade
+da utilização do sistema.</li>
+
+<li><b>Diversão e prazer</b>: tornar a interação agradável e divertida.</li>
 </ol>
+
 <p>
-A avaliação preditiva procura prever possíveis problemas de usabilidade antes ou sem necessariamente envolver usuários reais na interação com o sistema.
+Outras metas possíveis incluem:
+</p>
+
+<ul class="org-ul">
+<li>Ser emocionalmente gratificante;</li>
+<li>Ser esteticamente agradável;</li>
+<li>Proporcionar uma experiência interessante;</li>
+<li>Estimular a criatividade;</li>
+<li>Transmitir confiança.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8f01e15" class="outline-4">
+<h4 id="org8f01e15">Diferença entre metas de usabilidade e metas de UX</h4>
+<div class="outline-text-4" id="text-org8f01e15">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Metas de usabilidade</th>
+<th scope="col" class="org-left">Metas de experiência do usuário</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Foco na realização de tarefas.</td>
+<td class="org-left">Foco na experiência subjetiva.</td>
+</tr>
+
+<tr>
+<td class="org-left">Eficácia e eficiência.</td>
+<td class="org-left">Prazer e satisfação.</td>
+</tr>
+
+<tr>
+<td class="org-left">Facilidade de aprendizagem.</td>
+<td class="org-left">Motivação e engajamento.</td>
+</tr>
+
+<tr>
+<td class="org-left">Segurança e utilidade.</td>
+<td class="org-left">Emoções e experiências significativas.</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Um sistema pode ser eficiente e fácil de utilizar sem necessariamente
+proporcionar uma experiência agradável.
 </p>
 
 <p>
-É realizada por meio de inspeções e análises conduzidas por especialistas, utilizando conhecimentos sobre comportamento humano, ergonomia e princípios de usabilidade.
+O ideal é combinar boas metas de usabilidade com metas positivas
+de experiência do usuário.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org0dd494e" class="outline-3">
+<h3 id="org0dd494e">4.4. Acessibilidade</h3>
+<div class="outline-text-3" id="text-org0dd494e">
+<p>
+A acessibilidade busca garantir que pessoas com diferentes
+características, habilidades e necessidades possam utilizar
+sistemas e interfaces.
 </p>
 
 <p>
-Como é feita:
+Seu objetivo é remover barreiras que dificultam ou impedem a
+interação.
 </p>
+
+<p>
+Inclui considerações sobre:
+</p>
+
+<ul class="org-ul">
+<li>Deficiências visuais;</li>
+<li>Deficiências auditivas;</li>
+<li>Deficiências motoras;</li>
+<li>Deficiências cognitivas;</li>
+<li>Diferentes níveis de experiência e familiaridade tecnológica.</li>
+</ul>
+
+<p>
+Os princípios WCAG de acessibilidade podem ser resumidos em:
+</p>
+
+<ol class="org-ol">
+<li><b>Perceptível</b>: as informações e os componentes devem poder
+ser percebidos pelos usuários.</li>
+
+<li><b>Operável</b>: os componentes e mecanismos de navegação devem
+poder ser utilizados.</li>
+
+<li><b>Compreensível</b>: as informações e operações devem ser
+compreensíveis.</li>
+
+<li><b>Robusto</b>: o conteúdo deve ser interpretável por diferentes
+tecnologias e agentes de usuário.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org666e288" class="outline-3">
+<h3 id="org666e288">4.5. Comunicabilidade</h3>
+<div class="outline-text-3" id="text-org666e288">
+<p>
+A comunicabilidade está relacionada à capacidade de a interface
+comunicar aos usuários a lógica do projeto, incluindo as intenções
+do designer e os princípios de interação utilizados.
+</p>
+
+<p>
+Uma interface com boa comunicabilidade permite que o usuário
+compreenda:
+</p>
+
+<ul class="org-ul">
+<li>O que pode fazer;</li>
+<li>Como realizar determinada tarefa;</li>
+<li>O que o sistema está fazendo;</li>
+<li>Quais resultados são esperados;</li>
+<li>Como interpretar as respostas do sistema.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgc361adc" class="outline-2">
+<h2 id="orgc361adc">5. Heurísticas de Usabilidade de Nielsen</h2>
+<div class="outline-text-2" id="text-orgc361adc">
+<p>
+As dez heurísticas de Jakob Nielsen são princípios gerais utilizados
+para avaliar interfaces e identificar problemas de usabilidade.
+</p>
+</div>
+<div id="outline-container-org5de6d87" class="outline-3">
+<h3 id="org5de6d87">5.1. As dez heurísticas</h3>
+<div class="outline-text-3" id="text-org5de6d87">
+<ol class="org-ol">
+<li><p>
+<b>Visibilidade do estado do sistema</b>
+</p>
+
+<p>
+O sistema deve manter o usuário informado sobre o que está
+acontecendo, fornecendo feedback adequado em tempo razoável.
+</p>
+
+<p>
+Exemplo: apresentar uma barra de progresso durante o envio
+de um arquivo.
+</p></li>
+
+<li><p>
+<b>Correspondência entre o sistema e o mundo real</b>
+</p>
+
+<p>
+O sistema deve utilizar linguagem, conceitos e símbolos
+familiares aos usuários.
+</p>
+
+<p>
+Exemplo: utilizar uma lixeira para representar a exclusão
+de arquivos.
+</p></li>
+
+<li><p>
+<b>Controle e liberdade do usuário</b>
+</p>
+
+<p>
+O usuário deve poder desfazer ou cancelar ações indesejadas,
+dispondo de saídas claras para situações inesperadas.
+</p>
+
+<p>
+Exemplo: disponibilizar opções de desfazer e refazer.
+</p></li>
+
+<li><p>
+<b>Consistência e padronização</b>
+</p>
+
+<p>
+Elementos semelhantes devem apresentar comportamentos e
+significados semelhantes, respeitando convenções estabelecidas.
+</p>
+
+<p>
+Exemplo: manter a mesma localização dos botões de navegação
+em diferentes páginas.
+</p></li>
+
+<li><p>
+<b>Prevenção de erros</b>
+</p>
+
+<p>
+A interface deve evitar que problemas aconteçam, em vez de
+apenas apresentar mensagens depois que eles ocorrem.
+</p>
+
+<p>
+Exemplo: validar informações antes de permitir o envio de
+um formulário.
+</p></li>
+
+<li><p>
+<b>Reconhecimento em vez de memorização</b>
+</p>
+
+<p>
+As opções e instruções devem estar visíveis ou facilmente
+acessíveis, reduzindo a necessidade de memorizar informações.
+</p>
+
+<p>
+Exemplo: apresentar sugestões de pesquisa em vez de exigir
+que o usuário memorize comandos.
+</p></li>
+
+<li><p>
+<b>Flexibilidade e eficiência de uso</b>
+</p>
+
+<p>
+A interface deve atender tanto iniciantes quanto usuários
+experientes, oferecendo mecanismos para acelerar tarefas
+frequentes.
+</p>
+
+<p>
+Exemplo: disponibilizar atalhos de teclado.
+</p></li>
+
+<li><p>
+<b>Estética e design minimalista</b>
+</p>
+
+<p>
+A interface não deve apresentar informações irrelevantes ou
+desnecessárias que concorram com informações importantes.
+</p>
+
+<p>
+Exemplo: evitar excesso de elementos e informações em uma tela.
+</p></li>
+
+<li><p>
+<b>Auxiliar os usuários a reconhecer, diagnosticar e recuperar-se
+de erros</b>
+</p>
+
+<p>
+As mensagens de erro devem ser claras, indicar o problema e
+sugerir uma solução.
+</p>
+
+<p>
+Exemplo: informar que uma senha está incorreta e permitir
+uma nova tentativa.
+</p></li>
+
+<li><p>
+<b>Ajuda e documentação</b>
+</p>
+
+<p>
+O sistema deve oferecer documentação e ajuda acessíveis,
+organizadas e orientadas às tarefas.
+</p>
+
+<p>
+Exemplo: disponibilizar tutoriais e perguntas frequentes.
+</p></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org2bcafa2" class="outline-3">
+<h3 id="org2bcafa2">5.2. Resumo para memorizar</h3>
+<div class="outline-text-3" id="text-org2bcafa2">
+<table>
+
+
+<colgroup>
+<col  class="org-right">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">Nº</th>
+<th scope="col" class="org-left">Heurística</th>
+<th scope="col" class="org-left">Palavra-chave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">Visibilidade do estado do sistema</td>
+<td class="org-left">Feedback</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">Correspondência com o mundo real</td>
+<td class="org-left">Familiaridade</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">Controle e liberdade do usuário</td>
+<td class="org-left">Desfazer</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">Consistência e padronização</td>
+<td class="org-left">Padrões</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">Prevenção de erros</td>
+<td class="org-left">Evitar</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">Reconhecimento em vez de memorização</td>
+<td class="org-left">Reconhecimento</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">Flexibilidade e eficiência</td>
+<td class="org-left">Atalhos</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">Estética e design minimalista</td>
+<td class="org-left">Simplicidade</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">Recuperação de erros</td>
+<td class="org-left">Diagnóstico</td>
+</tr>
+
+<tr>
+<td class="org-right">10</td>
+<td class="org-left">Ajuda e documentação</td>
+<td class="org-left">Suporte</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org7f7f3ac" class="outline-3">
+<h3 id="org7f7f3ac">5.3. Pegadinhas</h3>
+<div class="outline-text-3" id="text-org7f7f3ac">
+<ul class="org-ul">
+<li>Prevenção de erros é diferente de recuperação de erros.</li>
+<li>Reconhecimento é diferente de memorização.</li>
+<li>Avaliação heurística é uma técnica de inspeção, não um teste
+obrigatório com usuários.</li>
+<li>As heurísticas são princípios gerais, não regras rígidas.</li>
+<li>A visibilidade do estado exige feedback, mas nem todo feedback
+precisa ser visual.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org60423db" class="outline-2">
+<h2 id="org60423db">6. Teoria da Ação de Norman</h2>
+<div class="outline-text-2" id="text-org60423db">
+</div>
+<div id="outline-container-orgb429999" class="outline-3">
+<h3 id="orgb429999">6.1. Introdução</h3>
+<div class="outline-text-3" id="text-orgb429999">
+<p>
+A Teoria da Ação, apresentada por Donald Norman, procura explicar
+os processos cognitivos e motores envolvidos na interação entre
+uma pessoa e um sistema.
+</p>
+
+<p>
+A interação é representada por um ciclo de ação composto por
+<b>sete etapas</b>, divididas em dois grandes momentos:
+</p>
+
+<ol class="org-ol">
+<li>Execução da ação;</li>
+<li>Avaliação dos resultados.</li>
+</ol>
+
+<p>
+Entre esses momentos existem dois obstáculos conceituais:
+</p>
+
+<ul class="org-ul">
+<li>Golfo de Execução;</li>
+<li>Golfo de Avaliação.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org474c100" class="outline-3">
+<h3 id="org474c100">6.2. Golfo de Execução</h3>
+<div class="outline-text-3" id="text-org474c100">
+<p>
+O <b>Golfo de Execução</b> representa a distância entre aquilo que o
+usuário deseja realizar e as ações que o sistema disponibiliza
+para alcançar esse objetivo.
+</p>
+
+<p>
+Está relacionado à dificuldade de descobrir como utilizar a
+interface para realizar determinada tarefa.
+</p>
+
+<p>
+Possui três etapas:
+</p>
+
+<ol class="org-ol">
+<li><p>
+<b>Formação do objetivo</b>:
+</p>
+
+<p>
+O usuário identifica aquilo que deseja alcançar.
+</p>
+
+<p>
+Pergunta: O que eu quero fazer?
+</p></li>
+
+<li><p>
+<b>Formulação da intenção</b>:
+</p>
+
+<p>
+O usuário determina qual ação pretende realizar para alcançar
+seu objetivo.
+</p>
+
+<p>
+Pergunta: O que devo fazer?
+</p></li>
+
+<li><p>
+<b>Especificação da ação</b>:
+</p>
+
+<p>
+O usuário define concretamente quais operações deverá executar
+na interface.
+</p>
+
+<p>
+Pergunta: Como devo fazer?
+</p></li>
+</ol>
+
+<p>
+Depois dessas três etapas ocorre a <b>execução física da ação</b>,
+na qual o usuário efetivamente realiza as operações planejadas.
+</p>
+
+<p>
+Exemplo: deseja enviar uma mensagem, decide utilizar o aplicativo
+de mensagens, abre a conversa, digita o texto e pressiona o botão
+de envio.
+</p>
+
+<p>
+O Golfo de Execução envolve principalmente atividades cognitivas
+de planejamento e tomada de decisão, mas também depende da
+execução motora das ações.
+</p>
+</div>
+</div>
+<div id="outline-container-orgd8f7c12" class="outline-3">
+<h3 id="orgd8f7c12">6.3. Golfo de Avaliação</h3>
+<div class="outline-text-3" id="text-orgd8f7c12">
+<p>
+O <b>Golfo de Avaliação</b> representa a distância entre o estado atual
+do sistema e a capacidade do usuário de compreender e interpretar
+esse estado.
+</p>
+
+<p>
+Está relacionado à dificuldade de verificar se o sistema respondeu
+adequadamente à ação realizada.
+</p>
+
+<p>
+Possui três etapas:
+</p>
+
+<ol class="org-ol">
+<li><p>
+<b>Percepção do estado do sistema</b>:
+</p>
+
+<p>
+O usuário observa as informações e os sinais apresentados
+pela interface.
+</p>
+
+<p>
+Pergunta: O que aconteceu?
+</p></li>
+
+<li><p>
+<b>Interpretação do estado do sistema</b>:
+</p>
+
+<p>
+O usuário atribui significado às informações percebidas.
+</p>
+
+<p>
+Pergunta: O que essa resposta significa?
+</p></li>
+
+<li><p>
+<b>Avaliação do resultado</b>:
+</p>
+
+<p>
+O usuário compara o resultado observado com seu objetivo inicial.
+</p>
+
+<p>
+Pergunta: Alcancei meu objetivo?
+</p></li>
+</ol>
+
+<p>
+Exemplo: depois de enviar uma mensagem, o usuário observa que ela
+aparece na conversa, interpreta essa informação como uma confirmação
+de envio e avalia se a operação foi concluída.
+</p>
+
+<p>
+O Golfo de Avaliação envolve principalmente percepção, interpretação
+e julgamento.
+</p>
+
+<p>
+A dimensão motora também pode estar presente quando o usuário
+precisa navegar pela interface para encontrar informações.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc2f2dcb" class="outline-3">
+<h3 id="orgc2f2dcb">6.4. As sete etapas do ciclo</h3>
+<div class="outline-text-3" id="text-orgc2f2dcb">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Momento</th>
+<th scope="col" class="org-left">Etapa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Execução</td>
+<td class="org-left">1. Formação do objetivo</td>
+</tr>
+
+<tr>
+<td class="org-left">Execução</td>
+<td class="org-left">2. Formulação da intenção</td>
+</tr>
+
+<tr>
+<td class="org-left">Execução</td>
+<td class="org-left">3. Especificação da ação</td>
+</tr>
+
+<tr>
+<td class="org-left">Execução</td>
+<td class="org-left">4. Execução física da ação</td>
+</tr>
+
+<tr>
+<td class="org-left">Avaliação</td>
+<td class="org-left">5. Percepção do estado do sistema</td>
+</tr>
+
+<tr>
+<td class="org-left">Avaliação</td>
+<td class="org-left">6. Interpretação do estado do sistema</td>
+</tr>
+
+<tr>
+<td class="org-left">Avaliação</td>
+<td class="org-left">7. Avaliação do resultado</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org4d8bddc" class="outline-3">
+<h3 id="org4d8bddc">6.5. Relação entre cognição e atividade motora</h3>
+<div class="outline-text-3" id="text-org4d8bddc">
+<p>
+No Golfo de Execução, o usuário parte de um objetivo mental e
+precisa transformá-lo em ações físicas sobre a interface.
+</p>
+
+<p>
+No Golfo de Avaliação, o usuário percebe os efeitos das ações e
+transforma essas informações em conhecimento sobre o estado
+do sistema.
+</p>
+
+<p>
+Portanto, a interação envolve uma relação contínua entre:
+</p>
+
+<ul class="org-ul">
+<li>Cognição: pensar, planejar, interpretar e avaliar;</li>
+<li>Atividade motora: clicar, digitar, tocar, arrastar e movimentar;</li>
+<li>Feedback: respostas apresentadas pelo sistema.</li>
+</ul>
+
+<p>
+Se o usuário perceber que não alcançou seu objetivo, poderá iniciar
+um novo ciclo de interação.
+</p>
+</div>
+</div>
+<div id="outline-container-org00666c8" class="outline-3">
+<h3 id="org00666c8">6.6. Como reduzir os golfos?</h3>
+<div class="outline-text-3" id="text-org00666c8">
+<p>
+Para reduzir o Golfo de Execução:
+</p>
+
+<ul class="org-ul">
+<li>Apresentar comandos e opções claramente;</li>
+<li>Utilizar ícones e rótulos compreensíveis;</li>
+<li>Manter consistência;</li>
+<li>Favorecer o reconhecimento;</li>
+<li>Organizar adequadamente a navegação;</li>
+<li>Tornar as ações disponíveis fáceis de descobrir.</li>
+</ul>
+
+<p>
+Para reduzir o Golfo de Avaliação:
+</p>
+
+<ul class="org-ul">
+<li>Fornecer feedback imediato;</li>
+<li>Apresentar claramente o estado do sistema;</li>
+<li>Utilizar mensagens compreensíveis;</li>
+<li>Indicar o resultado das operações;</li>
+<li>Apresentar indicadores de progresso;</li>
+<li>Comunicar erros e situações inesperadas.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8059497" class="outline-3">
+<h3 id="org8059497">6.7. Relação com os métodos de avaliação</h3>
+<div class="outline-text-3" id="text-org8059497">
+<p>
+Os métodos de avaliação ajudam a identificar dificuldades nos
+dois golfos.
+</p>
+
+<ul class="org-ul">
+<li><b>Golfo de Execução</b>: inspeção cognitiva e testes de usabilidade
+podem identificar dificuldades na descoberta e execução de ações.</li>
+
+<li><b>Golfo de Avaliação</b>: inspeções e testes podem identificar
+problemas de feedback, apresentação de informações e compreensão
+dos resultados.</li>
+</ul>
+
+<p>
+Em síntese, quanto menores forem os obstáculos entre as intenções
+dos usuários e as possibilidades oferecidas pela interface, e entre
+as respostas do sistema e a compreensão dessas respostas, melhor
+tende a ser a interação.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org1e7a582" class="outline-2">
+<h2 id="org1e7a582">7. Avaliação de Interfaces</h2>
+<div class="outline-text-2" id="text-org1e7a582">
+</div>
+<div id="outline-container-orgf5d1bde" class="outline-3">
+<h3 id="orgf5d1bde">7.1. Objetivos da avaliação</h3>
+<div class="outline-text-3" id="text-orgf5d1bde">
+<p>
+A avaliação de interfaces busca identificar problemas de interação
+e verificar se o sistema atende às necessidades dos usuários.
+</p>
+
+<p>
+Pode investigar:
+</p>
+
+<ul class="org-ul">
+<li>Eficácia;</li>
+<li>Eficiência;</li>
+<li>Segurança;</li>
+<li>Facilidade de aprendizagem;</li>
+<li>Satisfação;</li>
+<li>Acessibilidade;</li>
+<li>Experiência do usuário.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org43a81b5" class="outline-3">
+<h3 id="org43a81b5">7.2. Avaliação preditiva</h3>
+<div class="outline-text-3" id="text-org43a81b5">
+<p>
+A avaliação preditiva procura antecipar possíveis problemas de
+usabilidade antes ou sem necessariamente envolver usuários reais.
+</p>
+
+<p>
+É realizada por meio de inspeções e análises conduzidas por
+especialistas, utilizando princípios de ergonomia, fatores humanos
+e usabilidade.
+</p>
+</div>
+<div id="outline-container-org86d6f0c" class="outline-4">
+<h4 id="org86d6f0c">Como é feita?</h4>
+<div class="outline-text-4" id="text-org86d6f0c">
 <ul class="org-ul">
 <li>Especialistas analisam a interface ou um protótipo.</li>
-<li>São aplicadas heurísticas de usabilidade, como as 10 heurísticas de Nielsen.</li>
-<li>São realizadas inspeções cognitivas (cognitive walkthroughs) para verificar se os usuários conseguiriam descobrir e executar as ações necessárias para completar determinadas tarefas.</li>
-<li>Os possíveis problemas são identificados e documentados, geralmente acompanhados de sugestões de melhorias.</li>
+<li>São utilizadas heurísticas de usabilidade.</li>
+<li>São realizadas inspeções cognitivas.</li>
+<li>Pode ser verificada a conformidade com normas e diretrizes.</li>
+<li>Os problemas encontrados são documentados.</li>
+<li>São propostas melhorias.</li>
 </ul>
-<p>
-Exemplo: um especialista analisa um aplicativo e identifica que o botão de confirmação de uma operação não possui destaque suficiente, podendo dificultar sua localização pelos usuários.
-</p>
+</div>
+</div>
+<div id="outline-container-org9cfa96f" class="outline-4">
+<h4 id="org9cfa96f">Métodos importantes</h4>
+<div class="outline-text-4" id="text-org9cfa96f">
 <ol class="org-ol">
-<li>Avaliação formativa</li>
+<li><b>Avaliação heurística</b>: especialistas inspecionam a interface
+utilizando princípios de usabilidade, como as heurísticas de
+Nielsen.</li>
+
+<li><b>Inspeção cognitiva (Cognitive Walkthrough)</b>: especialistas
+simulam os passos que um usuário realizaria para executar
+determinada tarefa, investigando principalmente a facilidade
+de aprendizagem e a descoberta de ações.</li>
+
+<li><b>Inspeção de conformidade</b>: compara a interface com normas,
+padrões, legislações e diretrizes aplicáveis.</li>
 </ol>
+</div>
+</div>
+<div id="outline-container-org4eabf45" class="outline-4">
+<h4 id="org4eabf45">Exemplo</h4>
+<div class="outline-text-4" id="text-org4eabf45">
 <p>
-A avaliação formativa procura identificar problemas durante o processo de desenvolvimento de uma interface, permitindo aperfeiçoá-la continuamente.
-</p>
-
-<p>
-É realizada principalmente por meio da observação de usuários executando tarefas reais ou representativas em uma interface ou protótipo.
-</p>
-
-<p>
-Como é feita:
-</p>
-<ul class="org-ul">
-<li>São definidos os usuários e as tarefas que serão avaliadas.</li>
-<li>Os participantes utilizam a interface enquanto os avaliadores observam seu comportamento.</li>
-<li>São coletadas informações como dificuldades, erros, tempo de execução, dúvidas e comentários.</li>
-<li>Os resultados são analisados para identificar problemas de usabilidade.</li>
-<li>A interface é modificada com base nos problemas encontrados e pode ser submetida a novas avaliações.</li>
-</ul>
-<p>
-Exemplo: usuários testam um protótipo de aplicativo de compras e os avaliadores percebem que vários participantes têm dificuldade para encontrar a opção de finalizar o pedido. Com base nessa observação, a interface é modificada.
-</p>
-<ol class="org-ol">
-<li>Principais diferenças</li>
-</ol>
-<p>
-Característica	Avaliação preditiva	Avaliação formativa
-Objetivo	Prever problemas de usabilidade.	Identificar problemas para aperfeiçoar a interface.
-Participantes	Geralmente especialistas.	Geralmente usuários representativos.
-Método	Inspeção e análise da interface.	Observação da interação dos usuários.
-Momento	Pode ocorrer antes da implementação.	Durante o desenvolvimento.
-Resultado	Problemas potenciais e recomendações.	Problemas observados e sugestões de melhorias.
-</p>
-
-
-<p>
-Em resumo, para a prova:
-</p>
-<ul class="org-ul">
-<li>Preditiva: especialistas analisam a interface e antecipam possíveis problemas de usabilidade, sem necessariamente precisar testar com usuários.</li>
-<li>Formativa: usuários interagem com a interface e são observados para identificar dificuldades e orientar melhorias durante o desenvolvimento.</li>
-</ul>
-<p>
-Ambas contribuem para melhorar a usabilidade, mas utilizam abordagens diferentes e podem ser complementares.
+Um especialista analisa um aplicativo e identifica que o botão
+de confirmação de uma operação não possui destaque suficiente,
+podendo dificultar sua localização.
 </p>
 </div>
 </div>
-<div id="outline-container-org33fd488" class="outline-3">
-<h3 id="org33fd488">Diferença entre imersão e presença em Realidade Virtual (RV)</h3>
-<div class="outline-text-3" id="text-org33fd488">
+</div>
+<div id="outline-container-orga6ac175" class="outline-3">
+<h3 id="orga6ac175">7.3. Avaliação formativa</h3>
+<div class="outline-text-3" id="text-orga6ac175">
 <p>
-Embora sejam conceitos relacionados, imersão e presença não significam a mesma coisa.
-Imersão (Immersion)
-A imersão é uma característica objetiva e tecnológica do sistema de realidade virtual. Refere-se à capacidade do sistema de envolver os sentidos do usuário e proporcionar estímulos semelhantes aos de um ambiente real.
+A avaliação formativa procura identificar problemas durante o
+processo de desenvolvimento, permitindo aperfeiçoar continuamente
+a interface.
+</p>
+
+<p>
+É frequentemente realizada por meio de estudos observacionais
+com usuários representativos.
+</p>
+</div>
+<div id="outline-container-orgb260e85" class="outline-4">
+<h4 id="orgb260e85">Como é feita?</h4>
+<div class="outline-text-4" id="text-orgb260e85">
+<ol class="org-ol">
+<li>Definem-se os usuários e as tarefas a serem avaliadas.</li>
+<li>Os participantes recebem instruções padronizadas.</li>
+<li>Os usuários interagem com a interface.</li>
+<li>Os avaliadores observam o comportamento dos participantes.</li>
+<li>São coletadas informações qualitativas e quantitativas.</li>
+<li>Os resultados são analisados.</li>
+<li>A interface é modificada e pode ser novamente avaliada.</li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org9c9d91f" class="outline-4">
+<h4 id="org9c9d91f">Técnicas importantes</h4>
+<div class="outline-text-4" id="text-org9c9d91f">
+<ul class="org-ul">
+<li><b>Thinking Aloud</b>: o participante verbaliza seus pensamentos
+enquanto realiza tarefas.</li>
+
+<li><b>Observação</b>: o avaliador acompanha a interação e registra
+dificuldades, erros e comportamentos.</li>
+
+<li><b>Questionários</b>: coletam percepções e opiniões dos participantes.</li>
+
+<li><b>Entrevistas</b>: permitem investigar experiências e dificuldades
+com maior profundidade.</li>
+
+<li><b>Métricas de desempenho</b>: tempo de execução, taxa de sucesso,
+número de erros e outras medidas.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org93691ac" class="outline-4">
+<h4 id="org93691ac">Exemplo</h4>
+<div class="outline-text-4" id="text-org93691ac">
+<p>
+Usuários testam um protótipo de aplicativo de compras e os
+avaliadores percebem que vários participantes têm dificuldade
+para encontrar a opção de finalizar o pedido.
+</p>
+
+<p>
+Com base nessa observação, a interface é modificada.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org0ef77d5" class="outline-3">
+<h3 id="org0ef77d5">7.4. Avaliação somativa</h3>
+<div class="outline-text-3" id="text-org0ef77d5">
+<p>
+A avaliação somativa procura verificar a qualidade do sistema
+em relação aos objetivos e requisitos estabelecidos, geralmente
+ao final de uma etapa de desenvolvimento ou após a implementação.
+</p>
+
+<p>
+Pode investigar:
+</p>
+
+<ul class="org-ul">
+<li>Se os usuários conseguem realizar as tarefas;</li>
+<li>Se os requisitos foram atendidos;</li>
+<li>Se o sistema apresenta desempenho adequado;</li>
+<li>Se os níveis de usabilidade estabelecidos foram alcançados.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf2e9ba3" class="outline-3">
+<h3 id="orgf2e9ba3">7.5. Comparação entre as avaliações</h3>
+<div class="outline-text-3" id="text-orgf2e9ba3">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Característica</th>
+<th scope="col" class="org-left">Preditiva</th>
+<th scope="col" class="org-left">Formativa</th>
+<th scope="col" class="org-left">Somativa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Objetivo</td>
+<td class="org-left">Antecipar problemas.</td>
+<td class="org-left">Aperfeiçoar a interface.</td>
+<td class="org-left">Verificar resultados.</td>
+</tr>
+
+<tr>
+<td class="org-left">Participantes</td>
+<td class="org-left">Geralmente especialistas.</td>
+<td class="org-left">Frequentemente usuários.</td>
+<td class="org-left">Usuários e/ou especialistas.</td>
+</tr>
+
+<tr>
+<td class="org-left">Momento</td>
+<td class="org-left">Antes ou durante o desenvolvimento.</td>
+<td class="org-left">Durante o desenvolvimento.</td>
+<td class="org-left">Ao final de uma etapa ou após a implementação.</td>
+</tr>
+
+<tr>
+<td class="org-left">Resultado</td>
+<td class="org-left">Problemas potenciais.</td>
+<td class="org-left">Melhorias para o projeto.</td>
+<td class="org-left">Verificação dos objetivos alcançados.</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+<b><b>Atenção:</b></b> avaliação preditiva não significa necessariamente
+que a interface não existe. Ela pode ser realizada sobre protótipos
+e modelos.
+</p>
+
+<p>
+Da mesma forma, avaliação formativa não se limita obrigatoriamente
+a uma única técnica ou a uma única fase do projeto.
+</p>
+</div>
+</div>
+<div id="outline-container-org78e77dc" class="outline-3">
+<h3 id="org78e77dc">7.6. Ensaios de interação</h3>
+<div class="outline-text-3" id="text-org78e77dc">
+<p>
+Um ensaio de interação é uma atividade experimental na qual
+participantes realizam tarefas utilizando um sistema ou protótipo,
+enquanto seu comportamento é observado e registrado.
+</p>
+
+<p>
+Um protocolo de ensaio deve definir:
+</p>
+
+<ol class="org-ol">
+<li>Objetivos da avaliação;</li>
+<li>Perfil dos participantes;</li>
+<li>Tarefas propostas;</li>
+<li>Instruções iniciais;</li>
+<li>Procedimentos de execução;</li>
+<li>Dados que serão coletados;</li>
+<li>Questionários ou entrevistas;</li>
+<li>Procedimentos de encerramento.</li>
+</ol>
+
+<p>
+A padronização do protocolo permite maior consistência e
+comparabilidade entre os participantes.
+</p>
+</div>
+<div id="outline-container-orgd3700eb" class="outline-4">
+<h4 id="orgd3700eb">Thinking Aloud</h4>
+<div class="outline-text-4" id="text-orgd3700eb">
+<p>
+Na técnica <b>Thinking Aloud</b>, os participantes são convidados a
+verbalizar seus pensamentos enquanto utilizam a interface.
+</p>
+
+<p>
+Permite identificar:
+</p>
+
+<ul class="org-ul">
+<li>Dúvidas;</li>
+<li>Expectativas;</li>
+<li>Dificuldades;</li>
+<li>Interpretações;</li>
+<li>Estratégias utilizadas;</li>
+<li>Problemas de compreensão.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge82a977" class="outline-4">
+<h4 id="orge82a977">Questionários pós-ensaio</h4>
+<div class="outline-text-4" id="text-orge82a977">
+<p>
+São utilizados para coletar percepções subjetivas sobre a
+experiência de utilização.
+</p>
+
+<p>
+Podem investigar:
+</p>
+
+<ul class="org-ul">
+<li>Facilidade de uso;</li>
+<li>Satisfação;</li>
+<li>Dificuldades encontradas;</li>
+<li>Preferências;</li>
+<li>Percepção de eficiência.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org4701185" class="outline-2">
+<h2 id="org4701185">8. Concepção Ergonômica de Interfaces</h2>
+<div class="outline-text-2" id="text-org4701185">
+</div>
+<div id="outline-container-org59c368e" class="outline-3">
+<h3 id="org59c368e">8.1. Conceito</h3>
+<div class="outline-text-3" id="text-org59c368e">
+<p>
+A concepção ergonômica de interfaces é o processo de projetar
+interfaces considerando as características, necessidades,
+limitações e expectativas dos usuários.
+</p>
+
+<p>
+Seu objetivo é produzir sistemas adequados às pessoas, às tarefas
+e aos contextos de utilização.
+</p>
+
+<p>
+Busca garantir:
+</p>
+
+<ul class="org-ul">
+<li>Usabilidade;</li>
+<li>Eficiência;</li>
+<li>Segurança;</li>
+<li>Acessibilidade;</li>
+<li>Satisfação;</li>
+<li>Adequação ao contexto de uso.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org555f08a" class="outline-3">
+<h3 id="org555f08a">8.2. Etapas do ciclo de concepção ergonômica</h3>
+<div class="outline-text-3" id="text-org555f08a">
+<p>
+O ciclo pode ser representado da seguinte maneira:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-text">An&#225;lise da situa&#231;&#227;o existente
+            |
+            v
+Especifica&#231;&#227;o dos requisitos
+            |
+            v
+Projeto da interface
+            |
+            v
+Avalia&#231;&#227;o da interface
+            |
+            v
+Implementa&#231;&#227;o e valida&#231;&#227;o
+            |
+            +----------&gt; Retorno &#224;s etapas anteriores
+</pre>
+</div>
+
+<p>
+O processo é iterativo: os resultados da avaliação podem exigir
+modificações no projeto, nos requisitos ou mesmo na análise inicial.
+</p>
+</div>
+</div>
+<div id="outline-container-org5bb6f8b" class="outline-3">
+<h3 id="org5bb6f8b">8.3. Análise da situação existente</h3>
+<div class="outline-text-3" id="text-org5bb6f8b">
+<p>
+É a etapa em que o projetista procura compreender os usuários,
+suas atividades e o contexto em que o sistema será utilizado.
+</p>
+</div>
+<div id="outline-container-orge03c293" class="outline-4">
+<h4 id="orge03c293">Principais ações</h4>
+<div class="outline-text-4" id="text-orge03c293">
+<ul class="org-ul">
+<li>Identificar os usuários;</li>
+<li>Investigar suas características, conhecimentos e habilidades;</li>
+<li>Identificar suas necessidades e expectativas;</li>
+<li>Identificar as tarefas realizadas;</li>
+<li>Investigar o ambiente físico, social e organizacional;</li>
+<li>Observar dificuldades e problemas existentes;</li>
+<li>Analisar os sistemas e procedimentos atualmente utilizados.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org02bdbdf" class="outline-4">
+<h4 id="org02bdbdf">Conhecimentos utilizados</h4>
+<div class="outline-text-4" id="text-org02bdbdf">
+<ul class="org-ul">
+<li>Ergonomia e fatores humanos;</li>
+<li>Psicologia cognitiva;</li>
+<li>Técnicas de pesquisa;</li>
+<li>Observação;</li>
+<li>Entrevistas;</li>
+<li>Questionários;</li>
+<li>Análise de tarefas;</li>
+<li>Análise contextual.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4d719b4" class="outline-4">
+<h4 id="org4d719b4">Resultado</h4>
+<div class="outline-text-4" id="text-org4d719b4">
+<p>
+Compreensão dos usuários, das tarefas e das condições de utilização.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgce1115e" class="outline-3">
+<h3 id="orgce1115e">8.4. Especificação dos requisitos</h3>
+<div class="outline-text-3" id="text-orgce1115e">
+<p>
+Nesta etapa, as informações obtidas na análise são transformadas
+em requisitos que orientam o desenvolvimento da interface.
+</p>
+</div>
+<div id="outline-container-org5fd6bcc" class="outline-4">
+<h4 id="org5fd6bcc">Principais ações</h4>
+<div class="outline-text-4" id="text-org5fd6bcc">
+<ul class="org-ul">
+<li>Definir as funcionalidades necessárias;</li>
+<li>Especificar as tarefas que serão suportadas;</li>
+<li>Estabelecer requisitos de usabilidade;</li>
+<li>Definir requisitos de acessibilidade;</li>
+<li>Identificar restrições técnicas e operacionais;</li>
+<li>Priorizar os requisitos conforme sua importância.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgdbac64d" class="outline-4">
+<h4 id="orgdbac64d">Conhecimentos utilizados</h4>
+<div class="outline-text-4" id="text-orgdbac64d">
+<ul class="org-ul">
+<li>Engenharia de requisitos;</li>
+<li>Necessidades dos usuários;</li>
+<li>Análise de tarefas;</li>
+<li>Princípios de usabilidade;</li>
+<li>Princípios de acessibilidade;</li>
+<li>Restrições tecnológicas e organizacionais.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1bf45cb" class="outline-4">
+<h4 id="org1bf45cb">Resultado</h4>
+<div class="outline-text-4" id="text-org1bf45cb">
+<p>
+Especificação dos requisitos funcionais e não funcionais que
+orientarão o projeto.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org2b455a2" class="outline-3">
+<h3 id="org2b455a2">8.5. Projeto da interface</h3>
+<div class="outline-text-3" id="text-org2b455a2">
+<p>
+Nesta etapa, o projetista transforma os requisitos em uma proposta
+concreta de interação.
+</p>
+
+<p>
+É uma etapa fundamental porque determina como os usuários
+interagirão com o sistema.
+</p>
+</div>
+<div id="outline-container-orgc340cf6" class="outline-4">
+<h4 id="orgc340cf6">Principais ações</h4>
+<div class="outline-text-4" id="text-orgc340cf6">
+<ol class="org-ol">
+<li><p>
+<b>Definir a estrutura da interface</b>:
+</p>
+
+<p>
+Organizar telas, páginas, menus, janelas e componentes.
+</p></li>
+
+<li><p>
+<b>Definir a arquitetura de informação</b>:
+</p>
+
+<p>
+Organizar conteúdos, categorias, informações e relações
+entre os elementos.
+</p></li>
+
+<li><p>
+<b>Definir os fluxos de interação</b>:
+</p>
+
+<p>
+Estabelecer as sequências de ações necessárias para realizar
+cada tarefa.
+</p></li>
+
+<li><p>
+<b>Definir os comandos e as ações disponíveis</b>:
+</p>
+
+<p>
+Determinar quais operações os usuários poderão realizar
+por meio da interface.
+</p></li>
+
+<li><p>
+<b>Definir os elementos visuais</b>:
+</p>
+
+<p>
+Escolher cores, tipografia, ícones, botões, espaçamentos
+e hierarquia visual.
+</p></li>
+
+<li><p>
+<b>Definir o comportamento da interface</b>:
+</p>
+
+<p>
+Estabelecer como o sistema responderá às ações dos usuários,
+incluindo feedback, mensagens de erro e mecanismos de recuperação.
+</p></li>
+
+<li><p>
+<b>Aplicar princípios ergonômicos</b>:
+</p>
+
+<p>
+Considerar consistência, simplicidade, visibilidade,
+controle do usuário, prevenção de erros e redução da carga
+cognitiva.
+</p></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org3f442e9" class="outline-4">
+<h4 id="org3f442e9">Conhecimentos utilizados</h4>
+<div class="outline-text-4" id="text-org3f442e9">
+<p>
+O projetista utiliza:
+</p>
+
+<ul class="org-ul">
+<li>Resultados da análise dos usuários;</li>
+<li>Características e necessidades do público;</li>
+<li>Análise das tarefas;</li>
+<li>Contexto de utilização;</li>
+<li>Princípios de ergonomia e fatores humanos;</li>
+<li>Psicologia cognitiva;</li>
+<li>Diretrizes de usabilidade;</li>
+<li>Heurísticas de Nielsen;</li>
+<li>Padrões de interação;</li>
+<li>Conhecimentos de design de interação.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org47fc761" class="outline-4">
+<h4 id="org47fc761">Elementos produzidos</h4>
+<div class="outline-text-4" id="text-org47fc761">
+<p>
+Dependendo da metodologia e do processo de desenvolvimento:
+</p>
+
+<ul class="org-ul">
+<li>Modelos de navegação;</li>
+<li>Diagramas de fluxo;</li>
+<li>Arquitetura de informação;</li>
+<li>Especificações de telas;</li>
+<li>Wireframes;</li>
+<li>Mockups;</li>
+<li>Protótipos;</li>
+<li>Especificações de comportamento e interação.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3e7b022" class="outline-4">
+<h4 id="org3e7b022">Objetivo</h4>
+<div class="outline-text-4" id="text-org3e7b022">
+<p>
+Produzir uma interface funcional, compreensível, eficiente,
+consistente e adequada aos usuários e às tarefas.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org7868b93" class="outline-3">
+<h3 id="org7868b93">8.6. Prototipação</h3>
+<div class="outline-text-3" id="text-org7868b93">
+<p>
+A prototipação consiste na criação de representações preliminares
+da interface para explorar, experimentar e avaliar soluções
+antes da implementação definitiva.
+</p>
+</div>
+<div id="outline-container-org17df3cf" class="outline-4">
+<h4 id="org17df3cf">Principais ações</h4>
+<div class="outline-text-4" id="text-org17df3cf">
+<ul class="org-ul">
+<li>Criar esboços;</li>
+<li>Construir wireframes;</li>
+<li>Elaborar mockups;</li>
+<li>Simular a navegação;</li>
+<li>Representar fluxos de interação;</li>
+<li>Experimentar alternativas de design;</li>
+<li>Verificar a compreensão dos componentes.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org3213df8" class="outline-4">
+<h4 id="org3213df8">Níveis de fidelidade</h4>
+<div class="outline-text-4" id="text-org3213df8">
+<ol class="org-ol">
+<li><b>Baixa fidelidade</b>: esboços simples, geralmente sem
+comportamento interativo completo.</li>
+
+<li><b>Média fidelidade</b>: representações mais estruturadas, com
+organização visual e alguns comportamentos simulados.</li>
+
+<li><b>Alta fidelidade</b>: protótipos próximos da aparência e do
+comportamento esperados para o produto final.</li>
+</ol>
+
+<p>
+A prototipação permite identificar problemas antecipadamente
+e reduzir o custo de modificações.
+</p>
+
+<p>
+<b><b>Observação:</b></b> dependendo da metodologia adotada, a prototipação
+pode ser considerada parte do Projeto da Interface, e não
+necessariamente uma etapa independente.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgffa33ef" class="outline-3">
+<h3 id="orgffa33ef">8.7. Avaliação da interface</h3>
+<div class="outline-text-3" id="text-orgffa33ef">
+<p>
+Nesta etapa, verifica-se se a interface atende às necessidades
+dos usuários e aos requisitos estabelecidos.
+</p>
+</div>
+<div id="outline-container-orgf902a2f" class="outline-4">
+<h4 id="orgf902a2f">Principais ações</h4>
+<div class="outline-text-4" id="text-orgf902a2f">
+<ul class="org-ul">
+<li>Identificar problemas de usabilidade;</li>
+<li>Verificar se os usuários conseguem realizar as tarefas;</li>
+<li>Avaliar facilidade de aprendizagem;</li>
+<li>Analisar eficácia e eficiência;</li>
+<li>Investigar dificuldades de navegação;</li>
+<li>Coletar críticas e sugestões;</li>
+<li>Propor melhorias.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org4c3a8b4" class="outline-4">
+<h4 id="org4c3a8b4">Métodos utilizados</h4>
+<div class="outline-text-4" id="text-org4c3a8b4">
+<ul class="org-ul">
+<li>Avaliação heurística;</li>
+<li>Inspeção cognitiva;</li>
+<li>Testes de usabilidade;</li>
+<li>Entrevistas;</li>
+<li>Questionários;</li>
+<li>Experimentos controlados;</li>
+<li>Observação dos usuários.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org89a80c8" class="outline-3">
+<h3 id="org89a80c8">8.8. Implementação e validação</h3>
+<div class="outline-text-3" id="text-org89a80c8">
+<p>
+É a etapa em que a solução projetada é desenvolvida e verificada.
+</p>
+</div>
+<div id="outline-container-org84176e4" class="outline-4">
+<h4 id="org84176e4">Principais ações</h4>
+<div class="outline-text-4" id="text-org84176e4">
+<ul class="org-ul">
+<li>Implementar a interface;</li>
+<li>Integrar os componentes ao núcleo funcional;</li>
+<li>Verificar o funcionamento das interações;</li>
+<li>Realizar testes funcionais;</li>
+<li>Realizar avaliações de usabilidade;</li>
+<li>Corrigir problemas;</li>
+<li>Validar o atendimento aos requisitos.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org43568c3" class="outline-4">
+<h4 id="org43568c3">Resultado</h4>
+<div class="outline-text-4" id="text-org43568c3">
+<p>
+Interface implementada e validada em relação aos requisitos
+estabelecidos.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org32520b4" class="outline-3">
+<h3 id="org32520b4">8.9. Resumo das etapas</h3>
+<div class="outline-text-3" id="text-org32520b4">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Etapa</th>
+<th scope="col" class="org-left">Pergunta principal</th>
+<th scope="col" class="org-left">Atividade central</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Análise da situação existente</td>
+<td class="org-left">Quem são os usuários? Onde e como utilizam o sistema?</td>
+<td class="org-left">Investigar usuários, tarefas e contexto.</td>
+</tr>
+
+<tr>
+<td class="org-left">Especificação dos requisitos</td>
+<td class="org-left">O que o sistema precisa oferecer?</td>
+<td class="org-left">Definir requisitos funcionais e ergonômicos.</td>
+</tr>
+
+<tr>
+<td class="org-left">Projeto da interface</td>
+<td class="org-left">Como será a interface?</td>
+<td class="org-left">Definir organização, aparência e comportamento.</td>
+</tr>
+
+<tr>
+<td class="org-left">Prototipação</td>
+<td class="org-left">Como experimentar a solução?</td>
+<td class="org-left">Criar representações da interface.</td>
+</tr>
+
+<tr>
+<td class="org-left">Avaliação</td>
+<td class="org-left">A interface atende às necessidades?</td>
+<td class="org-left">Identificar problemas e propor melhorias.</td>
+</tr>
+
+<tr>
+<td class="org-left">Implementação e validação</td>
+<td class="org-left">O produto final atende aos requisitos?</td>
+<td class="org-left">Desenvolver, testar e validar.</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="outline-container-org3b9bf06" class="outline-4">
+<h4 id="org3b9bf06">Associações importantes para a prova</h4>
+<div class="outline-text-4" id="text-org3b9bf06">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Pergunta</th>
+<th scope="col" class="org-left">Etapa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Quem são os usuários?</td>
+<td class="org-left">Análise da situação existente.</td>
+</tr>
+
+<tr>
+<td class="org-left">Qual o contexto de utilização?</td>
+<td class="org-left">Análise da situação existente.</td>
+</tr>
+
+<tr>
+<td class="org-left">Quais tarefas serão suportadas?</td>
+<td class="org-left">Especificação dos requisitos.</td>
+</tr>
+
+<tr>
+<td class="org-left">Quais funcionalidades serão disponibilizadas?</td>
+<td class="org-left">Especificação dos requisitos.</td>
+</tr>
+
+<tr>
+<td class="org-left">Quais comandos e ações estarão disponíveis?</td>
+<td class="org-left">Projeto da interface.</td>
+</tr>
+
+<tr>
+<td class="org-left">Como os componentes serão apresentados?</td>
+<td class="org-left">Projeto da interface.</td>
+</tr>
+
+<tr>
+<td class="org-left">Como representar a interface antes da implementação?</td>
+<td class="org-left">Prototipação.</td>
+</tr>
+
+<tr>
+<td class="org-left">Como obter críticas e sugestões dos usuários?</td>
+<td class="org-left">Avaliação.</td>
+</tr>
+
+<tr>
+<td class="org-left">O sistema suporta adequadamente as tarefas?</td>
+<td class="org-left">Avaliação.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd72aa24" class="outline-2">
+<h2 id="orgd72aa24">9. Interfaces Móveis</h2>
+<div class="outline-text-2" id="text-orgd72aa24">
+</div>
+<div id="outline-container-orgb7c4a97" class="outline-3">
+<h3 id="orgb7c4a97">9.1. Diferenças entre interfaces móveis e desktop</h3>
+<div class="outline-text-3" id="text-orgb7c4a97">
+<p>
+As aplicações móveis apresentam características particulares
+em relação às aplicações desenvolvidas para computadores desktop.
+</p>
+</div>
+<div id="outline-container-orgc86ec09" class="outline-4">
+<h4 id="orgc86ec09">Principais diferenças</h4>
+<div class="outline-text-4" id="text-orgc86ec09">
+<ol class="org-ol">
+<li><p>
+<b>Tamanho da tela</b>:
+</p>
+
+<p>
+Dispositivos móveis possuem telas menores, exigindo interfaces
+compactas e priorização das informações essenciais.
+</p></li>
+
+<li><p>
+<b>Forma de interação</b>:
+</p>
+
+<p>
+Dispositivos móveis utilizam principalmente telas sensíveis
+ao toque, enquanto desktops geralmente utilizam mouse e teclado.
+</p></li>
+
+<li><p>
+<b>Entrada de dados</b>:
+</p>
+
+<p>
+A digitação em dispositivos móveis pode ser menos confortável
+devido ao teclado virtual e ao espaço reduzido.
+</p></li>
+
+<li><p>
+<b>Navegação</b>:
+</p>
+
+<p>
+Interfaces móveis frequentemente utilizam menus simplificados,
+navegação adaptativa e elementos expansíveis.
+</p></li>
+
+<li><p>
+<b>Recursos disponíveis</b>:
+</p>
+
+<p>
+Dispositivos móveis podem utilizar GPS, câmera, acelerômetro,
+giroscópio e sensores de proximidade.
+</p></li>
+
+<li><p>
+<b>Mobilidade e autonomia</b>:
+</p>
+
+<p>
+Dispositivos móveis podem ser utilizados em diferentes ambientes
+e dependem de bateria e conexões sem fio.
+</p></li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-orge7f5ed9" class="outline-3">
+<h3 id="orge7f5ed9">9.2. Premissas da análise contextual em dispositivos móveis</h3>
+<div class="outline-text-3" id="text-orge7f5ed9">
+<p>
+A análise contextual deve considerar as condições variáveis
+em que os dispositivos móveis são utilizados.
+</p>
+</div>
+<div id="outline-container-org50672f3" class="outline-4">
+<h4 id="org50672f3">Mobilidade</h4>
+<div class="outline-text-4" id="text-org50672f3">
+<p>
+O usuário pode utilizar o dispositivo em diferentes locais
+e até mesmo enquanto está em movimento.
+</p>
+</div>
+</div>
+<div id="outline-container-org89e2a33" class="outline-4">
+<h4 id="org89e2a33">Diversidade de contextos</h4>
+<div class="outline-text-4" id="text-org89e2a33">
+<p>
+A utilização pode ocorrer em:
+</p>
+
+<ul class="org-ul">
+<li>Residências;</li>
+<li>Ambientes de trabalho;</li>
+<li>Transportes públicos;</li>
+<li>Espaços externos;</li>
+<li>Ambientes com diferentes condições de iluminação e ruído.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga17b645" class="outline-4">
+<h4 id="orga17b645">Atenção dividida</h4>
+<div class="outline-text-4" id="text-orga17b645">
+<p>
+O usuário pode realizar outras atividades simultaneamente,
+dedicando apenas parte de sua atenção à aplicação.
+</p>
+</div>
+</div>
+<div id="outline-container-orgb17fac9" class="outline-4">
+<h4 id="orgb17fac9">Interações curtas e frequentes</h4>
+<div class="outline-text-4" id="text-orgb17fac9">
+<p>
+Muitas interações acontecem em períodos curtos, com interrupções
+e retomadas frequentes.
+</p>
+</div>
+</div>
+<div id="outline-container-org3b36611" class="outline-4">
+<h4 id="org3b36611">Variabilidade da conectividade</h4>
+<div class="outline-text-4" id="text-org3b36611">
+<p>
+A conexão com a Internet pode ser instável, limitada ou inexistente.
+</p>
+</div>
+</div>
+<div id="outline-container-org0bac437" class="outline-4">
+<h4 id="org0bac437">Limitações físicas</h4>
+<div class="outline-text-4" id="text-org0bac437">
+<p>
+Telas pequenas, uso dos dedos e condições de manuseio podem
+dificultar determinadas tarefas.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org42fcf22" class="outline-3">
+<h3 id="org42fcf22">9.3. Consequências para o projeto</h3>
+<div class="outline-text-3" id="text-org42fcf22">
+<p>
+Interfaces móveis devem:
+</p>
+
+<ul class="org-ul">
+<li>Priorizar informações essenciais;</li>
+<li>Utilizar componentes adequados ao toque;</li>
+<li>Evitar formulários extensos;</li>
+<li>Facilitar a retomada de tarefas interrompidas;</li>
+<li>Considerar diferentes condições de iluminação;</li>
+<li>Fornecer feedback claro;</li>
+<li>Adaptar-se a diferentes tamanhos de tela;</li>
+<li>Considerar situações de conectividade limitada.</li>
+</ul>
+
+<p>
+Uma aplicação móvel não deve ser simplesmente uma versão reduzida
+de uma aplicação desktop.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgd2fc1d8" class="outline-2">
+<h2 id="orgd2fc1d8">10. Realidade Estendida (XR)</h2>
+<div class="outline-text-2" id="text-orgd2fc1d8">
+</div>
+<div id="outline-container-org76dfa0a" class="outline-3">
+<h3 id="org76dfa0a">10.1. Conceitos fundamentais</h3>
+<div class="outline-text-3" id="text-org76dfa0a">
+<p>
+A Realidade Estendida (<b>Extended Reality</b> ou XR) é um termo
+abrangente que reúne tecnologias que combinam ou substituem
+aspectos do ambiente físico por experiências digitais.
+</p>
+
+<p>
+Inclui:
+</p>
+
+<ul class="org-ul">
+<li>Realidade Virtual (RV);</li>
+<li>Realidade Aumentada (RA);</li>
+<li>Realidade Mista (RM).</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org8c7b327" class="outline-3">
+<h3 id="org8c7b327">10.2. Realidade Virtual (RV)</h3>
+<div class="outline-text-3" id="text-org8c7b327">
+<p>
+A Realidade Virtual substitui a percepção do ambiente físico
+por um ambiente digital simulado.
+</p>
+
+<p>
+O usuário pode explorar e interagir com esse ambiente por meio
+de dispositivos como headsets, controles e sensores.
+</p>
+
+<p>
+Exemplo: simulador de voo em realidade virtual.
+</p>
+</div>
+</div>
+<div id="outline-container-org4476d71" class="outline-3">
+<h3 id="org4476d71">10.3. Realidade Aumentada (RA)</h3>
+<div class="outline-text-3" id="text-org4476d71">
+<p>
+A Realidade Aumentada sobrepõe elementos digitais ao ambiente
+físico, mantendo a percepção do mundo real.
+</p>
+
+<p>
+Exemplo: aplicativo que apresenta informações virtuais sobre
+objetos capturados pela câmera do celular.
+</p>
+</div>
+</div>
+<div id="outline-container-org2fbe203" class="outline-3">
+<h3 id="org2fbe203">10.4. Realidade Mista (RM)</h3>
+<div class="outline-text-3" id="text-org2fbe203">
+<p>
+A Realidade Mista combina elementos físicos e virtuais de maneira
+que possam interagir espacialmente.
+</p>
+
+<p>
+Exemplo: um objeto virtual que permanece ancorado em uma superfície
+real e responde ao ambiente físico.
+</p>
+</div>
+</div>
+<div id="outline-container-org540917d" class="outline-3">
+<h3 id="org540917d">10.5. Imersão</h3>
+<div class="outline-text-3" id="text-org540917d">
+<p>
+A <b>imersão</b> é uma característica objetiva e tecnológica do sistema,
+relacionada à capacidade de envolver os sentidos do usuário e
+proporcionar estímulos que substituem ou complementam a percepção
+do ambiente físico.
 </p>
 
 <p>
 Depende de características como:
 </p>
+
 <ul class="org-ul">
-<li>Qualidade e resolução dos dispositivos visuais.</li>
-<li>Campo de visão (Field of View).</li>
-<li>Áudio espacial e tridimensional.</li>
-<li>Rastreamento dos movimentos da cabeça e do corpo.</li>
-<li>Capacidade de interação com o ambiente virtual.</li>
+<li>Campo de visão;</li>
+<li>Resolução dos dispositivos;</li>
+<li>Qualidade visual;</li>
+<li>Áudio espacial;</li>
+<li>Rastreamento dos movimentos;</li>
+<li>Sensores;</li>
+<li>Possibilidades de interação.</li>
 </ul>
+
 <p>
-Exemplo: um headset de realidade virtual com visão em 360°, áudio espacial e rastreamento dos movimentos proporciona um alto nível de imersão.
-Presença (Presence)
-A presença é uma experiência subjetiva e psicológica. É a sensação de que o usuário está efetivamente dentro do ambiente virtual, como se aquele espaço fosse real.
+Exemplo: um headset com visão em 360 graus, áudio espacial e
+rastreamento da cabeça proporciona um elevado nível de imersão.
+</p>
+</div>
+</div>
+<div id="outline-container-org8cbfa80" class="outline-3">
+<h3 id="org8cbfa80">10.6. Presença</h3>
+<div class="outline-text-3" id="text-org8cbfa80">
+<p>
+A <b>presença</b> é uma experiência subjetiva e psicológica relacionada
+à sensação de estar efetivamente em determinado ambiente.
 </p>
 
 <p>
-Depende de fatores como:
-</p>
-<ul class="org-ul">
-<li>Sensação de localização dentro do ambiente virtual.</li>
-<li>Capacidade de interagir naturalmente com os objetos.</li>
-<li>Coerência entre os estímulos recebidos e as ações realizadas.</li>
-<li>Envolvimento psicológico com a experiência.</li>
-</ul>
-<p>
-Exemplo: ao utilizar um simulador de montanha-russa em realidade virtual, o usuário pode sentir medo e vertigem como se estivesse realmente em uma montanha-russa.
-Diferenças principais
-Característica	Imersão	Presença
-Natureza	Objetiva	Subjetiva
-Dimensão	Tecnológica	Psicológica
-Refere-se a	Capacidade do sistema de envolver os sentidos.	Sensação de estar no ambiente virtual.
-Depende de	Hardware e recursos tecnológicos.	Percepção e experiência do usuário.
-Avaliação	Características técnicas do sistema.	Questionários e relatos dos usuários.
+Na realidade virtual, ocorre quando o usuário sente que está
+dentro do ambiente virtual, participando dele, e não apenas
+observando uma representação em uma tela.
 </p>
 
+<p>
+Exemplo: ao utilizar um simulador de montanha-russa em RV,
+o usuário pode sentir que está realmente dentro do brinquedo.
+</p>
+
+<p>
+A presença pode ser favorecida por:
+</p>
+
+<ul class="org-ul">
+<li>Coerência entre movimentos e respostas visuais;</li>
+<li>Interação natural;</li>
+<li>Estímulos sensoriais;</li>
+<li>Envolvimento psicológico;</li>
+<li>Consistência do ambiente virtual.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgc60ba8b" class="outline-3">
+<h3 id="orgc60ba8b">10.7. Diferença entre imersão e presença</h3>
+<div class="outline-text-3" id="text-orgc60ba8b">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Característica</th>
+<th scope="col" class="org-left">Imersão</th>
+<th scope="col" class="org-left">Presença</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Natureza</td>
+<td class="org-left">Objetiva</td>
+<td class="org-left">Subjetiva</td>
+</tr>
+
+<tr>
+<td class="org-left">Dimensão</td>
+<td class="org-left">Tecnológica</td>
+<td class="org-left">Psicológica</td>
+</tr>
+
+<tr>
+<td class="org-left">Refere-se a</td>
+<td class="org-left">Capacidade do sistema de envolver os sentidos.</td>
+<td class="org-left">Sensação de estar no ambiente.</td>
+</tr>
+
+<tr>
+<td class="org-left">Depende de</td>
+<td class="org-left">Recursos tecnológicos.</td>
+<td class="org-left">Percepção e experiência do usuário.</td>
+</tr>
+
+<tr>
+<td class="org-left">Avaliação</td>
+<td class="org-left">Características técnicas.</td>
+<td class="org-left">Relatos e instrumentos subjetivos.</td>
+</tr>
+</tbody>
+</table>
 
 <p>
 Para memorizar:
 </p>
+
 <ul class="org-ul">
-<li>Imersão = o que a tecnologia proporciona.</li>
-<li>Presença = o que o usuário sente.</li>
+<li><b>Imersão</b>: o que a tecnologia proporciona.</li>
+<li><b>Presença</b>: o que o usuário sente.</li>
 </ul>
+
 <p>
-Um sistema pode apresentar alto nível de imersão sem necessariamente provocar uma forte sensação de presença.
+A imersão pode favorecer a presença, mas não a garante.
 </p>
 </div>
 </div>
-<div id="outline-container-orga19947f" class="outline-3">
-<h3 id="orga19947f">Dicas para a prova de IHC</h3>
-<div class="outline-text-3" id="text-orga19947f">
+<div id="outline-container-org35328f0" class="outline-3">
+<h3 id="org35328f0">10.8. Interação isomórfica e não-isomórfica</h3>
+<div class="outline-text-3" id="text-org35328f0">
+</div>
+<div id="outline-container-org3207946" class="outline-4">
+<h4 id="org3207946">Interação isomórfica</h4>
+<div class="outline-text-4" id="text-org3207946">
 <p>
-Considerando os assuntos que estudamos, preparei um resumo dos conceitos mais importantes e das possíveis pegadinhas.
-A. Teoria da Ação de Norman
-Lembre-se dos dois golfos e das seis etapas:
+O movimento físico do usuário corresponde diretamente ao
+movimento produzido no ambiente virtual.
 </p>
 
 <p>
-Golfo de Execução:
+Exemplo: movimentar a mão física para movimentar uma mão virtual
+na mesma direção.
 </p>
+</div>
+</div>
+<div id="outline-container-orgba40c60" class="outline-4">
+<h4 id="orgba40c60">Interação não-isomórfica</h4>
+<div class="outline-text-4" id="text-orgba40c60">
+<p>
+Não existe correspondência direta entre o movimento físico e
+a transformação produzida no ambiente virtual.
+</p>
+
+<p>
+O sistema pode ampliar, reduzir ou modificar os movimentos
+para proporcionar possibilidades de interação diferentes
+daquelas disponíveis no ambiente físico.
+</p>
+
+<p>
+Exemplo: movimentar uma mão virtual para alcançar objetos
+distantes ou manipular elementos em escala ampliada.
+</p>
+
+<p>
+Uma técnica de mão virtual pode utilizar mapeamentos
+não-isomórficos para proporcionar uma realidade melhorada
+(<b>better reality</b>), ampliando as possibilidades de manipulação.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgf72a2e1" class="outline-2">
+<h2 id="orgf72a2e1">11. Experimentos Controlados</h2>
+<div class="outline-text-2" id="text-orgf72a2e1">
+</div>
+<div id="outline-container-org04f2002" class="outline-3">
+<h3 id="org04f2002">11.1. Conceito</h3>
+<div class="outline-text-3" id="text-org04f2002">
+<p>
+Experimentos controlados são utilizados para investigar hipóteses
+por meio da manipulação de variáveis e da observação de seus efeitos.
+</p>
+
+<p>
+Permitem comparar condições de interação e investigar relações
+entre diferentes fatores.
+</p>
+</div>
+</div>
+<div id="outline-container-orga30a96c" class="outline-3">
+<h3 id="orga30a96c">11.2. Variáveis experimentais</h3>
+<div class="outline-text-3" id="text-orga30a96c">
+</div>
+<div id="outline-container-orgd3c3158" class="outline-4">
+<h4 id="orgd3c3158">Variável independente</h4>
+<div class="outline-text-4" id="text-orgd3c3158">
+<p>
+É a variável manipulada pelo pesquisador para investigar seus
+efeitos sobre outras variáveis.
+</p>
+
+<p>
+Exemplo: modalidade de interação (voz ou toque).
+</p>
+</div>
+</div>
+<div id="outline-container-org04a147e" class="outline-4">
+<h4 id="org04a147e">Variável dependente</h4>
+<div class="outline-text-4" id="text-org04a147e">
+<p>
+É a variável cujo resultado é medido ou observado.
+</p>
+
+<p>
+Exemplo: tempo necessário para concluir uma tarefa.
+</p>
+</div>
+</div>
+<div id="outline-container-org9ff7864" class="outline-4">
+<h4 id="org9ff7864">Variáveis de controle</h4>
+<div class="outline-text-4" id="text-org9ff7864">
+<p>
+São fatores mantidos constantes para evitar que influenciem
+indevidamente os resultados.
+</p>
+
+<p>
+Exemplo: utilizar o mesmo dispositivo e as mesmas tarefas
+para todos os participantes.
+</p>
+</div>
+</div>
+<div id="outline-container-orgde508b9" class="outline-4">
+<h4 id="orgde508b9">Hipótese</h4>
+<div class="outline-text-4" id="text-orgde508b9">
+<p>
+É uma afirmação que será investigada por meio do experimento.
+</p>
+
+<p>
+Exemplo: a interação por voz permite realizar determinadas
+tarefas mais rapidamente do que a interação por toque.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgef9a45a" class="outline-3">
+<h3 id="orgef9a45a">11.3. Exemplo de experimento</h3>
+<div class="outline-text-3" id="text-orgef9a45a">
+<p>
+Queremos investigar se a interação por voz é mais eficiente
+que a interação por toque.
+</p>
+
+<ul class="org-ul">
+<li>Variável independente: modalidade de interação (voz ou toque).</li>
+<li>Variável dependente: tempo de execução da tarefa.</li>
+<li>Variáveis de controle: dispositivo, tarefa, ambiente e instruções.</li>
+<li>Hipótese: a interação por voz reduz o tempo necessário para
+executar determinadas tarefas.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org756ed4e" class="outline-3">
+<h3 id="org756ed4e">11.4. Ordem das tarefas e efeitos experimentais</h3>
+<div class="outline-text-3" id="text-org756ed4e">
+<p>
+A ordem de execução das tarefas pode influenciar os resultados
+de um experimento.
+</p>
+
+<p>
+Isso acontece devido a:
+</p>
+
+<ul class="org-ul">
+<li><b>Aprendizagem</b>: o usuário melhora seu desempenho conforme
+realiza tarefas semelhantes.</li>
+<li><b>Familiarização</b>: o usuário passa a conhecer melhor a interface.</li>
+<li><b>Fadiga</b>: o cansaço pode prejudicar o desempenho.</li>
+<li><b>Efeito de ordem</b>: a experiência com uma condição pode influenciar
+o desempenho em outra.</li>
+</ul>
+</div>
+<div id="outline-container-orgb36e200" class="outline-4">
+<h4 id="orgb36e200">Contrabalançagem</h4>
+<div class="outline-text-4" id="text-orgb36e200">
+<p>
+A contrabalançagem procura reduzir os efeitos da ordem das
+condições experimentais.
+</p>
+
+<p>
+Exemplo:
+</p>
+
+<ul class="org-ul">
+<li>Grupo A: utiliza primeiro a interface por voz e depois a interface
+por toque.</li>
+<li>Grupo B: utiliza primeiro a interface por toque e depois a
+interface por voz.</li>
+</ul>
+
+<p>
+Dessa forma, os efeitos da ordem podem ser distribuídos entre
+os participantes.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org8ed07b8" class="outline-2">
+<h2 id="org8ed07b8">12. Questões de Revisão</h2>
+<div class="outline-text-2" id="text-org8ed07b8">
+</div>
+<div id="outline-container-org833206b" class="outline-3">
+<h3 id="org833206b">12.1. Aspectos Cognitivos</h3>
+<div class="outline-text-3" id="text-org833206b">
+</div>
+<div id="outline-container-org0574b9a" class="outline-4">
+<h4 id="org0574b9a">Questão 1</h4>
+<div class="outline-text-4" id="text-org0574b9a">
+<blockquote>
+<p>
+Sobre percepção em IHC, pode-se afirmar que:
+</p>
+
+<p>
+a) Em se tratando de pré-atenção, é sempre melhor combinar várias
+dimensões visuais do que utilizar apenas uma.
+</p>
+
+<p>
+b) Percepção refere-se a como a informação é adquirida do ambiente
+pelos órgãos sensitivos e transformada em experiência.
+</p>
+
+<p>
+c) As pessoas geralmente reconhecem elementos visuais com mais
+facilidade do que recordam informações espontaneamente.
+</p>
+
+<p>
+d) Cor é um mecanismo de processamento pré-atentivo, mas movimento
+não é.
+</p>
+
+<p>
+e) Sabemos que o contexto afeta a memória e é mais fácil lembrar
+do que reconhecer.
+</p>
+</blockquote>
+</div>
+</div>
+<div id="outline-container-org4d119d8" class="outline-4">
+<h4 id="org4d119d8">Respostas comentadas</h4>
+<div class="outline-text-4" id="text-org4d119d8">
+<p>
+a) <b>Falsa.</b> A combinação indiscriminada de características pode
+prejudicar a identificação. O uso de características visuais deve
+ser planejado.
+</p>
+
+<p>
+b) <b>Verdadeira.</b> A percepção envolve aquisição, organização e
+interpretação de informações sensoriais.
+</p>
+
+<p>
+c) <b>Verdadeira.</b> Reconhecimento geralmente exige menos esforço
+do que recordação espontânea.
+</p>
+
+<p>
+d) <b>Falsa.</b> Cor e movimento podem ser processados pré-atentivamente.
+</p>
+
+<p>
+e) <b>Falsa.</b> Em geral, reconhecer é mais fácil do que recordar.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orge4eef9b" class="outline-3">
+<h3 id="orge4eef9b">12.2. Estilos e Metáforas</h3>
+<div class="outline-text-3" id="text-orge4eef9b">
+</div>
+<div id="outline-container-org5257059" class="outline-4">
+<h4 id="org5257059">Questão 2</h4>
+<div class="outline-text-4" id="text-org5257059">
+<blockquote>
+<p>
+No contexto da IHC, o uso de metáforas é importante para:
+</p>
+
+<p>
+a) Evitar o uso de ícones e imagens.
+</p>
+
+<p>
+b) Garantir o funcionamento automático do sistema.
+</p>
+
+<p>
+c) Criar uma correspondência direta entre comandos e gestos naturais.
+</p>
+
+<p>
+d) Substituir interfaces gráficas por comandos de voz.
+</p>
+
+<p>
+e) Facilitar o aprendizado utilizando conceitos familiares.
+</p>
+</blockquote>
+
+<p>
+Resposta: <b>e</b>.
+</p>
+
+<p>
+As metáforas permitem aproveitar conhecimentos anteriores para
+compreender funcionalidades e interações de um sistema.
+</p>
+</div>
+</div>
+<div id="outline-container-org089e2ec" class="outline-4">
+<h4 id="org089e2ec">Questão 3</h4>
+<div class="outline-text-4" id="text-org089e2ec">
+<blockquote>
+<p>
+Qual paradigma de interação é baseado na ideia de que os usuários
+manipulam diretamente objetos visuais na interface, como se
+estivessem interagindo com objetos físicos?
+</p>
+</blockquote>
+
+<p>
+Resposta: <b>Interação direta</b>.
+</p>
+</div>
+</div>
+<div id="outline-container-org3c38a8f" class="outline-4">
+<h4 id="org3c38a8f">Questão 4</h4>
+<div class="outline-text-4" id="text-org3c38a8f">
+<blockquote>
+<p>
+Qual estilo de interação envolve o usuário selecionando opções
+a partir de uma lista ou conjunto predefinido de escolhas?
+</p>
+</blockquote>
+
+<p>
+Resposta: <b>Interação por menus</b>.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org56be81c" class="outline-3">
+<h3 id="org56be81c">12.3. Teoria da Ação</h3>
+<div class="outline-text-3" id="text-org56be81c">
+</div>
+<div id="outline-container-org388ae8d" class="outline-4">
+<h4 id="org388ae8d">Questão 5</h4>
+<div class="outline-text-4" id="text-org388ae8d">
+<blockquote>
+<p>
+Explique os golfos de execução e avaliação, as etapas de cada
+um e a relação entre os processos cognitivos e motores.
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+O Golfo de Execução representa a distância entre o objetivo
+do usuário e as ações disponíveis na interface para alcançá-lo.
+</p>
+
+<p>
+Suas etapas são:
+</p>
+
 <ol class="org-ol">
-<li>Formação do objetivo.</li>
-<li>Formulação da intenção.</li>
+<li>Formação do objetivo;</li>
+<li>Formulação da intenção;</li>
 <li>Especificação da ação.</li>
 </ol>
+
 <p>
-Golfo de Avaliação:
+Depois ocorre a execução física da ação.
 </p>
+
+<p>
+O Golfo de Avaliação representa a dificuldade de compreender
+o estado do sistema e verificar se o objetivo foi alcançado.
+</p>
+
+<p>
+Suas etapas são:
+</p>
+
 <ol class="org-ol">
-<li>Percepção do estado do sistema.</li>
-<li>Interpretação do estado do sistema.</li>
+<li>Percepção do estado do sistema;</li>
+<li>Interpretação do estado do sistema;</li>
 <li>Avaliação do resultado.</li>
 </ol>
 
 <p>
-Pegadinha: o Golfo de Execução está relacionado à dificuldade de transformar objetivos em ações. O Golfo de Avaliação está relacionado à dificuldade de compreender as respostas do sistema.
-B. As 10 heurísticas de Nielsen
-Memorize os conceitos principais:
-Heurística	O que lembrar
+O Golfo de Execução envolve planejamento e atividade motora.
+O Golfo de Avaliação envolve percepção e interpretação,
+também podendo exigir ações motoras para encontrar informações.
 </p>
+
+<p>
+Os métodos de avaliação de IHC permitem identificar dificuldades
+nos dois golfos e orientar melhorias na interface.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org903a447" class="outline-3">
+<h3 id="org903a447">12.4. Interfaces móveis</h3>
+<div class="outline-text-3" id="text-org903a447">
+</div>
+<div id="outline-container-orgdd06de3" class="outline-4">
+<h4 id="orgdd06de3">Questão 6</h4>
+<div class="outline-text-4" id="text-orgdd06de3">
+<blockquote>
+<p>
+Do ponto de vista da interface, de que forma aplicações
+interativas desenvolvidas para dispositivos móveis se diferenciam
+de aplicações desktop? Quais são as premissas da análise
+contextual em dispositivos móveis?
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+As principais diferenças envolvem:
+</p>
+
+<ul class="org-ul">
+<li>Tamanho da tela;</li>
+<li>Forma de interação;</li>
+<li>Entrada de dados;</li>
+<li>Organização da navegação;</li>
+<li>Recursos disponíveis;</li>
+<li>Mobilidade;</li>
+<li>Dependência de bateria.</li>
+</ul>
+
+<p>
+As premissas da análise contextual incluem:
+</p>
+
+<ul class="org-ul">
+<li>Mobilidade;</li>
+<li>Diversidade de ambientes;</li>
+<li>Atenção dividida;</li>
+<li>Interações curtas e frequentes;</li>
+<li>Interrupções;</li>
+<li>Variabilidade da conectividade.</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-org401e503" class="outline-3">
+<h3 id="org401e503">12.5. Avaliações</h3>
+<div class="outline-text-3" id="text-org401e503">
+</div>
+<div id="outline-container-org264ac60" class="outline-4">
+<h4 id="org264ac60">Questão 7</h4>
+<div class="outline-text-4" id="text-org264ac60">
+<blockquote>
+<p>
+Qual é a diferença entre avaliação preditiva e avaliação formativa?
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+A avaliação preditiva procura antecipar problemas de usabilidade,
+geralmente por meio de inspeções realizadas por especialistas.
+</p>
+
+<p>
+A avaliação formativa procura identificar problemas durante
+o desenvolvimento, frequentemente observando usuários executando
+tarefas em uma interface ou protótipo.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc165198" class="outline-4">
+<h4 id="orgc165198">Questão 8</h4>
+<div class="outline-text-4" id="text-orgc165198">
+<blockquote>
+<p>
+Na avaliação heurística, é obrigatório utilizar usuários reais?
+</p>
+</blockquote>
+
+<p>
+Resposta: <b>Não.</b>
+</p>
+
+<p>
+A avaliação heurística é realizada por especialistas que
+inspecionam a interface utilizando princípios de usabilidade.
+</p>
+</div>
+</div>
+<div id="outline-container-orge02fef0" class="outline-4">
+<h4 id="orge02fef0">Questão 9</h4>
+<div class="outline-text-4" id="text-orge02fef0">
+<blockquote>
+<p>
+Qual é a importância de um protocolo em ensaios de interação?
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+O protocolo padroniza as instruções, as tarefas e os procedimentos
+do experimento, garantindo maior consistência e permitindo
+comparar os resultados obtidos com diferentes participantes.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgabb1f35" class="outline-3">
+<h3 id="orgabb1f35">12.6. Concepção ergonômica</h3>
+<div class="outline-text-3" id="text-orgabb1f35">
+</div>
+<div id="outline-container-org104241a" class="outline-4">
+<h4 id="org104241a">Questão 10</h4>
+<div class="outline-text-4" id="text-org104241a">
+<blockquote>
+<p>
+Quais são as principais ações do projetista durante a etapa
+de Projeto da Interface? Quais elementos são criados e quais
+conhecimentos orientam as decisões?
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+O projetista transforma os requisitos em uma proposta concreta
+de interação.
+</p>
+
+<p>
+Suas principais ações incluem:
+</p>
+
+<ul class="org-ul">
+<li>Organizar telas, menus e componentes;</li>
+<li>Definir a arquitetura de informação;</li>
+<li>Estabelecer fluxos de interação;</li>
+<li>Definir comandos e ações disponíveis;</li>
+<li>Escolher cores, tipografia, ícones e botões;</li>
+<li>Definir feedback e comportamento dos componentes;</li>
+<li>Produzir modelos, wireframes e protótipos.</li>
+</ul>
+
+<p>
+As decisões são baseadas nos resultados da análise dos usuários,
+nas tarefas, no contexto de utilização, nos princípios de ergonomia,
+nas heurísticas de usabilidade e nos padrões de interação.
+</p>
+</div>
+</div>
+<div id="outline-container-orgc0729b4" class="outline-4">
+<h4 id="orgc0729b4">Questão 11</h4>
+<div class="outline-text-4" id="text-orgc0729b4">
+<blockquote>
+<p>
+Quais são as etapas da concepção ergonômica de interfaces?
+Explique o objetivo de cada uma.
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
 <ol class="org-ol">
-<li>Visibilidade do estado	Feedback</li>
-<li>Correspondência com o mundo real	Linguagem familiar</li>
-<li>Controle e liberdade	Desfazer e cancelar</li>
-<li>Consistência	Padronização</li>
-<li>Prevenção de erros	Evitar problemas</li>
-<li>Reconhecimento	Não exigir memorização</li>
-<li>Flexibilidade	Atalhos e eficiência</li>
-<li>Design minimalista	Simplicidade</li>
-<li>Recuperação de erros	Mensagens claras</li>
-<li>Ajuda e documentação	Suporte ao usuário</li>
+<li>Análise da situação existente: compreender usuários, tarefas
+e contexto.</li>
+
+<li>Especificação dos requisitos: definir as funcionalidades
+e os requisitos ergonômicos.</li>
+
+<li>Projeto da interface: definir estrutura, aparência e
+comportamento da interação.</li>
+
+<li>Prototipação: criar representações para experimentar soluções.</li>
+
+<li>Avaliação: identificar problemas e propor melhorias.</li>
+
+<li>Implementação e validação: desenvolver a solução e verificar
+se atende aos requisitos.</li>
 </ol>
 
+<p>
+A prototipação pode ser considerada parte do projeto, dependendo
+da metodologia utilizada. O processo é iterativo.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org6b7d579" class="outline-3">
+<h3 id="org6b7d579">12.7. Realidade Virtual</h3>
+<div class="outline-text-3" id="text-org6b7d579">
+</div>
+<div id="outline-container-org04a60ca" class="outline-4">
+<h4 id="org04a60ca">Questão 12</h4>
+<div class="outline-text-4" id="text-org04a60ca">
+<blockquote>
+<p>
+Qual é a diferença entre imersão e presença em realidade virtual?
+</p>
+</blockquote>
 
 <p>
-Pegadinha: prevenção de erros (heurística 5) é diferente de recuperação de erros (heurística 9).
-C. Avaliações de interfaces
-É importante distinguir os métodos:
-Método	Característica
-Preditiva	Especialistas antecipam problemas.
-Formativa	Avaliação durante o desenvolvimento para aperfeiçoar a interface.
-Somativa	Avalia o produto ao final do desenvolvimento ou em uma etapa de conclusão.
-Heurística	Especialistas inspecionam a interface usando princípios de usabilidade.
-Teste de usabilidade	Usuários executam tarefas enquanto são observados.
-Experimento controlado	Variáveis são manipuladas para investigar hipóteses.
+Resposta:
 </p>
-
 
 <p>
-Pegadinha: avaliação heurística é uma técnica de inspeção, não necessariamente um teste com usuários.
-D. Interfaces móveis
-Lembre-se das características:
+Imersão é uma característica objetiva e tecnológica do sistema,
+relacionada à capacidade de envolver os sentidos do usuário.
 </p>
+
+<p>
+Presença é uma experiência subjetiva, relacionada à sensação
+de estar efetivamente dentro do ambiente virtual.
+</p>
+
+<p>
+Em resumo: imersão é o que a tecnologia proporciona; presença
+é o que o usuário sente.
+</p>
+</div>
+</div>
+<div id="outline-container-orgd5a11c9" class="outline-4">
+<h4 id="orgd5a11c9">Questão 13</h4>
+<div class="outline-text-4" id="text-orgd5a11c9">
+<blockquote>
+<p>
+O que caracteriza uma interação não-isomórfica?
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+É uma interação em que os movimentos físicos do usuário não
+correspondem diretamente aos movimentos ou transformações
+produzidos no ambiente virtual.
+</p>
+
+<p>
+Pode permitir manipulações ampliadas ou diferentes daquelas
+possíveis no ambiente físico.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org6c4dc36" class="outline-3">
+<h3 id="org6c4dc36">12.8. Usabilidade e UX</h3>
+<div class="outline-text-3" id="text-org6c4dc36">
+</div>
+<div id="outline-container-org11f8317" class="outline-4">
+<h4 id="org11f8317">Questão 14</h4>
+<div class="outline-text-4" id="text-org11f8317">
+<blockquote>
+<p>
+Diferencie metas de usabilidade e metas de experiência do usuário.
+Apresente três exemplos de cada.
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+Metas de usabilidade estão relacionadas à facilidade e à eficiência
+com que o usuário realiza suas tarefas.
+</p>
+
+<p>
+Exemplos:
+</p>
+
+<ol class="org-ol">
+<li>Eficácia;</li>
+<li>Eficiência;</li>
+<li>Segurança.</li>
+</ol>
+
+<p>
+Metas de UX estão relacionadas às percepções, emoções e sensações
+experimentadas durante a utilização.
+</p>
+
+<p>
+Exemplos:
+</p>
+
+<ol class="org-ol">
+<li>Satisfação;</li>
+<li>Motivação e engajamento;</li>
+<li>Diversão e prazer.</li>
+</ol>
+
+<p>
+A usabilidade concentra-se principalmente na qualidade da
+realização das tarefas, enquanto UX considera também a experiência
+subjetiva da interação.
+</p>
+</div>
+</div>
+<div id="outline-container-org850cd2f" class="outline-4">
+<h4 id="org850cd2f">Questão 15</h4>
+<div class="outline-text-4" id="text-org850cd2f">
+<blockquote>
+<p>
+Cite exemplos do que um designer de interação pode fazer para
+direcionar a atenção dos usuários aos elementos importantes
+da interface.
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
 <ul class="org-ul">
-<li>Mobilidade.</li>
-<li>Atenção dividida.</li>
-<li>Interações curtas e frequentes.</li>
-<li>Contextos variados.</li>
-<li>Telas menores.</li>
-<li>Limitações de conectividade.</li>
-<li>Uso de sensores e recursos específicos.</li>
+<li>Utilizar cores e contrastes;</li>
+<li>Estabelecer hierarquia visual;</li>
+<li>Reduzir distrações;</li>
+<li>Agrupar informações relacionadas;</li>
+<li>Posicionar estrategicamente elementos importantes;</li>
+<li>Fornecer feedback visual;</li>
+<li>Manter consistência.</li>
 </ul>
-<p>
-Pegadinha: aplicações móveis não são simplesmente versões reduzidas de aplicações desktop. Elas precisam considerar o contexto de utilização.
-E. Realidade Virtual
-Conceito	Significado
-Imersão	Característica tecnológica do sistema.
-Presença	Sensação subjetiva de estar no ambiente virtual.
-Interação isomórfica	Correspondência direta entre movimentos físicos e ações virtuais.
-Interação não-isomórfica	Correspondência não direta entre movimentos físicos e ações virtuais.
-Affordance	Possibilidades de ação oferecidas por um objeto ou elemento.
-</p>
-
 
 <p>
-Pegadinha: affordance não é simplesmente a aparência de um botão, mas a possibilidade de ação que ele oferece. Os sinais visuais que comunicam essa possibilidade são chamados de signifiers.
-F. Experimentos controlados
-É fundamental saber diferenciar:
+Essas práticas reduzem a carga cognitiva e facilitam a realização
+das tarefas.
 </p>
+</div>
+</div>
+</div>
+<div id="outline-container-org1d54e89" class="outline-3">
+<h3 id="org1d54e89">12.9. Experimentos controlados</h3>
+<div class="outline-text-3" id="text-org1d54e89">
+</div>
+<div id="outline-container-orgbf95a29" class="outline-4">
+<h4 id="orgbf95a29">Questão 16</h4>
+<div class="outline-text-4" id="text-orgbf95a29">
+<blockquote>
+<p>
+Em um experimento que compara interação por voz e interação
+por toque, identifique uma variável independente e uma
+variável dependente.
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
 <ul class="org-ul">
-<li>Variável independente: aquela que o pesquisador manipula.</li>
-<li>Variável dependente: aquela cujo resultado é medido.</li>
-<li>Hipótese: afirmação que será investigada experimentalmente.</li>
+<li>Variável independente: modalidade de interação (voz ou toque).</li>
+<li>Variável dependente: tempo necessário para concluir uma tarefa.</li>
 </ul>
+</div>
+</div>
+<div id="outline-container-orgad8a6d7" class="outline-4">
+<h4 id="orgad8a6d7">Questão 17</h4>
+<div class="outline-text-4" id="text-orgad8a6d7">
+<blockquote>
+<p>
+Por que a ordem de execução das tarefas pode afetar os resultados
+de um experimento controlado?
+</p>
+</blockquote>
+
+<p>
+Resposta:
+</p>
+
+<p>
+Porque tarefas anteriores podem influenciar o desempenho nas
+tarefas seguintes devido a aprendizagem, familiarização,
+fadiga e efeitos de ordem.
+</p>
+
+<p>
+Uma maneira de reduzir esses efeitos é utilizar a contrabalançagem.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orgaa17ac0" class="outline-2">
+<h2 id="orgaa17ac0">13. Dicas para a Avaliação</h2>
+<div class="outline-text-2" id="text-orgaa17ac0">
+</div>
+<div id="outline-container-org8f2416f" class="outline-3">
+<h3 id="org8f2416f">13.1. Conceitos que devem ser memorizados</h3>
+<div class="outline-text-3" id="text-org8f2416f">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Conceito</th>
+<th scope="col" class="org-left">Ideia central</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">IHC</td>
+<td class="org-left">Estudo e projeto da interação humano-computador.</td>
+</tr>
+
+<tr>
+<td class="org-left">Affordance</td>
+<td class="org-left">Possibilidade de ação.</td>
+</tr>
+
+<tr>
+<td class="org-left">Signifier</td>
+<td class="org-left">Sinal que comunica uma possibilidade de ação.</td>
+</tr>
+
+<tr>
+<td class="org-left">Percepção</td>
+<td class="org-left">Organização e interpretação de informações sensoriais.</td>
+</tr>
+
+<tr>
+<td class="org-left">Atenção</td>
+<td class="org-left">Seleção de informações relevantes.</td>
+</tr>
+
+<tr>
+<td class="org-left">Reconhecimento</td>
+<td class="org-left">Identificação de algo previamente apresentado.</td>
+</tr>
+
+<tr>
+<td class="org-left">Recordação</td>
+<td class="org-left">Recuperação de informações da memória.</td>
+</tr>
+
+<tr>
+<td class="org-left">Usabilidade</td>
+<td class="org-left">Facilidade e eficiência de utilização.</td>
+</tr>
+
+<tr>
+<td class="org-left">UX</td>
+<td class="org-left">Experiência subjetiva do usuário.</td>
+</tr>
+
+<tr>
+<td class="org-left">Acessibilidade</td>
+<td class="org-left">Remoção de barreiras à utilização.</td>
+</tr>
+
+<tr>
+<td class="org-left">Comunicabilidade</td>
+<td class="org-left">Comunicação da lógica e das intenções do projeto.</td>
+</tr>
+
+<tr>
+<td class="org-left">Imersão</td>
+<td class="org-left">Característica tecnológica do sistema.</td>
+</tr>
+
+<tr>
+<td class="org-left">Presença</td>
+<td class="org-left">Sensação subjetiva de estar no ambiente.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org5af3abe" class="outline-3">
+<h3 id="org5af3abe">13.2. Distinções importantes</h3>
+<div class="outline-text-3" id="text-org5af3abe">
+<table>
+
+
+<colgroup>
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-left">Conceitos</th>
+<th scope="col" class="org-left">Diferença</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-left">Usabilidade e UX</td>
+<td class="org-left">Realização das tarefas versus experiência subjetiva.</td>
+</tr>
+
+<tr>
+<td class="org-left">Utilidade e usabilidade</td>
+<td class="org-left">Funcionalidades oferecidas versus facilidade de utilização.</td>
+</tr>
+
+<tr>
+<td class="org-left">Affordance e signifier</td>
+<td class="org-left">Possibilidade de ação versus sinal que a comunica.</td>
+</tr>
+
+<tr>
+<td class="org-left">Reconhecimento e recordação</td>
+<td class="org-left">Identificar versus recuperar da memória.</td>
+</tr>
+
+<tr>
+<td class="org-left">Prevenção e recuperação de erros</td>
+<td class="org-left">Evitar erros versus corrigir erros ocorridos.</td>
+</tr>
+
+<tr>
+<td class="org-left">Golfo de execução e avaliação</td>
+<td class="org-left">Descobrir como agir versus compreender a resposta.</td>
+</tr>
+
+<tr>
+<td class="org-left">Imersão e presença</td>
+<td class="org-left">Capacidade tecnológica versus experiência subjetiva.</td>
+</tr>
+
+<tr>
+<td class="org-left">Interação isomórfica e não-isomórfica</td>
+<td class="org-left">Correspondência direta versus mapeamento não direto.</td>
+</tr>
+
+<tr>
+<td class="org-left">Avaliação preditiva e formativa</td>
+<td class="org-left">Antecipar problemas versus identificar problemas para aperfeiçoar.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org16506d8" class="outline-3">
+<h3 id="org16506d8">13.3. Pegadinhas de verdadeiro ou falso</h3>
+<div class="outline-text-3" id="text-org16506d8">
+<ol class="org-ol">
+<li><p>
+A usabilidade e a experiência do usuário são conceitos
+equivalentes.
+</p>
+
+<p>
+<b>Falso.</b> UX é mais ampla e considera aspectos subjetivos
+da experiência.
+</p></li>
+
+<li><p>
+A avaliação heurística exige a participação de usuários reais.
+</p>
+
+<p>
+<b>Falso.</b> É uma técnica de inspeção realizada por especialistas.
+</p></li>
+
+<li><p>
+O Golfo de Execução está relacionado à dificuldade de descobrir
+como realizar uma tarefa.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+O Golfo de Avaliação está relacionado à dificuldade de
+compreender o estado do sistema.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+A Teoria da Ação possui sete etapas.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+Movimento não é uma característica visual pré-atentiva.
+</p>
+
+<p>
+<b>Falso.</b> Movimento pode ser processado pré-atentivamente.
+</p></li>
+
+<li><p>
+É mais fácil recordar uma informação do que reconhecê-la.
+</p>
+
+<p>
+<b>Falso.</b> Geralmente, reconhecer é mais fácil.
+</p></li>
+
+<li><p>
+A presença é uma característica objetiva do hardware.
+</p>
+
+<p>
+<b>Falso.</b> É uma experiência subjetiva do usuário.
+</p></li>
+
+<li><p>
+Um sistema com alta imersão necessariamente provoca alta
+presença.
+</p>
+
+<p>
+<b>Falso.</b> A imersão pode favorecer a presença, mas não a garante.
+</p></li>
+
+<li><p>
+A avaliação formativa pode utilizar observação de usuários.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+A prevenção de erros procura evitar que problemas aconteçam.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+A recuperação de erros ajuda o usuário a compreender e corrigir
+problemas que já aconteceram.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+A concepção ergonômica é necessariamente linear.
+</p>
+
+<p>
+<b>Falso.</b> É iterativa.
+</p></li>
+
+<li><p>
+A prototipação permite experimentar soluções antes da
+implementação definitiva.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+Interfaces móveis devem considerar a mobilidade e a atenção
+dividida dos usuários.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+A variável independente é aquela cujo resultado é medido.
+</p>
+
+<p>
+<b>Falso.</b> A variável independente é manipulada; a dependente
+é medida.
+</p></li>
+
+<li><p>
+A ordem de execução das tarefas pode influenciar os resultados
+de um experimento.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+A consistência da interface facilita o reconhecimento
+e reduz o esforço cognitivo.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+
+<li><p>
+O designer deve utilizar o maior número possível de cores
+e elementos para chamar a atenção.
+</p>
+
+<p>
+<b>Falso.</b> O destaque deve ser seletivo e coerente.
+</p></li>
+
+<li><p>
+A interação multimodal combina diferentes modalidades
+de entrada e saída.
+</p>
+
+<p>
+<b>Verdadeiro.</b>
+</p></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org1f9c143" class="outline-3">
+<h3 id="org1f9c143">13.4. Estratégia para responder questões discursivas</h3>
+<div class="outline-text-3" id="text-org1f9c143">
+<p>
+Para questões conceituais, procure estruturar a resposta em
+três partes:
+</p>
+
+<ol class="org-ol">
+<li><b>Definição</b>: explique o conceito com precisão.</li>
+<li><b>Características</b>: apresente os principais elementos ou etapas.</li>
+<li><b>Exemplo</b>: demonstre como o conceito aparece em uma situação
+concreta.</li>
+</ol>
+
 <p>
 Exemplo:
 </p>
 
 <p>
-Queremos descobrir se a interação por voz é mais eficiente que a interação por toque.
-</p>
-<ul class="org-ul">
-<li>Variável independente: modalidade de interação (voz ou toque).</li>
-<li>Variável dependente: tempo necessário para concluir uma tarefa.</li>
-</ul>
-<p>
-Pegadinha: a ordem das tarefas pode afetar os resultados devido a aprendizagem, fadiga e familiarização.
+Pergunta: Diferencie imersão e presença.
 </p>
 
 <p>
-Dez perguntas para testar seus conhecimentos
-Tente responder sem consultar o resumo.
+Resposta estruturada:
 </p>
+
+<ul class="org-ul">
+<li>Definição: imersão é uma característica tecnológica do sistema;
+presença é uma experiência subjetiva.</li>
+<li>Características: imersão envolve os sentidos por meio de
+dispositivos e estímulos; presença corresponde à sensação
+de estar dentro do ambiente.</li>
+<li>Exemplo: um headset pode proporcionar elevada imersão, enquanto
+a sensação de realmente estar dentro do ambiente virtual
+caracteriza a presença.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1ca5a9e" class="outline-3">
+<h3 id="org1ca5a9e">13.5. Dez perguntas para testar seus conhecimentos</h3>
+<div class="outline-text-3" id="text-org1ca5a9e">
+<p>
+Tente responder sem consultar o documento.
+</p>
+
 <ol class="org-ol">
-<li>Qual é a diferença entre o Golfo de Execução e o Golfo de Avaliação?</li>
-<li>Qual heurística de Nielsen está relacionada à possibilidade de desfazer uma operação?</li>
-<li>Qual é a diferença entre prevenção e recuperação de erros?</li>
-<li>Qual é a diferença entre avaliação preditiva e formativa?</li>
-<li>Na avaliação heurística, é obrigatório utilizar usuários reais?</li>
-<li>Qual é a diferença entre imersão e presença em realidade virtual?</li>
-<li>O que significa affordance?</li>
-<li>Por que interfaces móveis precisam considerar o contexto de utilização?</li>
-<li>Em um experimento que compara voz e toque, qual seria a variável independente?</li>
-<li>Por que a ordem de execução das tarefas pode afetar um experimento controlado?</li>
+<li>Qual é a diferença entre affordance e signifier?</li>
+
+<li>Quais são as principais características do processamento
+pré-atentivo?</li>
+
+<li>Por que interfaces devem favorecer reconhecimento em vez
+de recordação?</li>
+
+<li>Quais são as dez heurísticas de Nielsen?</li>
+
+<li>Qual é a diferença entre o Golfo de Execução e o Golfo
+de Avaliação?</li>
+
+<li>Quais são as sete etapas da Teoria da Ação de Norman?</li>
+
+<li>Quais são as diferenças entre avaliação preditiva, formativa
+e somativa?</li>
+
+<li>Quais são as principais ações do projetista durante o Projeto
+da Interface?</li>
+
+<li>Qual é a diferença entre imersão e presença?</li>
+
+<li>Por que a análise contextual é especialmente importante
+no desenvolvimento de aplicações móveis?</li>
 </ol>
 </div>
-<div id="outline-container-org4d13c48" class="outline-4">
-<h4 id="org4d13c48">Respostas</h4>
-<div class="outline-text-4" id="text-org4d13c48">
-<ol class="org-ol">
-<li>Qual é a diferença entre o Golfo de Execução e o Golfo de Avaliação?</li>
-<li>Golfo de Execução: distância entre o objetivo do usuário e as ações disponíveis na interface para alcançá-lo. Refere-se à dificuldade de descobrir como realizar uma tarefa.</li>
-<li>Golfo de Avaliação: distância entre o estado atual do sistema e a capacidade do usuário de compreender esse estado e verificar se seu objetivo foi alcançado.</li>
-<li>Qual heurística de Nielsen está relacionada à possibilidade de desfazer uma operação?</li>
-</ol>
-
+</div>
+<div id="outline-container-org3d877fb" class="outline-3">
+<h3 id="org3d877fb">13.6. Checklist final</h3>
+<div class="outline-text-3" id="text-org3d877fb">
 <p>
-Heurística 3 — Controle e liberdade do usuário.
+Antes da avaliação, verifique se você consegue:
 </p>
 
-<p>
-O sistema deve permitir que o usuário desfaça ou cancele operações indesejadas, oferecendo saídas para situações inesperadas.
-</p>
-
-<ol class="org-ol">
-<li>Qual é a diferença entre prevenção e recuperação de erros?</li>
-<li>Prevenção de erros (heurística 5): procura evitar que erros aconteçam. Exemplo: solicitar confirmação antes de excluir um arquivo.</li>
-<li>Recuperação de erros (heurística 9): ajuda o usuário a identificar, compreender e corrigir erros que já aconteceram. Exemplo: informar que uma senha está incorreta e permitir uma nova tentativa.</li>
-<li>Qual é a diferença entre avaliação preditiva e formativa?</li>
-<li>Preditiva: especialistas analisam a interface para antecipar possíveis problemas de usabilidade, utilizando heurísticas e inspeções cognitivas.</li>
-<li>Formativa: avalia a interface durante seu desenvolvimento, frequentemente observando usuários executando tarefas, para identificar problemas e orientar melhorias.</li>
-<li>Na avaliação heurística, é obrigatório utilizar usuários reais?</li>
-</ol>
-
-<p>
-Não.
-</p>
-
-<p>
-A avaliação heurística é realizada por especialistas que inspecionam a interface utilizando princípios de usabilidade, como as 10 heurísticas de Nielsen. Não exige a participação de usuários reais.
-</p>
-
-<ol class="org-ol">
-<li>Qual é a diferença entre imersão e presença em realidade virtual?</li>
-<li>Imersão: característica objetiva e tecnológica do sistema, relacionada à capacidade de envolver os sentidos do usuário.</li>
-<li>Presença: experiência subjetiva do usuário, relacionada à sensação de estar efetivamente dentro do ambiente virtual.</li>
-</ol>
-<p>
-Em resumo: imersão é o que a tecnologia proporciona; presença é o que o usuário sente.
-</p>
-
-<ol class="org-ol">
-<li>O que significa affordance?</li>
-</ol>
-
-<p>
-Affordance é a possibilidade de ação que um objeto ou elemento oferece ao usuário.
-</p>
-
-<p>
-Em interfaces, está relacionada às possibilidades de interação que os elementos disponibilizam.
-</p>
-
-<p>
-Exemplo: um botão oferece a possibilidade de ser pressionado. Sua aparência visual pode comunicar essa possibilidade ao usuário.
-</p>
-
-<ol class="org-ol">
-<li>Por que interfaces móveis precisam considerar o contexto de utilização?</li>
-</ol>
-
-<p>
-Porque dispositivos móveis são utilizados em diferentes ambientes e situações, sujeitos a condições variáveis de iluminação, ruído, conectividade, mobilidade e atenção do usuário.
-</p>
-
-<p>
-Além disso, as interações frequentemente são curtas e podem sofrer interrupções.
-</p>
-
-<p>
-Por isso, interfaces móveis precisam ser adaptáveis, simples e adequadas às condições reais de utilização.
-</p>
-
-<ol class="org-ol">
-<li>Em um experimento que compara voz e toque, qual seria a variável independente?</li>
-</ol>
-
-<p>
-A modalidade de interação (voz ou toque).
-</p>
-
-<p>
-É a variável independente porque é manipulada pelo pesquisador para observar seus efeitos sobre os resultados do experimento.
-</p>
-
-<p>
-Uma possível variável dependente seria o tempo necessário para concluir uma tarefa.
-</p>
-
-<ol class="org-ol">
-<li>Por que a ordem de execução das tarefas pode afetar um experimento controlado?</li>
-</ol>
-
-<p>
-Porque a realização de tarefas anteriores pode influenciar o desempenho nas tarefas seguintes.
-</p>
-
-<p>
-Isso pode acontecer devido a:
-</p>
 <ul class="org-ul">
-<li>Aprendizagem: o usuário melhora seu desempenho conforme utiliza a interface.</li>
-<li>Familiarização: o usuário passa a conhecer melhor os elementos e funcionalidades.</li>
-<li>Fadiga: o cansaço pode prejudicar o desempenho.</li>
-<li>Efeito de ordem: a experiência com uma condição experimental pode influenciar os resultados de outra.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar o conceito de IHC e sua interdisciplinaridade.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar affordance e signifier.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar percepção, atenção e memória.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar reconhecimento e recordação.</li>
+<li class="off"><code>[&#xa0;]</code> Identificar características pré-atentivas.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar os principais estilos de interação.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar utilidade, usabilidade e UX.</li>
+<li class="off"><code>[&#xa0;]</code> Apresentar exemplos de metas de usabilidade e UX.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar as dez heurísticas de Nielsen.</li>
+<li class="off"><code>[&#xa0;]</code> Descrever os dois golfos e as sete etapas da Teoria da Ação.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar avaliações preditiva, formativa e somativa.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar o funcionamento de um ensaio de interação.</li>
+<li class="off"><code>[&#xa0;]</code> Descrever as etapas da concepção ergonômica.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar o que o projetista faz no Projeto da Interface.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar interfaces móveis e desktop.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar as premissas da análise contextual móvel.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar realidade virtual, aumentada e mista.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar imersão e presença.</li>
+<li class="off"><code>[&#xa0;]</code> Diferenciar interações isomórficas e não-isomórficas.</li>
+<li class="off"><code>[&#xa0;]</code> Identificar variáveis independentes e dependentes.</li>
+<li class="off"><code>[&#xa0;]</code> Explicar a importância da contrabalançagem.</li>
 </ul>
-<p>
-Para reduzir esses efeitos, pode-se utilizar a contrabalançagem, alternando a ordem em que os participantes experimentam as diferentes condições.
-</p>
 </div>
 </div>
 </div>
-<div id="outline-container-org9532e02" class="outline-3">
-<h3 id="org9532e02">Concepção Ergonômica de Interfaces</h3>
-<div class="outline-text-3" id="text-org9532e02">
-<p>
-A concepção ergonômica de interfaces é o processo de projetar interfaces considerando as características, necessidades, limitações e expectativas dos usuários, buscando garantir usabilidade, eficiência, segurança e satisfação durante a interação.
-</p>
-
-<p>
-O objetivo é fazer com que a interface seja adequada aos usuários e às tarefas que precisam realizar.
-</p>
-<ol class="org-ol">
-<li>Etapas do ciclo de concepção ergonômica</li>
-</ol>
-<p>
-O processo pode ser dividido em cinco etapas principais:
-Etapa	Objetivo	Perguntas importantes
-</p>
-<ol class="org-ol">
-<li>Análise da situação existente	Compreender usuários, tarefas e contexto de utilização.	Quem são os usuários? Quais tarefas realizam? Em qual contexto?</li>
-<li>Especificação de requisitos	Definir o que a interface precisa oferecer.	Quais tarefas serão suportadas? Quais funcionalidades são necessárias?</li>
-<li>Projeto da interface	Definir a organização e o funcionamento da interação.	Como os componentes serão apresentados? Quais comandos e ações estarão disponíveis?</li>
-<li>Prototipação	Criar representações da interface para experimentar e avaliar soluções.	Como será a interação? Como os usuários utilizarão os componentes?</li>
-<li>Avaliação	Identificar problemas e verificar se a interface atende aos requisitos.	O sistema suporta adequadamente as tarefas? Como obter críticas e sugestões dos usuários?</li>
-</ol>
-
-
-<p>
-Importante: dependendo da metodologia apresentada na disciplina, projeto e prototipação podem aparecer como uma única etapa. O processo é iterativo: os resultados da avaliação podem exigir revisões nas etapas anteriores.
-</p>
-<ol class="org-ol">
-<li>O que você precisa saber sobre cada etapa?</li>
-<li>Análise da situação existente</li>
-</ol>
-
-<p>
-Investiga o contexto em que a aplicação será utilizada.
-</p>
-
-<p>
-Considera:
-</p>
+<div id="outline-container-org05279da" class="outline-2">
+<h2 id="org05279da">14. Referências conceituais</h2>
+<div class="outline-text-2" id="text-org05279da">
 <ul class="org-ul">
-<li>Quem são os usuários?</li>
-<li>Quais são suas características?</li>
-<li>Quais tarefas precisam realizar?</li>
-<li>Onde e em quais condições as tarefas acontecem?</li>
-<li>Quais dificuldades existem atualmente?</li>
-<li>Especificação de requisitos</li>
+<li>NORMAN, Donald A. The Design of Everyday Things.</li>
+<li>NIELSEN, Jakob. 10 Usability Heuristics for User Interface Design.</li>
+<li>PREECE, Jennifer; ROGERS, Yvonne; SHARP, Helen. Interaction Design:
+Beyond Human-Computer Interaction.</li>
+<li>SHNEIDERMAN, Ben et al. Designing the User Interface.</li>
+<li>W3C. Web Content Accessibility Guidelines (WCAG).</li>
 </ul>
 
+<blockquote>
 <p>
-Define as necessidades que a interface deverá atender.
+Princípio geral da IHC:
 </p>
 
 <p>
-Considera:
+Uma boa interface não deve exigir que o usuário se adapte
+desnecessariamente ao funcionamento do sistema. Ela deve ser
+projetada considerando as características humanas, os objetivos,
+as tarefas e o contexto de utilização.
 </p>
-<ul class="org-ul">
-<li>Funcionalidades necessárias.</li>
-<li>Tarefas que serão suportadas.</li>
-<li>Restrições técnicas e ambientais.</li>
-<li>Requisitos de usabilidade e acessibilidade.</li>
-<li>Projeto da interface</li>
-</ul>
-
-<p>
-Define como será a interação entre usuário e sistema.
-</p>
-
-<p>
-Considera:
-</p>
-<ul class="org-ul">
-<li>Organização das informações.</li>
-<li>Navegação.</li>
-<li>Componentes visuais.</li>
-<li>Comandos e ações disponíveis.</li>
-<li>Feedback fornecido pelo sistema.</li>
-<li>Prototipação</li>
-</ul>
-
-<p>
-Cria versões preliminares da interface para experimentar soluções antes da implementação definitiva.
-</p>
-
-<p>
-Pode envolver:
-</p>
-<ul class="org-ul">
-<li>Protótipos de baixa fidelidade (esboços e wireframes).</li>
-<li>Protótipos de média fidelidade.</li>
-<li>Protótipos de alta fidelidade (mais próximos do produto final).</li>
-<li>Avaliação</li>
-</ul>
-
-<p>
-Verifica se a interface atende às necessidades dos usuários e identifica problemas.
-</p>
-
-<p>
-Pode utilizar:
-</p>
-<ul class="org-ul">
-<li>Avaliação heurística.</li>
-<li>Inspeção cognitiva.</li>
-<li>Testes de usabilidade.</li>
-<li>Experimentos controlados.</li>
-<li>Entrevistas e questionários.</li>
-<li>Questões que podem aparecer na prova</li>
-</ul>
-<p>
-Estas são algumas associações importantes:
-Pergunta	Etapa
-Quem são os usuários?	Análise da situação existente
-Qual o contexto de realização das tarefas?	Análise da situação existente
-Quais tarefas serão suportadas?	Especificação de requisitos
-Quais funcionalidades serão disponibilizadas?	Especificação de requisitos
-Quais comandos e ações o usuário pode realizar?	Projeto da interação
-Como os componentes serão apresentados?	Projeto da interface
-Como construir uma representação da interface?	Prototipação
-Como provocar críticas e sugestões dos usuários?	Avaliação
-O sistema suporta adequadamente as tarefas?	Avaliação
-</p>
-
-
-<ol class="org-ol">
-<li>Pegadinhas de verdadeiro ou falso</li>
-</ol>
-<p>
-Afirmação 1: A concepção ergonômica deve considerar os usuários e o contexto de utilização.
-</p>
-
-<p>
-Verdadeiro.
-</p>
-
-<p>
-Afirmação 2: A avaliação deve acontecer somente depois da implementação definitiva.
-</p>
-
-<p>
-Falso. A avaliação pode ocorrer durante todo o desenvolvimento.
-</p>
-
-<p>
-Afirmação 3: A prototipação permite experimentar e avaliar soluções antes da implementação definitiva.
-</p>
-
-<p>
-Verdadeiro.
-</p>
-
-<p>
-Afirmação 4: A especificação de requisitos define quais tarefas e funcionalidades serão suportadas pelo sistema.
-</p>
-
-<p>
-Verdadeiro.
-</p>
-
-<p>
-Afirmação 5: A avaliação da interface serve exclusivamente para verificar se ela funciona tecnicamente.
-</p>
-
-<p>
-Falso. Também avalia usabilidade, eficiência, satisfação e adequação às necessidades dos usuários.
-</p>
-
-<p>
-Afirmação 6: O ciclo de concepção ergonômica é necessariamente linear e não permite retornar às etapas anteriores.
-</p>
-
-<p>
-Falso. É iterativo e permite aperfeiçoamento contínuo.
-</p>
-<ol class="org-ol">
-<li>O que memorizar para a prova?</li>
-</ol>
-<p>
-Uma maneira simples de memorizar a sequência é:
-</p>
-<ol class="org-ol">
-<li>Analisar: quem vai utilizar e em qual contexto?</li>
-<li>Especificar: o que o sistema precisa oferecer?</li>
-<li>Projetar: como será a interface e a interação?</li>
-<li>Prototipar: como representar e experimentar a solução?</li>
-<li>Avaliar: a solução atende às necessidades dos usuários?</li>
-</ol>
-<p>
-A lógica fundamental é: primeiro compreender o usuário, depois definir suas necessidades, projetar uma solução, experimentar essa solução e avaliar seus resultados.
-</p>
-</div>
-<div id="outline-container-org771b7db" class="outline-4">
-<h4 id="org771b7db">Um pouco mais</h4>
-<div class="outline-text-4" id="text-org771b7db">
-<p>
-A metodologia de concepção ergonômica de interfaces organiza o desenvolvimento de uma interface em etapas, buscando garantir que o produto seja adequado às características, necessidades e atividades dos usuários.
-</p>
-<ol class="org-ol">
-<li>Projeto da Interface</li>
-</ol>
-<p>
-Nesta etapa, o projetista transforma os requisitos levantados nas etapas anteriores em uma proposta concreta de interface.
-</p>
-
-<p>
-As principais ações são:
-</p>
-<ul class="org-ul">
-<li>Definir a estrutura da interface: organizar telas, menus, janelas, páginas e demais componentes.</li>
-<li>Criar protótipos e modelos: produzir esboços, wireframes, mockups e protótipos navegáveis para representar a interação.</li>
-<li>Definir elementos visuais: escolher cores, tipografia, ícones, botões, disposição dos elementos e hierarquia visual.</li>
-<li>Definir o comportamento da interface: estabelecer como o sistema responderá às ações do usuário, incluindo navegação, feedback, mensagens de erro e mecanismos de recuperação.</li>
-<li>Definir os fluxos de interação: determinar as sequências de ações necessárias para realizar cada tarefa.</li>
-<li>Aplicar princípios ergonômicos: considerar consistência, simplicidade, visibilidade, controle do usuário, prevenção de erros e redução da carga cognitiva.</li>
-</ul>
-<p>
-Em que conhecimentos se baseia?
-</p>
-
-<p>
-O projetista utiliza:
-</p>
-<ul class="org-ul">
-<li>Resultados da análise das necessidades e características dos usuários.</li>
-<li>Análise das tarefas e do contexto de utilização.</li>
-<li>Princípios de ergonomia e fatores humanos.</li>
-<li>Diretrizes de usabilidade e padrões de interação.</li>
-<li>Heurísticas de Nielsen e conhecimentos de design de interação.</li>
-</ul>
-<p>
-O objetivo é produzir uma interface que seja funcional, intuitiva, eficiente e adequada ao seu público.
-</p>
-<ol class="org-ol">
-<li>Análise da situação existente</li>
-</ol>
-<p>
-É a etapa em que o projetista procura compreender quem são os usuários, quais atividades realizam e em que contexto utilizam o sistema.
-</p>
-
-<p>
-Principais ações:
-</p>
-<ul class="org-ul">
-<li>Identificar o perfil dos usuários: idade, experiência, conhecimentos, habilidades e necessidades.</li>
-<li>Investigar o contexto de utilização: ambiente físico, social e organizacional.</li>
-<li>Identificar as tarefas realizadas pelos usuários e seus objetivos.</li>
-<li>Observar dificuldades, problemas e limitações das interfaces existentes.</li>
-<li>Investigar expectativas e necessidades dos usuários.</li>
-</ul>
-<p>
-Conhecimentos utilizados:
-</p>
-<ul class="org-ul">
-<li>Ergonomia e fatores humanos.</li>
-<li>Psicologia cognitiva.</li>
-<li>Técnicas de pesquisa com usuários.</li>
-<li>Observação, entrevistas e questionários.</li>
-<li>Análise de tarefas e análise do contexto de uso.</li>
-</ul>
-<p>
-Resultado: compreensão dos usuários, de suas atividades e do ambiente em que a interface será utilizada.
-</p>
-<ol class="org-ol">
-<li>Especificação dos requisitos</li>
-</ol>
-<p>
-Nesta etapa, as informações obtidas na análise são transformadas em requisitos que orientam o desenvolvimento da interface.
-</p>
-
-<p>
-Principais ações:
-</p>
-<ul class="org-ul">
-<li>Definir as funcionalidades que o sistema deverá oferecer.</li>
-<li>Especificar as tarefas que os usuários deverão conseguir realizar.</li>
-<li>Estabelecer requisitos de usabilidade, como eficácia, eficiência e segurança.</li>
-<li>Definir requisitos de acessibilidade e compatibilidade com diferentes usuários.</li>
-<li>Estabelecer restrições técnicas e operacionais.</li>
-<li>Priorizar os requisitos de acordo com sua importância.</li>
-</ul>
-<p>
-Conhecimentos utilizados:
-</p>
-<ul class="org-ul">
-<li>Engenharia de requisitos.</li>
-<li>Necessidades identificadas na análise dos usuários.</li>
-<li>Análise de tarefas.</li>
-<li>Princípios de usabilidade e acessibilidade.</li>
-<li>Restrições tecnológicas e organizacionais.</li>
-</ul>
-<p>
-Resultado: documento ou especificação contendo os requisitos funcionais e não funcionais da interface.
-</p>
-<ol class="org-ol">
-<li>Prototipação</li>
-</ol>
-<p>
-Nesta etapa, são construídas representações da interface para explorar e verificar as soluções propostas antes da implementação definitiva.
-</p>
-
-<p>
-Principais ações:
-</p>
-<ul class="org-ul">
-<li>Criar esboços e wireframes.</li>
-<li>Construir protótipos de baixa, média ou alta fidelidade.</li>
-<li>Simular a navegação e os fluxos de interação.</li>
-<li>Representar o comportamento dos componentes da interface.</li>
-<li>Experimentar diferentes alternativas de design.</li>
-</ul>
-<p>
-Conhecimentos utilizados:
-</p>
-<ul class="org-ul">
-<li>Design de interação.</li>
-<li>Princípios de ergonomia.</li>
-<li>Ferramentas de prototipação.</li>
-<li>Requisitos especificados anteriormente.</li>
-</ul>
-<p>
-Resultado: protótipos que permitem visualizar e experimentar a interface antes de sua implementação.
-</p>
-
-<p>
-Observação: dependendo da metodologia adotada na disciplina, a prototipação pode ser considerada parte da etapa de Projeto da Interface.
-</p>
-<ol class="org-ol">
-<li>Avaliação da interface</li>
-</ol>
-<p>
-Nesta etapa, verifica-se se a interface atende às necessidades dos usuários e aos requisitos estabelecidos.
-</p>
-
-<p>
-Principais ações:
-</p>
-<ul class="org-ul">
-<li>Avaliar a facilidade de aprendizagem e utilização.</li>
-<li>Identificar problemas de usabilidade.</li>
-<li>Verificar se os usuários conseguem realizar suas tarefas.</li>
-<li>Coletar opiniões, críticas e sugestões.</li>
-<li>Identificar dificuldades de navegação, compreensão e interação.</li>
-<li>Propor melhorias com base nos resultados encontrados.</li>
-</ul>
-<p>
-Métodos utilizados:
-</p>
-<ul class="org-ul">
-<li>Avaliação heurística (especialistas verificam a conformidade com princípios de usabilidade).</li>
-<li>Inspeção cognitiva (avalia a facilidade de aprendizagem das tarefas).</li>
-<li>Testes de usabilidade com usuários reais.</li>
-<li>Entrevistas e questionários.</li>
-<li>Experimentos controlados.</li>
-</ul>
-<p>
-Resultado: identificação de problemas e recomendações para melhorar a interface.
-</p>
-<ol class="org-ol">
-<li>Implementação e validação</li>
-</ol>
-<p>
-É a etapa em que a solução projetada é efetivamente desenvolvida e verificada em seu ambiente de utilização.
-</p>
-
-<p>
-Principais ações:
-</p>
-<ul class="org-ul">
-<li>Implementar a interface e seus componentes.</li>
-<li>Integrar a interface às funcionalidades do sistema.</li>
-<li>Verificar o funcionamento dos elementos de interação.</li>
-<li>Realizar testes funcionais e de usabilidade.</li>
-<li>Corrigir problemas encontrados.</li>
-<li>Validar se o produto final atende aos requisitos estabelecidos.</li>
-</ul>
-<p>
-Resultado: interface implementada e validada, adequada às necessidades e características dos usuários.
-Resumo para a prova
-Etapa	Pergunta principal	Atividade central
-Análise da situação existente	Quem são os usuários e onde utilizarão o sistema?	Investigar usuários, tarefas e contexto.
-Especificação dos requisitos	O que o sistema precisa oferecer?	Definir requisitos funcionais e ergonômicos.
-Projeto da interface	Como será a interface?	Definir organização, aparência e comportamento.
-Prototipação	Como podemos experimentar a solução?	Construir representações da interface.
-Avaliação	A interface atende às necessidades dos usuários?	Identificar problemas e propor melhorias.
-Implementação e validação	O produto final funciona como esperado?	Desenvolver, testar e validar.
-</p>
-
-
-<p>
-Atenção para a prova: essas etapas não são necessariamente lineares. A concepção ergonômica é um processo iterativo: os resultados da avaliação podem indicar a necessidade de retornar ao projeto, modificar requisitos ou até refazer a análise.
-</p>
-
-<p>
-Uma boa maneira de memorizar a sequência é:
-</p>
-
-<p>
-Analisar → Especificar → Projetar → Prototipar → Avaliar → Implementar e validar.
-</p>
-</div>
-</div>
-</div>
-<div id="outline-container-orgf798044" class="outline-3">
-<h3 id="orgf798044">Usabilidade e Experiência de Usuário</h3>
-<div class="outline-text-3" id="text-orgf798044">
-<p>
-No contexto de software interativo, metas de usabilidade e metas de experiência do usuário (UX) são objetivos relacionados, mas possuem enfoques diferentes.
-</p>
-<ol class="org-ol">
-<li>Metas de usabilidade</li>
-</ol>
-<p>
-Referem-se à facilidade e à eficiência com que os usuários conseguem utilizar um sistema para realizar suas tarefas. Estão relacionadas ao desempenho da interação e à qualidade funcional da interface.
-</p>
-
-<p>
-Três exemplos:
-</p>
-<ol class="org-ol">
-<li>Eficácia: permitir que o usuário realize suas tarefas corretamente e alcance os resultados desejados.</li>
-<li>Eficiência: permitir que o usuário execute tarefas com rapidez e o mínimo de esforço ou recursos.</li>
-<li>Segurança: evitar erros e oferecer mecanismos para preveni-los ou recuperar-se deles, protegendo o usuário de situações indesejadas.</li>
-<li>Metas de experiência do usuário (UX)</li>
-</ol>
-<p>
-Referem-se às percepções, sensações e emoções que o usuário experimenta ao interagir com o sistema. Buscam proporcionar uma experiência satisfatória, agradável e significativa, indo além da simples execução de tarefas.
-</p>
-
-<p>
-Três exemplos:
-</p>
-<ol class="org-ol">
-<li>Satisfação: proporcionar uma experiência agradável e satisfatória durante a utilização do sistema.</li>
-<li>Motivação e engajamento: estimular o interesse do usuário e incentivá-lo a continuar utilizando o sistema.</li>
-<li>Diversão e prazer: tornar a interação divertida, prazerosa e emocionalmente positiva.</li>
-<li>Diferença fundamental</li>
-</ol>
-<p>
-Metas de usabilidade	Metas de experiência do usuário
-Foco na realização de tarefas.	Foco na experiência subjetiva do usuário.
-Avaliam aspectos funcionais da interação.	Avaliam aspectos emocionais e perceptivos.
-Buscam facilidade, eficiência e segurança.	Buscam satisfação, prazer e engajamento.
-</p>
-
-
-<p>
-Em resumo: as metas de usabilidade procuram garantir que o usuário consiga utilizar o software de maneira eficaz e eficiente; as metas de UX procuram garantir que essa utilização seja agradável, satisfatória e significativa.
-</p>
-
-<p>
-Um software pode ser muito fácil e eficiente de utilizar, mas não necessariamente proporcionar uma experiência agradável. O ideal é combinar ambas as categorias de metas.
-</p>
-</div>
-</div>
-<div id="outline-container-org3109b72" class="outline-3">
-<h3 id="org3109b72">Atenção</h3>
-<div class="outline-text-3" id="text-org3109b72">
-<p>
-Um designer de interação pode utilizar princípios de design para direcionar a atenção do usuário aos elementos mais importantes da interface, reduzindo distrações e facilitando a realização das tarefas.
-</p>
-
-<p>
-Alguns exemplos são:
-</p>
-<ol class="org-ol">
-<li>Destaque visual: utilizar cores, contrastes, tamanhos e fontes diferentes para destacar botões, informações e ações importantes.</li>
-<li>Hierarquia visual: organizar os elementos de acordo com sua importância, direcionando naturalmente o olhar do usuário para as informações prioritárias.</li>
-<li>Redução de distrações: evitar excesso de informações, animações, notificações e elementos desnecessários que possam desviar a atenção da tarefa principal.</li>
-<li>Agrupamento de informações: aproximar elementos relacionados e utilizar espaços, bordas e agrupamentos para facilitar sua identificação e compreensão.</li>
-<li>Posicionamento estratégico: colocar os elementos mais importantes em posições de fácil visualização e acesso, considerando os padrões de leitura e navegação dos usuários.</li>
-<li>Feedback visual: utilizar mudanças de cor, animações discretas e indicadores de progresso para comunicar ações realizadas e orientar o próximo passo.</li>
-<li>Consistência da interface: manter padrões visuais e de posicionamento para que o usuário reconheça rapidamente os elementos e não precise gastar atenção aprendendo novamente a interface.</li>
-</ol>
-<p>
-Em resumo: o designer deve organizar e apresentar as informações de maneira que os elementos relevantes se destaquem, reduzindo a carga cognitiva e evitando que a atenção do usuário seja desperdiçada com informações irrelevantes.
-</p>
+</blockquote>
 
 <span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="estudo"></span>
 <span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="human-computer-interaction"></span>
 <span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="user-experience"></span>
 <span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="estudo"></span>
-<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
-</div>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="estudo"></span>
 </div>
 </div>
 </div>

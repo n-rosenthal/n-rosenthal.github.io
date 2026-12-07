@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-07 Mon 10:52 -->
+<!-- 2026-12-07 Mon 11:03 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Magmas e Semigrupos em Maude</title>
@@ -30,25 +30,25 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org7999e4f">Visão Geral</a></li>
-<li><a href="#org471a7e1">Teorias e Módulos Funcionais em Maude</a></li>
-<li><a href="#orga249df9">Redução Executável</a></li>
-<li><a href="#orgc8e01bf">Conexões</a></li>
-<li><a href="#org375ba01">Citada em</a></li>
+<li><a href="#org14ba614">Visão Geral</a></li>
+<li><a href="#org88cbe5f">Teorias e Módulos Funcionais em Maude</a></li>
+<li><a href="#orga9a0fe3">Redução Executável</a></li>
+<li><a href="#orgef6119f">Conexões</a></li>
+<li><a href="#org6248a9f">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org7999e4f" class="outline-2">
-<h2 id="org7999e4f">Visão Geral</h2>
-<div class="outline-text-2" id="text-org7999e4f">
+<div id="outline-container-org14ba614" class="outline-2">
+<h2 id="org14ba614">Visão Geral</h2>
+<div class="outline-text-2" id="text-org14ba614">
 <p>
 No Maude, a distinção entre <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a> é expressa diretamente pela presença ou ausência do atributo estrutural <code>[assoc]</code> na declaração do operador binário. Quando <code>[assoc]</code> é declarado, o motor de reescrita normaliza automaticamente todas as parentizações (realizando computacionalmente o Teorema da Associatividade Generalizada de Lang).
 </p>
 </div>
 </div>
-<div id="outline-container-org471a7e1" class="outline-2">
-<h2 id="org471a7e1">Teorias e Módulos Funcionais em Maude</h2>
-<div class="outline-text-2" id="text-org471a7e1">
+<div id="outline-container-org88cbe5f" class="outline-2">
+<h2 id="org88cbe5f">Teorias e Módulos Funcionais em Maude</h2>
+<div class="outline-text-2" id="text-org88cbe5f">
 <div class="org-src-container">
 <pre class="src src-maude">--- Teoria abstrata de Magma: apenas fechamento sob _*_
 fth MAGMA is
@@ -101,9 +101,9 @@ endv
 </div>
 </div>
 </div>
-<div id="outline-container-orga249df9" class="outline-2">
-<h2 id="orga249df9">Redução Executável</h2>
-<div class="outline-text-2" id="text-orga249df9">
+<div id="outline-container-orga9a0fe3" class="outline-2">
+<h2 id="orga9a0fe3">Redução Executável</h2>
+<div class="outline-text-2" id="text-orga9a0fe3">
 <div class="org-src-container">
 <pre class="src src-maude">--- O motor [assoc] unifica ((a . b) . c) e (a . (b . c)) na mesma forma normal:
 reduce ((a . b) . c) == (a . (b . c)) .
@@ -115,9 +115,9 @@ reduce len((a . b) . (c . a)) .
 </div>
 </div>
 </div>
-<div id="outline-container-orgc8e01bf" class="outline-2">
-<h2 id="orgc8e01bf">Conexões</h2>
-<div class="outline-text-2" id="text-orgc8e01bf">
+<div id="outline-container-orgef6119f" class="outline-2">
+<h2 id="orgef6119f">Conexões</h2>
+<div class="outline-text-2" id="text-orgef6119f">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a></li>
 <li>Formalização dependente em Lean 4: <a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
@@ -125,9 +125,9 @@ reduce len((a . b) . (c . a)) .
 </ul>
 </div>
 </div>
-<div id="outline-container-org375ba01" class="outline-2">
-<h2 id="org375ba01">Citada em</h2>
-<div class="outline-text-2" id="text-org375ba01">
+<div id="outline-container-org6248a9f" class="outline-2">
+<h2 id="org6248a9f">Citada em</h2>
+<div class="outline-text-2" id="text-org6248a9f">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
 <li><a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>
