@@ -4,6 +4,7 @@
   --c-estudo: var(--destaque); --c-sintese: #2e7d4f; --c-outro: var(--suave);
   --semente: #b7791f; --madura: #2e7d4f;
   --c-definicao: #1f6f8b; --c-formalizacao: #b5446e; --c-realizacao: #c2631a; --c-conceito: #6a3d9a;
+  --c-referencia: #8a6d1f; --c-autor: #5d6b3a;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -11,6 +12,7 @@
     --destaque: #7fb0ea; --borda: #34363a; --codigo: #202225;
     --c-sintese: #6fcf97; --semente: #e0b05a; --madura: #6fcf97;
     --c-definicao: #5fb7d4; --c-formalizacao: #e08aa9; --c-realizacao: #eba264; --c-conceito: #b48ae0;
+    --c-referencia: #d1b25a; --c-autor: #a9bb7c;
   }
 }
 
@@ -49,6 +51,14 @@ th, td { border-bottom: 1px solid var(--borda); padding: 0.35rem 0.7rem; }
 .teorema::before   { content: "Teorema";   font: 600 0.8rem system-ui; color: var(--destaque); }
 .exemplo::before   { content: "Exemplo";   font: 600 0.8rem system-ui; color: var(--destaque); }
 .nota::before      { content: "Nota";      font: 600 0.8rem system-ui; color: var(--destaque); }
+
+/* Citações: inline (cite.cita) e em bloco (div.citacao) */
+cite.cita { font-style: normal; }
+cite.cita a { text-decoration: none; border-bottom: 1px dotted currentColor; }
+.citacao { margin: 1.4rem 0; padding-left: 1rem; border-left: 3px solid var(--destaque); }
+.citacao blockquote { margin: 0; font-style: italic; }
+.citacao .fonte { margin: 0.5rem 0 0; text-align: right; font: 0.85rem system-ui, sans-serif; color: var(--suave); }
+.citacao .fonte cite { font-style: italic; }
 
 .margem {
   font-size: 0.85rem; color: var(--suave); margin: 0.8rem 0;
@@ -94,6 +104,8 @@ th, td { border-bottom: 1px solid var(--borda); padding: 0.35rem 0.7rem; }
 .chave.tipo-formalizacao::before { color: var(--c-formalizacao); }
 .chave.tipo-realizacao::before   { color: var(--c-realizacao); }
 .chave.tipo-conceito::before     { color: var(--c-conceito); }
+.chave.tipo-referencia::before   { color: var(--c-referencia); }
+.chave.tipo-autor::before        { color: var(--c-autor); }
 #grafo, #grafo-local svg {
   width: 100%; border: 1px solid var(--borda); border-radius: 8px; background: var(--codigo);
 }
@@ -109,6 +121,8 @@ th, td { border-bottom: 1px solid var(--borda); padding: 0.35rem 0.7rem; }
 .no.tipo-formalizacao circle { fill: var(--c-formalizacao); }
 .no.tipo-realizacao circle   { fill: var(--c-realizacao); }
 .no.tipo-conceito circle     { fill: var(--c-conceito); }
+.no.tipo-referencia circle   { fill: var(--c-referencia); }
+.no.tipo-autor circle        { fill: var(--c-autor); }
 .no text { font: 11px system-ui, sans-serif; fill: var(--texto); opacity: 0; pointer-events: none; }
 .no.rotulo text, .no.ativo text, .no:hover text, #grafo-local .no text { opacity: 1; }
 .no.esmaecido { opacity: 0.15; }

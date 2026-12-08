@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-07 Mon 11:03 -->
+<!-- 2026-12-08 Tue 11:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Equivalência em Rust</title>
@@ -62,16 +62,16 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9409d27">Visão Geral</a></li>
-<li><a href="#org5f4fe6a">Implementação em Rust</a></li>
-<li><a href="#org6798046">Conexões</a></li>
-<li><a href="#org9b38e41">Citada em</a></li>
+<li><a href="#org10629a0">Visão Geral</a></li>
+<li><a href="#org6b47f40">Implementação em Rust</a></li>
+<li><a href="#org0a09a1f">Conexões</a></li>
+<li><a href="#orgcdf07fd">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org9409d27" class="outline-2">
-<h2 id="org9409d27">Visão Geral</h2>
-<div class="outline-text-2" id="text-org9409d27">
+<div id="outline-container-org10629a0" class="outline-2">
+<h2 id="org10629a0">Visão Geral</h2>
+<div class="outline-text-2" id="text-org10629a0">
 <p>
 Para representar uma <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a> em Rust com alta eficiência, utilizamos uma estrutura de <b><b>Partição Disjunta (Union-Find com compressão de caminho e união por posto)</b></b> mapeando elementos genéricos `T: Ord + Clone` para representantes canônicos. Isso permite:
 </p>
@@ -82,9 +82,9 @@ Para representar uma <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjun
 </ol>
 </div>
 </div>
-<div id="outline-container-org5f4fe6a" class="outline-2">
-<h2 id="org5f4fe6a">Implementação em Rust</h2>
-<div class="outline-text-2" id="text-org5f4fe6a">
+<div id="outline-container-org6b47f40" class="outline-2">
+<h2 id="org6b47f40">Implementação em Rust</h2>
+<div class="outline-text-2" id="text-org6b47f40">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{BTreeMap, BTreeSet};
 use crate::relation::Relation;
@@ -279,9 +279,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org6798046" class="outline-2">
-<h2 id="org6798046">Conexões</h2>
-<div class="outline-text-2" id="text-org6798046">
+<div id="outline-container-org0a09a1f" class="outline-2">
+<h2 id="org0a09a1f">Conexões</h2>
+<div class="outline-text-2" id="text-org0a09a1f">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li>Base relacional em Rust: <a href="/estudo/conceitos/relacoes-em-rust.html">Relações em Rust</a></li>
@@ -290,9 +290,9 @@ mod tests {
 </ul>
 </div>
 </div>
-<div id="outline-container-org9b38e41" class="outline-2">
-<h2 id="org9b38e41">Citada em</h2>
-<div class="outline-text-2" id="text-org9b38e41">
+<div id="outline-container-orgcdf07fd" class="outline-2">
+<h2 id="orgcdf07fd">Citada em</h2>
+<div class="outline-text-2" id="text-orgcdf07fd">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao-de-equivalencia-e-conjunto-quociente.html">Relação de Equivalência e Conjunto Quociente</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-lean-4.html">Relações de Equivalência em Lean 4</a></li>

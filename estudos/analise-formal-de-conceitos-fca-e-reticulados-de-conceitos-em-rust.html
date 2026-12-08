@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-07 Mon 11:03 -->
+<!-- 2026-12-08 Tue 11:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Análise Formal de Conceitos (FCA) e Reticulados de Conceitos em Rust</title>
@@ -62,33 +62,33 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga0323d1">Implementação</a>
+<li><a href="#orgae8118d">Implementação</a>
 <ul>
-<li><a href="#orgb274f41">Importações</a></li>
-<li><a href="#orgf56fe09">Contexto Formal e Operadores de Derivação</a></li>
-<li><a href="#org78c117f">Conceitos Formais e Teorema Fundamental da FCA</a></li>
-<li><a href="#orgeec12e4">Implicações de Atributos e Axiomas de Armstrong</a></li>
-<li><a href="#org6780a7d">Representações</a>
+<li><a href="#org941c5c2">Importações</a></li>
+<li><a href="#orgd35212d">Contexto Formal e Operadores de Derivação</a></li>
+<li><a href="#org93d7169">Conceitos Formais e Teorema Fundamental da FCA</a></li>
+<li><a href="#orgfafc00c">Implicações de Atributos e Axiomas de Armstrong</a></li>
+<li><a href="#org1792c70">Representações</a>
 <ul>
-<li><a href="#org6084a2a"><code>Display</code></a></li>
+<li><a href="#orgbd0d4a3"><code>Display</code></a></li>
 </ul>
 </li>
-<li><a href="#org72889f1">Suíte de Verificação (<code>cargo test</code>)</a></li>
+<li><a href="#org72cafde">Suíte de Verificação (<code>cargo test</code>)</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orga0323d1" class="outline-2">
-<h2 id="orga0323d1">Implementação</h2>
-<div class="outline-text-2" id="text-orga0323d1">
+<div id="outline-container-orgae8118d" class="outline-2">
+<h2 id="orgae8118d">Implementação</h2>
+<div class="outline-text-2" id="text-orgae8118d">
 <p>
 A <b>Análise Formal de Conceitos</b> (<i>Formal Concept Analysis</i> — FCA, desenvolvida por Rudolf Wille e Bernhard Ganter) unifica quase todas as estruturas desenvolvidas nos estudos anteriores: <b>conexões de Galois</b>, <b>operadores de fecho</b>, <b>reticulados completos</b> e <b>diagramas de Hasse</b>. Seu objetivo é extrair hierarquias conceituais exatas e regras de implicação lógica a partir de tabelas de incidência entre objetos e atributos.
 </p>
 </div>
-<div id="outline-container-orgb274f41" class="outline-3">
-<h3 id="orgb274f41">Importações</h3>
-<div class="outline-text-3" id="text-orgb274f41">
+<div id="outline-container-org941c5c2" class="outline-3">
+<h3 id="org941c5c2">Importações</h3>
+<div class="outline-text-3" id="text-org941c5c2">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{BTreeSet, HashMap, HashSet};
 use std::fmt;
@@ -102,9 +102,9 @@ use crate::{PreorderSet, Relation};
 </div>
 </div>
 </div>
-<div id="outline-container-orgf56fe09" class="outline-3">
-<h3 id="orgf56fe09">Contexto Formal e Operadores de Derivação</h3>
-<div class="outline-text-3" id="text-orgf56fe09">
+<div id="outline-container-orgd35212d" class="outline-3">
+<h3 id="orgd35212d">Contexto Formal e Operadores de Derivação</h3>
+<div class="outline-text-3" id="text-orgd35212d">
 <p>
 Um <b>contexto formal</b> é uma tripla \( \mathbb{K} = (G, M, I) \), em que:
 </p>
@@ -272,9 +272,9 @@ impl&lt;G: Ord + Hash + Clone, M: Ord + Hash + Clone&gt; FormalContext&lt;G, M&g
 </div>
 </div>
 </div>
-<div id="outline-container-org78c117f" class="outline-3">
-<h3 id="org78c117f">Conceitos Formais e Teorema Fundamental da FCA</h3>
-<div class="outline-text-3" id="text-org78c117f">
+<div id="outline-container-org93d7169" class="outline-3">
+<h3 id="org93d7169">Conceitos Formais e Teorema Fundamental da FCA</h3>
+<div class="outline-text-3" id="text-org93d7169">
 <p>
 Um <b>conceito formal</b> de \( \mathbb{K} = (G, M, I) \) é um par maximal \( (A, B) \in \mathcal{P}(G) \times \mathcal{P}(M) \) tal que:
 </p>
@@ -369,9 +369,9 @@ impl&lt;G: Ord + Hash + Clone, M: Ord + Hash + Clone&gt; FormalContext&lt;G, M&g
 </div>
 </div>
 </div>
-<div id="outline-container-orgeec12e4" class="outline-3">
-<h3 id="orgeec12e4">Implicações de Atributos e Axiomas de Armstrong</h3>
-<div class="outline-text-3" id="text-orgeec12e4">
+<div id="outline-container-orgfafc00c" class="outline-3">
+<h3 id="orgfafc00c">Implicações de Atributos e Axiomas de Armstrong</h3>
+<div class="outline-text-3" id="text-orgfafc00c">
 <p>
 Uma <b>implicação de atributos</b> sobre \( M \) é uma expressão \( X \to Y \) com \( X, Y \subseteq M \). Dizemos que \( X \to Y \) é <b>válida no contexto</b> \( \mathbb{K} \) (\( \mathbb{K} \models X \to Y \)) se todo objeto que possui todos os atributos de \( X \) também possui todos os atributos de \( Y \):
 </p>
@@ -450,13 +450,13 @@ impl&lt;G: Ord + Hash + Clone, M: Ord + Hash + Clone&gt; FormalContext&lt;G, M&g
 </div>
 </div>
 </div>
-<div id="outline-container-org6780a7d" class="outline-3">
-<h3 id="org6780a7d">Representações</h3>
-<div class="outline-text-3" id="text-org6780a7d">
+<div id="outline-container-org1792c70" class="outline-3">
+<h3 id="org1792c70">Representações</h3>
+<div class="outline-text-3" id="text-org1792c70">
 </div>
-<div id="outline-container-org6084a2a" class="outline-4">
-<h4 id="org6084a2a"><code>Display</code></h4>
-<div class="outline-text-4" id="text-org6084a2a">
+<div id="outline-container-orgbd0d4a3" class="outline-4">
+<h4 id="orgbd0d4a3"><code>Display</code></h4>
+<div class="outline-text-4" id="text-orgbd0d4a3">
 <div class="org-src-container">
 <pre class="src src-rust">fn format_set&lt;T: fmt::Display&gt;(set: &amp;BTreeSet&lt;T&gt;) -&gt; String {
     let items: Vec&lt;String&gt; = set.iter().map(|x| x.to_string()).collect();
@@ -512,9 +512,9 @@ impl&lt;G: Ord + Hash + fmt::Display, M: Ord + Hash + fmt::Display&gt; fmt::Disp
 </div>
 </div>
 </div>
-<div id="outline-container-org72889f1" class="outline-3">
-<h3 id="org72889f1">Suíte de Verificação (<code>cargo test</code>)</h3>
-<div class="outline-text-3" id="text-org72889f1">
+<div id="outline-container-org72cafde" class="outline-3">
+<h3 id="org72cafde">Suíte de Verificação (<code>cargo test</code>)</h3>
+<div class="outline-text-3" id="text-org72cafde">
 <p>
 Como estudo de caso clássico da literatura de FCA, modelamos um contexto de <b><b>figuras geométricas planas</b></b> \( G = \{\text{Triângulo}, \text{Retângulo}, \text{Losango}, \text{Quadrado}\} \) sobre os atributos \( M = \{\text{3 lados}, \text{4 lados}, \text{ângulos retos}, \text{lados iguais}\} \), verificando automaticamente a hierarquia conceitual (e.g., <b>Quadrado</b> como subconceito simultâneo de <b>Retângulo</b> e <b>Losango</b>) e implicações lógicas como \( \{\text{ângulos retos}, \text{lados iguais}\} \to \{\text{4 lados}\} \).
 </p>

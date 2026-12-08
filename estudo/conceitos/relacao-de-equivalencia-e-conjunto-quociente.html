@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-07 Mon 11:03 -->
+<!-- 2026-12-08 Tue 11:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relação de Equivalência e Conjunto Quociente</title>
@@ -62,23 +62,23 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga622d51">Definição Formal</a></li>
-<li><a href="#org78dc86d">Classes de Equivalência e Conjunto Quociente (\(A / {\sim}\))</a></li>
-<li><a href="#orga2aae89">Teoremas Fundamentais</a>
+<li><a href="#orgb70f9c6">Definição Formal</a></li>
+<li><a href="#org4887c6b">Classes de Equivalência e Conjunto Quociente (\(A / {\sim}\))</a></li>
+<li><a href="#orgcccbe31">Teoremas Fundamentais</a>
 <ul>
-<li><a href="#orge7354ee">Teorema 1 (Teorema Fundamental das Relações de Equivalência / Partição)</a></li>
-<li><a href="#org215e575">Teorema 2 (Propriedade Universal do Conjunto Quociente)</a></li>
+<li><a href="#org34d9a65">Teorema 1 (Teorema Fundamental das Relações de Equivalência / Partição)</a></li>
+<li><a href="#orgc5304a6">Teorema 2 (Propriedade Universal do Conjunto Quociente)</a></li>
 </ul>
 </li>
-<li><a href="#org36f3656">Papel na Álgebra de Lang</a></li>
-<li><a href="#org29f36c9">Realizações Computacionais e Formais</a></li>
-<li><a href="#org036a560">Citada em</a></li>
+<li><a href="#orge1e87c8">Papel na Álgebra de Lang</a></li>
+<li><a href="#org53376e4">Realizações Computacionais e Formais</a></li>
+<li><a href="#org28bf902">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orga622d51" class="outline-2">
-<h2 id="orga622d51">Definição Formal</h2>
-<div class="outline-text-2" id="text-orga622d51">
+<div id="outline-container-orgb70f9c6" class="outline-2">
+<h2 id="orgb70f9c6">Definição Formal</h2>
+<div class="outline-text-2" id="text-orgb70f9c6">
 <p>
 Uma <a href="/estudo/conceitos/relacao.html">Relação</a> homogênea \({\sim} \subseteq A \times A\) sobre um conjunto \(A\) é chamada de <b><b>relação de equivalência</b></b> se satisfaz simultaneamente três axiomas para quaisquer \(a, b, c \in A\):
 </p>
@@ -89,9 +89,9 @@ Uma <a href="/estudo/conceitos/relacao.html">Relação</a> homogênea \({\sim} \
 </ol>
 </div>
 </div>
-<div id="outline-container-org78dc86d" class="outline-2">
-<h2 id="org78dc86d">Classes de Equivalência e Conjunto Quociente (\(A / {\sim}\))</h2>
-<div class="outline-text-2" id="text-org78dc86d">
+<div id="outline-container-org4887c6b" class="outline-2">
+<h2 id="org4887c6b">Classes de Equivalência e Conjunto Quociente (\(A / {\sim}\))</h2>
+<div class="outline-text-2" id="text-org4887c6b">
 <p>
 Dado um elemento \(a \in A\), sua <b><b>classe de equivalência</b></b> \([a]_{\sim}\) é o subconjunto de todos os elementos equivalentes a \(a\):
 \[[a]_{\sim} = \{ x \in A \mid x \sim a \}.\]
@@ -101,13 +101,13 @@ A aplicação sobrejetiva \(\pi : A \to A/{\sim}\) dada por \(\pi(a) = [a]_{\sim
 </p>
 </div>
 </div>
-<div id="outline-container-orga2aae89" class="outline-2">
-<h2 id="orga2aae89">Teoremas Fundamentais</h2>
-<div class="outline-text-2" id="text-orga2aae89">
+<div id="outline-container-orgcccbe31" class="outline-2">
+<h2 id="orgcccbe31">Teoremas Fundamentais</h2>
+<div class="outline-text-2" id="text-orgcccbe31">
 </div>
-<div id="outline-container-orge7354ee" class="outline-3">
-<h3 id="orge7354ee">Teorema 1 (Teorema Fundamental das Relações de Equivalência / Partição)</h3>
-<div class="outline-text-3" id="text-orge7354ee">
+<div id="outline-container-org34d9a65" class="outline-3">
+<h3 id="org34d9a65">Teorema 1 (Teorema Fundamental das Relações de Equivalência / Partição)</h3>
+<div class="outline-text-3" id="text-org34d9a65">
 <p>
 <b>Proposição.</b> Seja \({\sim}\) uma relação de equivalência sobre \(A\). Para quaisquer \(a, b \in A\):
 </p>
@@ -128,18 +128,18 @@ A aplicação sobrejetiva \(\pi : A \to A/{\sim}\) dada por \(\pi(a) = [a]_{\sim
 </ol>
 </div>
 </div>
-<div id="outline-container-org215e575" class="outline-3">
-<h3 id="org215e575">Teorema 2 (Propriedade Universal do Conjunto Quociente)</h3>
-<div class="outline-text-3" id="text-org215e575">
+<div id="outline-container-orgc5304a6" class="outline-3">
+<h3 id="orgc5304a6">Teorema 2 (Propriedade Universal do Conjunto Quociente)</h3>
+<div class="outline-text-3" id="text-orgc5304a6">
 <p>
 <b>Proposição.</b> Seja \(\pi : A \to A/{\sim}\) a projeção canônica. Para toda função \(f : A \to B\) que <b><b>respeita a equivalência</b></b> (isto é, \(a \sim b \implies f(a) = f(b)\)), existe uma <b><b>única</b></b> função bem-definida \(\bar{f} : A/{\sim} \to B\) tal que \(\bar{f} \circ \pi = f\), isto é, \(\bar{f}([a]_{\sim}) = f(a)\).
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-org36f3656" class="outline-2">
-<h2 id="org36f3656">Papel na Álgebra de Lang</h2>
-<div class="outline-text-2" id="text-org36f3656">
+<div id="outline-container-orge1e87c8" class="outline-2">
+<h2 id="orge1e87c8">Papel na Álgebra de Lang</h2>
+<div class="outline-text-2" id="text-orge1e87c8">
 <p>
 Esta construção é a base de todas as estruturas quocientes do Lang:
 </p>
@@ -150,9 +150,9 @@ Esta construção é a base de todas as estruturas quocientes do Lang:
 </ul>
 </div>
 </div>
-<div id="outline-container-org29f36c9" class="outline-2">
-<h2 id="org29f36c9">Realizações Computacionais e Formais</h2>
-<div class="outline-text-2" id="text-org29f36c9">
+<div id="outline-container-org53376e4" class="outline-2">
+<h2 id="org53376e4">Realizações Computacionais e Formais</h2>
+<div class="outline-text-2" id="text-org53376e4">
 <ul class="org-ul">
 <li>Especificação equacional e normalização em Maude: <a href="/estudo/conceitos/relacoes-de-equivalencia-em-maude.html">Relações de Equivalência em Maude</a></li>
 <li>Formalização com <code>Setoid</code> e <code>Quotient</code> em Lean 4: <a href="/estudo/conceitos/relacoes-de-equivalencia-em-lean-4.html">Relações de Equivalência em Lean 4</a></li>
@@ -160,9 +160,9 @@ Esta construção é a base de todas as estruturas quocientes do Lang:
 </ul>
 </div>
 </div>
-<div id="outline-container-org036a560" class="outline-2">
-<h2 id="org036a560">Citada em</h2>
-<div class="outline-text-2" id="text-org036a560">
+<div id="outline-container-org28bf902" class="outline-2">
+<h2 id="org28bf902">Citada em</h2>
+<div class="outline-text-2" id="text-org28bf902">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/particao.html">Partição</a></li>
 <li><a href="/estudo/conceitos/relacao-de-ordem-e-reticulados.html">Relação de Ordem e Reticulados</a></li>
