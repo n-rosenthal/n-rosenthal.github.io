@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-21 Mon 23:45 -->
+<!-- 2026-12-21 Mon 23:47 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Anéis de Polinômios Univariados R[x] e Divisão Euclidiana (Lean 4 + Rust)</title>
@@ -62,27 +62,27 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org2815c34">Visão Geral: Do Anel Booleano aos Polinômios Gerais \(R[x]\) (Lang, Cap. IV)</a></li>
-<li><a href="#org89284b3">Camada Formal em Lean 4 (<code>Polynomials.lean</code>)</a>
+<li><a href="#org3d82726">Visão Geral: Do Anel Booleano aos Polinômios Gerais \(R[x]\) (Lang, Cap. IV)</a></li>
+<li><a href="#org54fe0c2">Camada Formal em Lean 4 (<code>Polynomials.lean</code>)</a>
 <ul>
-<li><a href="#org8c24b20">Hierarquia Algébrica: Do Anel Comutativo ao Corpo (\(K\))</a></li>
-<li><a href="#org0aad8fc">Representação Densa de Polinômios e Operações Básicas</a></li>
-<li><a href="#orgc9e9bca">Teorema da Divisão Euclidiana em \(K[x]\) (Lang, Cap. IV, §1)</a>
+<li><a href="#org89d0106">Hierarquia Algébrica: Do Anel Comutativo ao Corpo (\(K\))</a></li>
+<li><a href="#org4e41351">Representação Densa de Polinômios e Operações Básicas</a></li>
+<li><a href="#orga133c41">Teorema da Divisão Euclidiana em \(K[x]\) (Lang, Cap. IV, §1)</a>
 <ul>
-<li><a href="#org0a03910">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org487aae6">Implementação da Redução Euclidiana e Prova do Passo em Lean 4</a></li>
+<li><a href="#orgcec44f4">Prova Matemática (LaTeX)</a></li>
+<li><a href="#orgc374930">Implementação da Redução Euclidiana e Prova do Passo em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orga7c1244">Motor Computacional em Rust: Corpo Primo \(\mathbb{F}_p\) e Anel \(R[x]\)</a></li>
-<li><a href="#org23fc403">Próximo Passo: Anéis Quocientes \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\) (Lang, Cap. V)</a></li>
+<li><a href="#org207db6c">Motor Computacional em Rust: Corpo Primo \(\mathbb{F}_p\) e Anel \(R[x]\)</a></li>
+<li><a href="#org87c8bbc">Próximo Passo: Anéis Quocientes \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\) (Lang, Cap. V)</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org2815c34" class="outline-2">
-<h2 id="org2815c34">Visão Geral: Do Anel Booleano aos Polinômios Gerais \(R[x]\) (Lang, Cap. IV)</h2>
-<div class="outline-text-2" id="text-org2815c34">
+<div id="outline-container-org3d82726" class="outline-2">
+<h2 id="org3d82726">Visão Geral: Do Anel Booleano aos Polinômios Gerais \(R[x]\) (Lang, Cap. IV)</h2>
+<div class="outline-text-2" id="text-org3d82726">
 <p>
 No estudo anterior, construímos o anel booleano livre \(\mathcal{B}_n \cong \mathbb{F}_2[x_0, \dots, x_{n-1}]/(x_i^2 - x_i)\). Agora abandonamos as relações de idempotência (\(x^2 = x\)) e a restrição de característica \(2\) para estudar o <b><b>anel de polinômios em uma indeterminada \(x\)</b></b> sobre um anel comutativo arbitrário \(R\) (Lang, Capítulo IV, §1–§2):
 </p>
@@ -100,13 +100,13 @@ Quando o anel de coeficientes é um <b><b>corpo</b></b> \(K\) (como \(\mathbb{Q}
 </ol>
 </div>
 </div>
-<div id="outline-container-org89284b3" class="outline-2">
-<h2 id="org89284b3">Camada Formal em Lean 4 (<code>Polynomials.lean</code>)</h2>
-<div class="outline-text-2" id="text-org89284b3">
+<div id="outline-container-org54fe0c2" class="outline-2">
+<h2 id="org54fe0c2">Camada Formal em Lean 4 (<code>Polynomials.lean</code>)</h2>
+<div class="outline-text-2" id="text-org54fe0c2">
 </div>
-<div id="outline-container-org8c24b20" class="outline-3">
-<h3 id="org8c24b20">Hierarquia Algébrica: Do Anel Comutativo ao Corpo (\(K\))</h3>
-<div class="outline-text-3" id="text-org8c24b20">
+<div id="outline-container-org89d0106" class="outline-3">
+<h3 id="org89d0106">Hierarquia Algébrica: Do Anel Comutativo ao Corpo (\(K\))</h3>
+<div class="outline-text-3" id="text-org89d0106">
 <p>
 Para realizar a divisão de polinômios \(f(x) = q(x)g(x) + r(x)\), precisamos inverter o coeficiente líder de \(g(x)\) (Lang, Cap. IV, Teorema 1.1). Portanto, estendemos <code>CommRing</code> (definido em <code>BooleanRingDuality.lean</code>) para <code>Field</code>:
 </p>
@@ -132,9 +132,9 @@ def div {K : Type u} [Field K] (a b : K) : K :=
 </div>
 </div>
 </div>
-<div id="outline-container-org0aad8fc" class="outline-3">
-<h3 id="org0aad8fc">Representação Densa de Polinômios e Operações Básicas</h3>
-<div class="outline-text-3" id="text-org0aad8fc">
+<div id="outline-container-org4e41351" class="outline-3">
+<h3 id="org4e41351">Representação Densa de Polinômios e Operações Básicas</h3>
+<div class="outline-text-3" id="text-org4e41351">
 <p>
 Representamos um polinômio \(p(x) = a_0 + a_1 x + \dots + a_d x^d\) como uma lista de coeficientes `[a₀, a₁, &#x2026;, a<sub>d</sub>]` (do termo constante para o termo de maior grau). Para garantir unicidade de representação, definimos a função de normalização <code>normalize</code> que remove zeros à direita (<b>trailing zeros</b>).
 </p>
@@ -184,13 +184,13 @@ end PolyOps
 </div>
 </div>
 </div>
-<div id="outline-container-orgc9e9bca" class="outline-3">
-<h3 id="orgc9e9bca">Teorema da Divisão Euclidiana em \(K[x]\) (Lang, Cap. IV, §1)</h3>
-<div class="outline-text-3" id="text-orgc9e9bca">
+<div id="outline-container-orga133c41" class="outline-3">
+<h3 id="orga133c41">Teorema da Divisão Euclidiana em \(K[x]\) (Lang, Cap. IV, §1)</h3>
+<div class="outline-text-3" id="text-orga133c41">
 </div>
-<div id="outline-container-org0a03910" class="outline-4">
-<h4 id="org0a03910">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org0a03910">
+<div id="outline-container-orgcec44f4" class="outline-4">
+<h4 id="orgcec44f4">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-orgcec44f4">
 <p>
 <b>Teorema 1.1 (Algoritmo da Divisão em \(K[x]\)).</b> Seja \(K\) um corpo e sejam \(f, g \in K[x]\) com \(g \neq 0\). Existem únicos polinômios \(q, r \in K[x]\) tais que
 \[f = q \cdot g + r \qquad \text{com } r = 0 \text{ ou } \deg(r) < \deg(g).\]
@@ -209,9 +209,9 @@ concluindo a existência com \(q = t + q_1\). \(\blacksquare\)</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org487aae6" class="outline-4">
-<h4 id="org487aae6">Implementação da Redução Euclidiana e Prova do Passo em Lean 4</h4>
-<div class="outline-text-4" id="text-org487aae6">
+<div id="outline-container-orgc374930" class="outline-4">
+<h4 id="orgc374930">Implementação da Redução Euclidiana e Prova do Passo em Lean 4</h4>
+<div class="outline-text-4" id="text-orgc374930">
 <p>
 Abaixo implementamos o passo de redução euclidiana (<code>euclidStep</code>) e provamos formalmente o <b><b>Lema da Anulação do Termo Líder</b></b>, que justifica a terminação e correção do algoritmo:
 </p>
@@ -266,9 +266,9 @@ end StrangeAlgebras.Polynomials
 </div>
 </div>
 </div>
-<div id="outline-container-orga7c1244" class="outline-2">
-<h2 id="orga7c1244">Motor Computacional em Rust: Corpo Primo \(\mathbb{F}_p\) e Anel \(R[x]\)</h2>
-<div class="outline-text-2" id="text-orga7c1244">
+<div id="outline-container-org207db6c" class="outline-2">
+<h2 id="org207db6c">Motor Computacional em Rust: Corpo Primo \(\mathbb{F}_p\) e Anel \(R[x]\)</h2>
+<div class="outline-text-2" id="text-org207db6c">
 <p>
 No Rust, traduzimos a hierarquia `Ring` \(\rightarrow\) `Field` via <b>traits</b> e implementamos:
 </p>
@@ -590,9 +590,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org23fc403" class="outline-2">
-<h2 id="org23fc403">Próximo Passo: Anéis Quocientes \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\) (Lang, Cap. V)</h2>
-<div class="outline-text-2" id="text-org23fc403">
+<div id="outline-container-org87c8bbc" class="outline-2">
+<h2 id="org87c8bbc">Próximo Passo: Anéis Quocientes \(K[x]/(f(x))\) e Corpos Finitos \(\mathbb{F}_{p^n}\) (Lang, Cap. V)</h2>
+<div class="outline-text-2" id="text-org87c8bbc">
 <p>
 Com `div<sub>rem</sub>` e `extended<sub>gcd</sub>` operacionais em \(K[x]\), temos todas as peças para construir <b><b>extensões algébricas simples</b></b> e <b><b>corpos finitos</b></b> \(\mathbb{F}_{p^n} \cong \mathbb{F}_p[x]/(f(x))\) (onde \(f\) é irredutível de grau \(n\)):
 </p>

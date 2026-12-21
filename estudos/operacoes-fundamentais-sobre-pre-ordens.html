@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-21 Mon 23:45 -->
+<!-- 2026-12-21 Mon 23:47 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Operações Fundamentais sobre Pré-ordens em Rust</title>
@@ -62,17 +62,17 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1b5ca5f">Implementação</a>
+<li><a href="#orgd2f9f53">Implementação</a>
 <ul>
-<li><a href="#orgedb2837">Importações</a></li>
-<li><a href="#org243f2d3">Dualidade (\( P^{\text{op}} \))</a></li>
-<li><a href="#org05ef8ea">Conjuntos Inferiores (<i>Downsets</i>) e Superiores (<i>Upsets</i>)</a></li>
-<li><a href="#org5b880cb">Quociente Poset (\( P / {\sim} \))</a></li>
-<li><a href="#org3dbedec">Cotas, Ínfimo (<i>Meet</i>) e Supremo (<i>Join</i>)</a></li>
-<li><a href="#org2b16f07">Instâncias Concretas do Traço <code>Preorder</code></a></li>
-<li><a href="#org0ecec42">Representações</a>
+<li><a href="#org309ef39">Importações</a></li>
+<li><a href="#org9617c4f">Dualidade (\( P^{\text{op}} \))</a></li>
+<li><a href="#orgae88ceb">Conjuntos Inferiores (<i>Downsets</i>) e Superiores (<i>Upsets</i>)</a></li>
+<li><a href="#org540a226">Quociente Poset (\( P / {\sim} \))</a></li>
+<li><a href="#org1a6fd82">Cotas, Ínfimo (<i>Meet</i>) e Supremo (<i>Join</i>)</a></li>
+<li><a href="#org80002ec">Instâncias Concretas do Traço <code>Preorder</code></a></li>
+<li><a href="#org66b2abd">Representações</a>
 <ul>
-<li><a href="#orgb5546bc"><code>Display</code></a></li>
+<li><a href="#org0fa4312"><code>Display</code></a></li>
 </ul>
 </li>
 </ul>
@@ -80,16 +80,16 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-org1b5ca5f" class="outline-2">
-<h2 id="org1b5ca5f">Implementação</h2>
-<div class="outline-text-2" id="text-org1b5ca5f">
+<div id="outline-container-orgd2f9f53" class="outline-2">
+<h2 id="orgd2f9f53">Implementação</h2>
+<div class="outline-text-2" id="text-orgd2f9f53">
 <p>
 Este módulo estende as definições base (<code>Preorder</code>, <code>Relation</code>, <code>PreorderSet</code> e <code>PartialOrderSet</code>) com as construções estruturais fundamentais da teoria da ordem.
 </p>
 </div>
-<div id="outline-container-orgedb2837" class="outline-3">
-<h3 id="orgedb2837">Importações</h3>
-<div class="outline-text-3" id="text-orgedb2837">
+<div id="outline-container-org309ef39" class="outline-3">
+<h3 id="org309ef39">Importações</h3>
+<div class="outline-text-3" id="text-org309ef39">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{BTreeSet, HashSet};
 use std::fmt;
@@ -100,9 +100,9 @@ use crate::{PartialOrderSet, Preorder, PreorderSet, Relation};
 </div>
 </div>
 </div>
-<div id="outline-container-org243f2d3" class="outline-3">
-<h3 id="org243f2d3">Dualidade (\( P^{\text{op}} \))</h3>
-<div class="outline-text-3" id="text-org243f2d3">
+<div id="outline-container-org9617c4f" class="outline-3">
+<h3 id="org9617c4f">Dualidade (\( P^{\text{op}} \))</h3>
+<div class="outline-text-3" id="text-org9617c4f">
 <p>
 Toda pré-ordem \( P = (S, \preceq) \) possui uma <b>pré-ordem dual</b> (ou oposta) \( P^{\text{op}} = (S, \preceq^{\text{op}}) \) sobre o mesmo domínio, definida pela inversão da relação:
 </p>
@@ -147,9 +147,9 @@ impl&lt;T: Eq + Hash + Clone&gt; PreorderSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org05ef8ea" class="outline-3">
-<h3 id="org05ef8ea">Conjuntos Inferiores (<i>Downsets</i>) e Superiores (<i>Upsets</i>)</h3>
-<div class="outline-text-3" id="text-org05ef8ea">
+<div id="outline-container-orgae88ceb" class="outline-3">
+<h3 id="orgae88ceb">Conjuntos Inferiores (<i>Downsets</i>) e Superiores (<i>Upsets</i>)</h3>
+<div class="outline-text-3" id="text-orgae88ceb">
 <p>
 Seja \( (S, \preceq) \) uma pré-ordem e \( X \subseteq S \) um subconjunto qualquer:
 </p>
@@ -213,9 +213,9 @@ Quando \( X = \{x\} \) é unitário, \( \downarrow x \) e \( \uparrow x \) são 
 </div>
 </div>
 </div>
-<div id="outline-container-org5b880cb" class="outline-3">
-<h3 id="org5b880cb">Quociente Poset (\( P / {\sim} \))</h3>
-<div class="outline-text-3" id="text-org5b880cb">
+<div id="outline-container-org540a226" class="outline-3">
+<h3 id="org540a226">Quociente Poset (\( P / {\sim} \))</h3>
+<div class="outline-text-3" id="text-org540a226">
 <p>
 A construção fundamental que conecta pré-ordens a ordens parciais é o <b>quociente pela equivalência induzida</b> (\( x \sim y \iff x \preceq y \land y \preceq x \)).
 </p>
@@ -271,9 +271,9 @@ impl&lt;T: Ord + Hash + Clone&gt; PreorderSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org3dbedec" class="outline-3">
-<h3 id="org3dbedec">Cotas, Ínfimo (<i>Meet</i>) e Supremo (<i>Join</i>)</h3>
-<div class="outline-text-3" id="text-org3dbedec">
+<div id="outline-container-org1a6fd82" class="outline-3">
+<h3 id="org1a6fd82">Cotas, Ínfimo (<i>Meet</i>) e Supremo (<i>Join</i>)</h3>
+<div class="outline-text-3" id="text-org1a6fd82">
 <p>
 Dado um subconjunto \( X \subseteq S \) em uma pré-ordem \( (S, \preceq) \):
 </p>
@@ -329,9 +329,9 @@ Diferentemente de uma ordem parcial — onde o ínfimo e o supremo, quando exist
 </div>
 </div>
 </div>
-<div id="outline-container-org2b16f07" class="outline-3">
-<h3 id="org2b16f07">Instâncias Concretas do Traço <code>Preorder</code></h3>
-<div class="outline-text-3" id="text-org2b16f07">
+<div id="outline-container-org80002ec" class="outline-3">
+<h3 id="org80002ec">Instâncias Concretas do Traço <code>Preorder</code></h3>
+<div class="outline-text-3" id="text-org80002ec">
 <p>
 Dois modelos canônicos ilustram pré-ordens genuínas (nas quais a antissimetria falha, gerando classes de equivalência não triviais):
 </p>
@@ -388,13 +388,13 @@ where
 </div>
 </div>
 </div>
-<div id="outline-container-org0ecec42" class="outline-3">
-<h3 id="org0ecec42">Representações</h3>
-<div class="outline-text-3" id="text-org0ecec42">
+<div id="outline-container-org66b2abd" class="outline-3">
+<h3 id="org66b2abd">Representações</h3>
+<div class="outline-text-3" id="text-org66b2abd">
 </div>
-<div id="outline-container-orgb5546bc" class="outline-4">
-<h4 id="orgb5546bc"><code>Display</code></h4>
-<div class="outline-text-4" id="text-orgb5546bc">
+<div id="outline-container-org0fa4312" class="outline-4">
+<h4 id="org0fa4312"><code>Display</code></h4>
+<div class="outline-text-4" id="text-org0fa4312">
 <div class="org-src-container">
 <pre class="src src-rust">impl&lt;T: fmt::Display&gt; fmt::Display for Dual&lt;T&gt; {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
