@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-21 Mon 23:45 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aho, Compiladores. Exercícios 1.1.</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aho, Compiladores. Exercícios 1.1.">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudos/aho-compiladores-exercicios-1-1.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>4 min de leitura</span><span>criada em 2026-12-21</span><span>atualizada em 2026-12-21</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Aho, Compiladores. Exercícios 1.1.</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgef43305">Exercícios \( \S \quad 1.1. \)</a>
+<ul>
+<li><a href="#orgd71e60e">\( 1.1.1 \) Qual é a diferença entre um compilador e um interpretador?</a></li>
+<li><a href="#orga75d43a">\( 1.1.2 \) Quais são as vantagens de (a) um compilador sobre um interpretador e (b) um interpretador sobre um compilador?</a></li>
+<li><a href="#orgee27d57">\( 1.1.3 \) Quais vantagens há em um sistema de processamento de linguagens no qual o compilador produz linguagem de montagem, em vez de linguagem de máquina?</a></li>
+<li><a href="#org1ad8afb">\( 1.1.4 \) Quais vantagens há em usar C como linguagem-alvo para um compilador?</a></li>
+<li><a href="#orgf1cfb1f">\( 1.1.5 \) Descreva algumas das tarefas que um montador precisa realizar.</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgef43305" class="outline-2">
+<h2 id="orgef43305">Exercícios \( \S \quad 1.1. \)</h2>
+<div class="outline-text-2" id="text-orgef43305">
+</div>
+<div id="outline-container-orgd71e60e" class="outline-3">
+<h3 id="orgd71e60e">\( 1.1.1 \) Qual é a diferença entre um compilador e um interpretador?</h3>
+<div class="outline-text-3" id="text-orgd71e60e">
+<p>
+Um compilador traduz o programa-fonte inteiro para uma linguagem-alvo antes da execução, produzindo normalmente um programa-objeto ou executável. A execução ocorre depois, sobre o código gerado.
+</p>
+
+<p>
+Um interpretador analisa e executa o programa-fonte diretamente, geralmente instrução por instrução ou construção por construção, sem produzir previamente um executável separado. Assim, o interpretador participa da execução e pode interromper o programa ao encontrar um erro em tempo de execução.
+</p>
+
+<p>
+Em resumo:
+</p>
+<ul class="org-ul">
+<li>Compilador: tradução antecipada, execução posterior do código-alvo.</li>
+<li>Interpretador: tradução/análise e execução entrelaçadas, sem código-alvo persistente obrigatório.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orga75d43a" class="outline-3">
+<h3 id="orga75d43a">\( 1.1.2 \) Quais são as vantagens de (a) um compilador sobre um interpretador e (b) um interpretador sobre um compilador?</h3>
+<div class="outline-text-3" id="text-orga75d43a">
+<ul class="org-ul">
+<li>Vantagens do compilador sobre o interpretador:
+<ul class="org-ul">
+<li>O código-alvo costuma executar mais rapidamente, pois a tradução é feita uma vez e pode ser otimizada.</li>
+<li>Não é necessário ter o interpretador disponível em tempo de execução.</li>
+<li>Erros de sintaxe e muitos erros estáticos podem ser detectados antes da execução.</li>
+<li>Permite otimizações globais e geração de código eficiente.</li>
+<li>O executável pode ser distribuído sem o código-fonte.</li>
+</ul></li>
+
+<li>Vantagens do interpretador sobre o compilador:
+<ul class="org-ul">
+<li>Facilita o desenvolvimento interativo e a execução parcial de programas.</li>
+<li>Maior portabilidade em alguns casos: basta haver um interpretador na plataforma.</li>
+<li>É mais simples executar programas dinamicamente, com tipos e estruturas que mudam em tempo de execução.</li>
+<li>A localização de erros em tempo de execução pode ser mais direta, pois o interpretador acompanha a execução.</li>
+<li>Dispensa uma etapa explícita de compilação antes de testar o programa.</li>
+</ul></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgee27d57" class="outline-3">
+<h3 id="orgee27d57">\( 1.1.3 \) Quais vantagens há em um sistema de processamento de linguagens no qual o compilador produz linguagem de montagem, em vez de linguagem de máquina?</h3>
+<div class="outline-text-3" id="text-orgee27d57">
+<p>
+Produzir linguagem de montagem em vez de código de máquina traz vantagens como:
+</p>
+<ul class="org-ul">
+<li>O código intermediário é simbólico e legível, o que facilita inspeção e depuração.</li>
+<li>O montador pode resolver rótulos, símbolos, endereçamento e relocação.</li>
+<li>Separa a geração de código da codificação binária específica da máquina.</li>
+<li>Facilita a manutenção e o teste do compilador, pois a saída pode ser examinada antes de ser montada.</li>
+<li>Permite usar recursos do montador, como macros, diretivas e geração de arquivos-objeto relocáveis.</li>
+<li>Torna mais simples adaptar o gerador de código a diferentes montadores ou convenções de montagem.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org1ad8afb" class="outline-3">
+<h3 id="org1ad8afb">\( 1.1.4 \) Quais vantagens há em usar C como linguagem-alvo para um compilador?</h3>
+<div class="outline-text-3" id="text-org1ad8afb">
+<p>
+Usar C como linguagem-alvo pode ser vantajoso porque:
+</p>
+<ul class="org-ul">
+<li>C é amplamente portável e há compiladores C maduros para muitas plataformas.</li>
+<li>O compilador pode reutilizar o backend, o montador e as otimizações do compilador C.</li>
+<li>Evita-se escrever um gerador completo de código de máquina para cada arquitetura.</li>
+<li>O código gerado em C pode ser compilado e executado em muitos sistemas.</li>
+<li>C permite expressar construções de baixo nível com eficiência, sem exigir geração direta de assembly.</li>
+<li>Facilita interoperabilidade com bibliotecas e código C existentes.</li>
+<li>O código C gerado é relativamente legível, o que auxilia depuração e inspeção.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgf1cfb1f" class="outline-3">
+<h3 id="orgf1cfb1f">\( 1.1.5 \) Descreva algumas das tarefas que um montador precisa realizar.</h3>
+<div class="outline-text-3" id="text-orgf1cfb1f">
+<p>
+Um montador (<b>assembler</b>) precisa, entre outras tarefas:
+</p>
+<ul class="org-ul">
+<li>Traduzir mnemônicos de instruções para opcodes e formatos de instrução da máquina.</li>
+<li>Interpretar modos de endereçamento e codificar operandos.</li>
+<li>Atribuir endereços a rótulos e símbolos.</li>
+<li>Resolver referências simbólicas e gerar informações de relocação quando necessário.</li>
+<li>Processar diretivas do montador, como alocação de dados, definição de constantes e controle de seções.</li>
+<li>Expandir macros, quando o montador oferece suporte a macros.</li>
+<li>Gerar um arquivo-objeto relocável, frequentemente com tabela de símbolos e informações de relocação.</li>
+<li>Produzir listagens de montagem para depuração e documentação.</li>
+<li>Organizar o código e os dados em seções apropriadas para o ligador.</li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="study/exercises"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

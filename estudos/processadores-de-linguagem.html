@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-21 Mon 23:45 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Processadores de Linguagem</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Processadores de Linguagem">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudos/processadores-de-linguagem.html">
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>5 min de leitura</span><span>criada em 2026-12-21</span><span>atualizada em 2026-12-21</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Processadores de Linguagem</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org08e6788">Java</a></li>
+<li><a href="#org10ab716">Estrutura de um Compilador</a>
+<ul>
+<li><a href="#orgbe372d9">Análise</a></li>
+<li><a href="#org482e82b">Síntese</a></li>
+<li><a href="#org701ea6c">Otimização Independente de Máquina</a></li>
+</ul>
+</li>
+<li><a href="#orge3f2610">Fases da Compilação</a>
+<ul>
+<li><a href="#org499868c">Análise Léxica</a></li>
+</ul>
+</li>
+<li><a href="#orgad15cba">Referências</a></li>
+</ul>
+</div>
+</nav>
+<p>
+Um <b>compilador</b> é um programa capaz de ler um programa em uma <i>linguagem fonte</i> e <b>traduzí-lo</b> para uma <b>linguagem-alvo</b>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 2</cite>
+</p>
+
+<p>
+Um <b>interpretador</b> <b>não</b> traduz um programa em linguagem fonte para um programa-alvo; ao invés disso, um interpretador <b>executa as operações indicadas no programa-fonte</b> sobre entradas fornecidas pelo usuário e fornece os resultados tais quais seriam se o programa fosse um programa em linguagem de máquina e executável. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 25.2</cite>
+</p>
+
+<ol class="org-ol">
+<li>se o <b>programa-alvo</b> é um programa de <b>linguagem de máquina</b> <i>executável</i>, então o programa pode ser <b>chamado</b> pelo usuário e ser utilizado para <i>processamento de entradas em saídas</i>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 25</cite></li>
+<li>o <i>programa-alvo em linguagem de máquina</i> produzido por um compilador é normalmente <b>muito mais rápido</b> do que um interpretador mapeando entradas em saídas. Entretando, normalmente um interpretador é capaz de fornecer melhores <b>diagnósticos de erro</b> porque executa o programa linha-a-linha, <i>statement by statement</i>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 25.3</cite></li>
+<li><b>Java</b>. Os processadores da linguagem Java combinam tanto compilação quanto interpretação. Um programa-fonte Java é <b>compilado para uma forma intermediária</b> <i>bytecodes</i>. Os <i>bytecodes</i> são <b>interpretados por uma máquina virtual</b>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 25.4</cite>
+<ul class="org-ul">
+<li><b>interoperabilidade</b>: os <i>bytecodes</i> compilados em uma máquina podem ser executados normalmente em outra máquina (pois sua <i>execução real</i> ocorre na máquina virtual Java, e não "no computador")</li>
+<li><b>just-in-time compilers</b>: "<i>In order to achieve faster processing of inputs to outputs, some Java compilers, called just-in-time compilers, translate the bytecodes into machine language immediately before they run the intermediate program to process the input.</i>" Este é um exemplo de um <b>compilador híbrido</b>.</li>
+</ul></li>
+
+<li><b>Além de um compilador</b>, <b>podem</b> ser necessários <b>diversos outros programas</b> para <b>criar um programa-alvo executável</b>:
+<ol class="org-ol">
+<li>[ programa-fonte &rarr; programa-fonte <i>modificado</i> ] um programa-fonte pode ser dividido em diversos módulos e em diversos arquivos: a tarefa de <b>coletar</b> diversos arquivos é, geralmente, delegada a um <b>preprocessor</b>. Além da <i>junção</i> dos arquivos, o <i>preprocessor</i> também é responsável pela <b>expansão de macros</b>.</li>
+<li>[ programa-fonte <i>modificado</i> &rarr; programa-alvo em ling. montagem ] o programa-fonte modificado é então passado ao compilador, que é capaz de produzir um programa em linguagem de montagem.</li>
+<li>[ programa-alvo ling. montagem &rarr; programa-alvo ling. máquina realocável ] então o programa em linguagem de montagem é passador para um montador ou <i>assembler</i>, que produzirá código em linguagem de máquina e relocável sobre a memória.</li>
+<li>o <i>linker</i> resolve problemas de memória externa (e.g. referências de um arquivo para outro na memória); e</li>
+<li>o <i>loader</i> coloca todos os <b>arquivos objeto</b> do executável na memória primária para execução.</li>
+</ol></li>
+</ol>
+
+
+<figure id="org9718f46">
+<img src="fig 1.5 a-language-processing-system.png" alt="fig 1.5 a-language-processing-system.png">
+
+</figure>
+<div id="outline-container-org08e6788" class="outline-2">
+<h2 id="org08e6788">Java</h2>
+<div class="outline-text-2" id="text-org08e6788">
+<div class="citacao" id="orgc8b5f45">
+<blockquote>
+<p>
+<b>Example 1.1</b>: Java language processors combine compilation and interpretation, as shown in Fig. 1.4. A Java source program may first be compiled into an intermediate form called bytecodes. The bytecodes are then interpreted by a virtual machine. A benefit of this arrangement is that bytecodes compiled on one machine can be interpreted on another machine, perhaps across a network.
+In order to achieve faster processing of inputs to outputs, some Java compilers, called just-in-time compilers, translate the bytecodes into machine language immediately before they run the intermediate program to process the input.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org10ab716" class="outline-2">
+<h2 id="org10ab716">Estrutura de um Compilador</h2>
+<div class="outline-text-2" id="text-org10ab716">
+<p>
+Um compilador pode ser dividido em duas etapas: <b>análise</b> e <b>síntese</b>. Chamamos aos elementos da etapa de <i>análise</i> de <b>front-end</b> do compilador; e <b>back-end</b>, à <i>síntese</i> do compilador.
+</p>
+
+<p>
+<b>A compilação é um processo realizado em <i>etapas</i>. Cada etapa é responsável pela <i>transformação</i> de <i>uma representação</i> do programa-fonte <i>em outra</i> forma de representação.</b> <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 27.4</cite>
+</p>
+
+
+<figure id="org5cd9f4e">
+<img src="fig 1.6 phases-of-a-compiler.png" alt="fig 1.6 phases-of-a-compiler.png">
+
+</figure>
+
+<p>
+Na prática, algumas etapas são agrupadas e algumas <i>representações intermediárias</i> entre determinadas etapas não precisam ser construídas. Não é necessário, então, que a saída de uma etapa esteja em uma forma de representação (e.g. linguagem) distinta da de entrada. 
+</p>
+</div>
+<div id="outline-container-orgbe372d9" class="outline-3">
+<h3 id="orgbe372d9">Análise</h3>
+<div class="outline-text-3" id="text-orgbe372d9">
+<div class="citacao" id="org9c1d3e0">
+<blockquote>
+<p>
+The analysis part breaks up the source program into constituent pieces and imposes a grammatical structure on them. It then uses this structure to create an intermediate representation of the source program. If the analysis part detects that the source program is either syntactically ill formed or semantically unsound, then it must provide informative messages, so the user can take corrective action. The analysis part also collects information about the source program and stores it in a data structure called a symbol table, which is passed along with the intermediate representation to the synthesis part.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org482e82b" class="outline-3">
+<h3 id="org482e82b">Síntese</h3>
+<div class="outline-text-3" id="text-org482e82b">
+<div class="citacao" id="orgb1fc5ca">
+<blockquote>
+<p>
+The synthesis part constructs the desired target program from the intermediate representation and the information in the symbol table. The analysis part is often called the front end of the compiler; the synthesis part is the back end.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org701ea6c" class="outline-3">
+<h3 id="org701ea6c">Otimização Independente de Máquina</h3>
+<div class="outline-text-3" id="text-org701ea6c">
+<p>
+Alguns compiladores possuem uma <i>fase</i> entre o <i>front-</i> e o <i>back-end</i>. Esta é uma <b>etapa de otimização</b> através da qual são realizadas <b>transformações</b> sobre a <b>representaçõo intermediária</b> <code>[do programa-fonte]</code> para que as fases seguintes possam produzir um <b>programa-alvo melhor</b> (do que seria produzido sem as otimizações). <b>É uma fase otimizatória, portanto, é opcional.</b>
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orge3f2610" class="outline-2">
+<h2 id="orge3f2610">Fases da Compilação</h2>
+<div class="outline-text-2" id="text-orge3f2610">
+</div>
+<div id="outline-container-org499868c" class="outline-3">
+<h3 id="org499868c">Análise Léxica</h3>
+</div>
+</div>
+<div id="outline-container-orgad15cba" class="outline-2">
+<h2 id="orgad15cba">Referências</h2>
+<div class="outline-text-2" id="text-orgad15cba">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

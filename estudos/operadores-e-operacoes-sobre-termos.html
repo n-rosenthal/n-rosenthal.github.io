@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-21 Mon 23:45 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Operadores e operações sobre termos</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operadores e operações sobre termos">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudos/operadores-e-operacoes-sobre-termos.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>1 min de leitura</span><span>criada em 2026-12-19</span><span>atualizada em 2026-12-21</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Operadores e operações sobre termos</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org1239673"><i>Fragmentos de Especificações</i></a>
+<ul>
+<li><a href="#orga3ba9db">Fragmentos que implementam <code>Boolean</code></a>
+<ul>
+<li><a href="#org939b151">Termos</a></li>
+<li><a href="#orgac0ca96">Regras</a></li>
+<li><a href="#org7b6dce8">Semântica Estrutural</a></li>
+<li><a href="#org4a81885">Semântica Natural</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#orgb6e9563">Especificações</a>
+<ul>
+<li><a href="#orgf26e59b"><code>Booleans</code></a></li>
+</ul>
+</li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org1239673" class="outline-2">
+<h2 id="org1239673"><i>Fragmentos de Especificações</i></h2>
+<div class="outline-text-2" id="text-org1239673">
+<p>
+Uma vez que diversas linguagens em uma mesma <code>família de linguagens/note</code> implementam elementos análogos entre si, podemos implementar <i>fragmentos</i> que podem ser compostos e são utilizados na implementação de especificações para linguagens inteiras.
+</p>
+</div>
+<div id="outline-container-orga3ba9db" class="outline-3">
+<h3 id="orga3ba9db">Fragmentos que implementam <code>Boolean</code></h3>
+<div class="outline-text-3" id="text-orga3ba9db">
+<p>
+<code>Boolean</code> é [também] o nome do fragmento que implementa <code>/algebra booleana/</code> ou a <code>/categoria 2?/</code> . . .
+</p>
+</div>
+<div id="outline-container-org939b151" class="outline-4">
+<h4 id="org939b151">Termos</h4>
+<div class="outline-text-4" id="text-org939b151">
+<p>
+Toda linguagem que implementa <code>Boolean</code> deve considerar seus termos:
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust">///! Termos de Boolean 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Boolean&lt;T&gt; {
+    // boolean True
+    True,
+
+    // boolean False
+    False,
+
+    // if t_1 then t_2 else t_3
+    If(Box&lt;T&gt;, Box&lt;T&gt;, Box&lt;T&gt;),
+}
+</pre>
+</div>
+
+<p>
+Para que uma linguagem implemente <code>Boolean</code>, . . .
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust">/// O termo da linguagem contém `Bools`.
+pub trait ProtectsBoolean: FamilyTerm {
+    // ??
+    fn from_bools(node: Boolean&lt;Self&gt;) -&gt; Self;
+
+    // ??
+    fn as_bools(&amp;self) -&gt; Option&lt;&amp;Boolean&lt;Self&gt;&gt;;
+}
+</pre>
+</div>
+</div>
+</div>
+<div id="outline-container-orgac0ca96" class="outline-4">
+<h4 id="orgac0ca96">Regras</h4>
+<div class="outline-text-4" id="text-orgac0ca96">
+</div>
+<ul class="org-ul">
+<li><a id="org7851cd2"></a>Regras de Redução e de Avaliação<br>
+<div class="outline-text-5" id="text-org7851cd2">
+<div class="org-src-container">
+<pre class="src src-rust">crate::rules! {
+    pub enum BoolStepRule {
+        IfTrue =&gt; "E-IfTrue" {
+            [] =&gt; r"\mathsf{if}\ \mathsf{true}\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3 \to t_2"
+        },
+        IfFalse =&gt; "E-IfFalse" {
+            [] =&gt; r"\mathsf{if}\ \mathsf{false}\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3 \to t_3"
+        },
+        If =&gt; "E-If" {
+            [r"t_1 \to t_1'"]
+                =&gt; r"\mathsf{if}\ t_1\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3 \to \mathsf{if}\ t_1'\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3"
+        },
+    }
+}
+
+crate::rules! {
+    pub enum BoolEvalRule {
+        IfTrue =&gt; "B-IfTrue" {
+            [r"t_1 \Downarrow \mathsf{true}", r"t_2 \Downarrow v_2"]
+                =&gt; r"\mathsf{if}\ t_1\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3 \Downarrow v_2"
+        },
+        IfFalse =&gt; "B-IfFalse" {
+            [r"t_1 \Downarrow \mathsf{false}", r"t_3 \Downarrow v_3"]
+                =&gt; r"\mathsf{if}\ t_1\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3 \Downarrow v_3"
+        },
+    }
+}
+</pre>
+</div>
+</div>
+</li>
+<li><a id="orgd1ee633"></a>Regras de Tipagem<br>
+<div class="outline-text-5" id="text-orgd1ee633">
+<div class="org-src-container">
+<pre class="src src-rust">crate::rules! {
+    pub enum BoolTypingRule {
+        True =&gt; "T-True" { [] =&gt; r"\vdash \mathsf{true} : \mathsf{Bool}" },
+        False =&gt; "T-False" { [] =&gt; r"\vdash \mathsf{false} : \mathsf{Bool}" },
+        If =&gt; "T-If" {
+            [r"\vdash t_1 : \mathsf{Bool}", r"\vdash t_2 : T", r"\vdash t_3 : T"]
+                =&gt; r"\vdash \mathsf{if}\ t_1\ \mathsf{then}\ t_2\ \mathsf{else}\ t_3 : T"
+        },
+    }
+}
+</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div id="outline-container-org7b6dce8" class="outline-4">
+<h4 id="org7b6dce8">Semântica Estrutural</h4>
+<div class="outline-text-4" id="text-org7b6dce8">
+</div>
+<ul class="org-ul">
+<li><a id="org9e9cd73"></a>Redução de um termo em <code>Boolean</code><br>
+<div class="outline-text-5" id="text-org9e9cd73">
+<p>
+Semântica de avaliação <i>small-step</i>; redução de um termo em <code>Boolean</code>.
+</p>
+
+<div class="org-src-container">
+<pre class="src src-rust">/// Um passo de `node`. `sub` reduz um subtermo e diz onde; devolve a regra, o
+/// termo seguinte e o caminho do redex.
+pub fn step_Boolean&lt;T: ProtectsBoolean&gt;(
+    // o termo atual deve ser um ~Boolean~
+    node: &amp;Boolean&lt;T&gt;,
+
+    // "reduz um subtermo e diz onde"?
+    sub: &amp;mut dyn FnMut(&amp;T) -&gt; Option&lt;(T, Path)&gt;,
+) -&gt; Option&lt;
+        // regra de avaliação em ~Boolean~
+        (BoolStepRule,
+
+         // termo seguinte?
+         T,
+
+         // camihno de redex
+         Path)
+        &gt;{
+
+    // Em ~Boolean~, só temos três termos distintos: true, false e if(t, t, t).
+    // true e false são valores, formas finais, não podem ser reduzidas
+    // à outro termo.
+    // portanto não devemos reduzir nem false, nem true. somente ~if~ tem
+    // passo de redução.
+
+    // considere o primeiro nó de avaliação o parâmetro ~node~.
+    // se ~node~ for um ~if~, prossiga; senão, retorne vazio (option -&gt; none)
+    let Bools::If(condition, then_branch, else_branch) = node else { return None };
+
+    // obtenha do ~if~ a sua condição (t_1)
+    match condition.as_bools() {
+        // t_1 = true? retorne a 3-upla (regra IfTrue, ptr "then", redex)
+        Some(Boolean::True)  =&gt; Some((BoolStepRule::IfTrue, (**then_branch).clone(), vec![])),
+        // t_1 = false? retorne a 3-upla (regra IfFalse, ptr "else", redex)
+        Some(Boolean::False) =&gt; Some((BoolStepRule::IfFalse, (**else_branch).clone(), vec![])),
+
+        // t_1 \= false and t_1 \= true? =&gt; t_1 = if
+        _ =&gt; {
+            // ?
+
+            let (inner, mut path) = sub(condition)?;
+            path.insert(0, 0);
+            let next = T::from_bools(Boolean::If(Box::new(inner), then_branch.clone(), else_branch.clone()));
+            Some((BoolStepRule::If, next, path))
+        }
+    }
+}
+</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+<div id="outline-container-org4a81885" class="outline-4">
+<h4 id="org4a81885">Semântica Natural</h4>
+<div class="outline-text-4" id="text-org4a81885">
+</div>
+<ul class="org-ul">
+<li><a id="orgc512e22"></a>Avaliação de um termo em <code>Boolean</code><br>
+<div class="outline-text-5" id="text-orgc512e22">
+<div class="org-src-container">
+<pre class="src src-rust">pub fn eval_bools&lt;T, R, E&gt;(
+    term: &amp;T,
+    node: &amp;Bools&lt;T&gt;,
+    sub: &amp;mut dyn FnMut(&amp;T) -&gt; Result&lt;Derivation&lt;Eval&lt;T, T&gt;, R&gt;, E&gt;,
+) -&gt; Result&lt;Derivation&lt;Eval&lt;T, T&gt;, R&gt;, E&gt;
+where
+    T: HasBools,
+    R: Rule + From&lt;BoolEvalRule&gt; + From&lt;ValueRule&gt;,
+    E: From&lt;EvalError&lt;T&gt;&gt;,
+{
+    match node {
+        Bools::True | Bools::False =&gt; Ok(Derivation::axiom(
+            Eval { term: term.clone(), value: term.clone() },
+            ValueRule::Value.into(),
+        )),
+        Bools::If(condition, then_branch, else_branch) =&gt; {
+            let condition = sub(condition)?;
+            let (rule, branch) = match condition.conclusion.value.as_bools() {
+                Some(Bools::True) =&gt; (BoolEvalRule::IfTrue, then_branch),
+                Some(Bools::False) =&gt; (BoolEvalRule::IfFalse, else_branch),
+                _ =&gt; {
+                    let found = condition.conclusion.value.clone();
+                    return Err(EvalError::InvalidCondition { found }.into());
+                }
+            };
+            let branch = sub(branch)?;
+            let value = branch.conclusion.value.clone();
+            Ok(Derivation::node(
+                Eval { term: term.clone(), value },
+                rule.into(),
+                vec![condition, branch],
+            ))
+        }
+    }
+}
+</pre>
+</div>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb6e9563" class="outline-2">
+<h2 id="orgb6e9563">Especificações</h2>
+<div class="outline-text-2" id="text-orgb6e9563">
+</div>
+<div id="outline-container-orgf26e59b" class="outline-3">
+<h3 id="orgf26e59b"><code>Booleans</code></h3>
+<div class="outline-text-3" id="text-orgf26e59b">
+<p>
+A <i>especificação</i> <code>Booleans</code> <i>produz</i> o fragmento de especificação <code>Boolean</code> sobre uma linguagem \( L \).
+</p>
+
+<div class="org-src-container">
+<pre class="src src-spec">fragment Booleans over Term is
+  extends Type;
+
+  // ── 1. vocabulary (feeds the scanner) ──────────────────────────
+  keyword  true false if then else Bool;
+
+  // ── 2. syntax: abstract and concrete in one declaration ────────
+  var t, t1, t2, t3 : Term;
+  var v             : Term [value];
+  var T, T2, T3     : Type;
+
+  syntax Term {
+    True            ::= "true"                              [value];
+    False           ::= "false"                             [value];
+    If(t1, t2, t3)  ::= "if" t1 "then" t2 "else" t3         [prefix, level 0, right-open];
+  }
+
+  syntax Type {
+    Bool            ::= "Bool";
+  }
+
+  // ── 3. judgments: name, shape, rendering ───────────────────────
+  judgment step   : t -&gt; t'              render "{t} \to {t'}";
+  judgment eval   : t =&gt; v               render "{t} \Downarrow {v}";
+  judgment typing : G |- t : T           render "{G} \vdash {t} : {T}";
+
+  // ── 4. rules (the single source of truth) ──────────────────────
+  rule E-IfTrue  :                       infer if true  then t2 else t3 -&gt; t2;
+  rule E-IfFalse :                       infer if false then t2 else t3 -&gt; t3;
+  rule E-If      : from t1 -&gt; t1'        infer if t1 then t2 else t3 -&gt; if t1' then t2 else t3;
+
+  rule B-IfTrue  : from t1 =&gt; true,  t2 =&gt; v2   infer if t1 then t2 else t3 =&gt; v2;
+  rule B-IfFalse : from t1 =&gt; false, t3 =&gt; v3   infer if t1 then t2 else t3 =&gt; v3;
+  // B-Value (v =&gt; v) is inherited from the backbone: it is shared by every fragment.
+
+  rule T-True    :                       infer G |- true  : Bool;
+  rule T-False   :                       infer G |- false : Bool;
+  rule T-If      : from G |- t1 : Bool, G |- t2 : T2, G |- t3 : T3
+                   where T = join(T2, T3)
+                   infer G |- if t1 then t2 else t3 : T;
+
+  // ── 5. override points ─────────────────────────────────────────
+  hook join(T2 : Type, T3 : Type) : Optional[Type] = if T2 == T3 then Some(T2) else None;
+  // Subtyping overrides `join`. Nothing else in the fragment changes.
+
+  // ── 6. tests and laws ──────────────────────────────────────────
+  example "if true then false else true"  step =&gt; "false";
+  example "if true then false else true"  eval =&gt; "false";
+  example "if true then false else true"  typing : "Bool";
+  example "if true then false"            parse-error;
+  law roundtrip;                         // parse(print(t)) == t, for every term
+  // progress and preservation come from the backbone's generic laws.
+end
+</pre>
+</div>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="formal-semantics"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="formal-specification"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="programming-languages"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>
