@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 01:25 -->
+<!-- 2026-12-22 Tue 13:28 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Produtos Tensoriais, Propriedade Universal Bilinear e Álgebra Exterior (Lean 4 + Rust)</title>
@@ -62,26 +62,26 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org3f84c20">Visão Geral: De Aplicações Bilineares à Álgebra Exterior (Lang, Cap. XVI e XIX)</a></li>
-<li><a href="#orgcb2b0d1">Camada Formal em Lean 4 (<code>TensorAlgebra.lean</code>)</a>
+<li><a href="#org6958666">Visão Geral: De Aplicações Bilineares à Álgebra Exterior (Lang, Cap. XVI e XIX)</a></li>
+<li><a href="#org43c20d5">Camada Formal em Lean 4 (<code>TensorAlgebra.lean</code>)</a>
 <ul>
-<li><a href="#orgca6e13b">Aplicações $R$-Bilineares e Composição com Aplicações Lineares</a></li>
-<li><a href="#org9c486f1">Propriedade Universal do Produto Tensorial e Teorema da Unicidade</a>
+<li><a href="#org035343b">Aplicações $R$-Bilineares e Composição com Aplicações Lineares</a></li>
+<li><a href="#org42b106a">Propriedade Universal do Produto Tensorial e Teorema da Unicidade</a>
 <ul>
-<li><a href="#org7a8075e">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org522906e">Implementação e Prova Formal em Lean 4</a></li>
+<li><a href="#org2c18c49">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org98056e9">Implementação e Prova Formal em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org613adae">Motor Computacional em Rust: Produto de Kronecker e Álgebra Exterior \(\bigwedge(V)\)</a></li>
-<li><a href="#orga5286bb">Próximo Passo: Álgebra Homológica — Complexos de Cadeias e Homologia (Lang, Cap. XX)</a></li>
+<li><a href="#org2ca6be0">Motor Computacional em Rust: Produto de Kronecker e Álgebra Exterior \(\bigwedge(V)\)</a></li>
+<li><a href="#orgb95f3fa">Próximo Passo: Álgebra Homológica — Complexos de Cadeias e Homologia (Lang, Cap. XX)</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org3f84c20" class="outline-2">
-<h2 id="org3f84c20">Visão Geral: De Aplicações Bilineares à Álgebra Exterior (Lang, Cap. XVI e XIX)</h2>
-<div class="outline-text-2" id="text-org3f84c20">
+<div id="outline-container-org6958666" class="outline-2">
+<h2 id="org6958666">Visão Geral: De Aplicações Bilineares à Álgebra Exterior (Lang, Cap. XVI e XIX)</h2>
+<div class="outline-text-2" id="text-org6958666">
 <p>
 Nos estudos anteriores, formalizamos $R$-módulos, aplicações $R$-lineares \(\text{Hom}_R(M, N)\) e a Forma Normal de Smith sobre PIDs. Agora avançamos para o <b><b>Capítulo XVI do Lang (Produtos Tensoriais)</b></b> e o <b><b>Capítulo XIX (Produtos Alternados e Álgebra Exterior)</b></b>.
 </p>
@@ -104,13 +104,13 @@ Neste documento:
 </ol>
 </div>
 </div>
-<div id="outline-container-orgcb2b0d1" class="outline-2">
-<h2 id="orgcb2b0d1">Camada Formal em Lean 4 (<code>TensorAlgebra.lean</code>)</h2>
-<div class="outline-text-2" id="text-orgcb2b0d1">
+<div id="outline-container-org43c20d5" class="outline-2">
+<h2 id="org43c20d5">Camada Formal em Lean 4 (<code>TensorAlgebra.lean</code>)</h2>
+<div class="outline-text-2" id="text-org43c20d5">
 </div>
-<div id="outline-container-orgca6e13b" class="outline-3">
-<h3 id="orgca6e13b">Aplicações $R$-Bilineares e Composição com Aplicações Lineares</h3>
-<div class="outline-text-3" id="text-orgca6e13b">
+<div id="outline-container-org035343b" class="outline-3">
+<h3 id="org035343b">Aplicações $R$-Bilineares e Composição com Aplicações Lineares</h3>
+<div class="outline-text-3" id="text-org035343b">
 <p>
 Reutilizamos `CommRing`, `AddCommGroup`, `Module` e `LinearMap` de `Modules.lean` para definir aplicações bilineares entre $R$-módulos (Lang, Cap. XVI, §1).
 </p>
@@ -158,13 +158,13 @@ def compLinearBilinear {R M N T P : Type _}
 </div>
 </div>
 </div>
-<div id="outline-container-org9c486f1" class="outline-3">
-<h3 id="org9c486f1">Propriedade Universal do Produto Tensorial e Teorema da Unicidade</h3>
-<div class="outline-text-3" id="text-org9c486f1">
+<div id="outline-container-org42b106a" class="outline-3">
+<h3 id="org42b106a">Propriedade Universal do Produto Tensorial e Teorema da Unicidade</h3>
+<div class="outline-text-3" id="text-org42b106a">
 </div>
-<div id="outline-container-org7a8075e" class="outline-4">
-<h4 id="org7a8075e">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org7a8075e">
+<div id="outline-container-org2c18c49" class="outline-4">
+<h4 id="org2c18c49">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org2c18c49">
 <p>
 <b>Teorema 1.1 (Unicidade Universal do Produto Tensorial — Lang, Cap. XVI, §1).</b> Sejam \((T_1, \tau_1)\) e \((T_2, \tau_2)\) dois $R$-módulos equipados com aplicações $R$-bilineares \(\tau_i : M \times N \to T_i\) que satisfazem a propriedade universal do produto tensorial. Então existe um <b><b>único</b></b> isomorfismo $R$-linear \(\Phi : T_1 \xrightarrow{\sim} T_2\) tal que \(\Phi(\tau_1(x, y)) = \tau_2(x, y)\) para todo \((x, y) \in M \times N\).
 </p>
@@ -180,9 +180,9 @@ def compLinearBilinear {R M N T P : Type _}
 </ol>
 </div>
 </div>
-<div id="outline-container-org522906e" class="outline-4">
-<h4 id="org522906e">Implementação e Prova Formal em Lean 4</h4>
-<div class="outline-text-4" id="text-org522906e">
+<div id="outline-container-org98056e9" class="outline-4">
+<h4 id="org98056e9">Implementação e Prova Formal em Lean 4</h4>
+<div class="outline-text-4" id="text-org98056e9">
 <p>
 No Lean 4, encapsulamos a propriedade universal como uma estrutura dependente `TensorProductUP` (que exige existência e unicidade da fatoração `lift`) e provamos formalmente que quaisquer duas realizações \((T_1, \tau_1)\) e \((T_2, \tau_2)\) são mutuamente inversas:
 </p>
@@ -254,9 +254,9 @@ end StrangeAlgebras.Multilinear
 </div>
 </div>
 </div>
-<div id="outline-container-org613adae" class="outline-2">
-<h2 id="org613adae">Motor Computacional em Rust: Produto de Kronecker e Álgebra Exterior \(\bigwedge(V)\)</h2>
-<div class="outline-text-2" id="text-org613adae">
+<div id="outline-container-org2ca6be0" class="outline-2">
+<h2 id="org2ca6be0">Motor Computacional em Rust: Produto de Kronecker e Álgebra Exterior \(\bigwedge(V)\)</h2>
+<div class="outline-text-2" id="text-org2ca6be0">
 <p>
 No Rust, implementamos duas construções concretas fundamentais dos Capítulos XVI e XIX do Lang sobre qualquer anel comutativo `Ring`:
 </p>
@@ -527,9 +527,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-orga5286bb" class="outline-2">
-<h2 id="orga5286bb">Próximo Passo: Álgebra Homológica — Complexos de Cadeias e Homologia (Lang, Cap. XX)</h2>
-<div class="outline-text-2" id="text-orga5286bb">
+<div id="outline-container-orgb95f3fa" class="outline-2">
+<h2 id="orgb95f3fa">Próximo Passo: Álgebra Homológica — Complexos de Cadeias e Homologia (Lang, Cap. XX)</h2>
+<div class="outline-text-2" id="text-orgb95f3fa">
 <p>
 Com o produto tensorial e a álgebra exterior estabelecidos, o fecho natural desta arquitetura para o projeto `StrangeAlgebras` é o <b><b>Capítulo XX do Lang (Álgebra Homológica)</b></b>:
 </p>
