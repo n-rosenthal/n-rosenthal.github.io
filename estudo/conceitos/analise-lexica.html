@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-22 Tue 22:49 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Análise Léxica</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Análise Léxica">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/analise-lexica.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-12-22</span><span>atualizada em 2026-12-22</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Análise Léxica</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org7e92bad">Definição</a>
+<ul>
+<li><a href="#orgc4e0a40"><i>Token</i> do Analisador Léxico</a></li>
+</ul>
+</li>
+<li><a href="#org6adf9ba">Exemplo de Análise Léxica</a></li>
+<li><a href="#org4ee9d75">Referências</a></li>
+<li><a href="#org9d1a575">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org7e92bad" class="outline-2">
+<h2 id="org7e92bad">Definição</h2>
+<div class="outline-text-2" id="text-org7e92bad">
+<p>
+<code>ALIAS</code> \( \quad \) <i>scanning</i>.
+</p>
+
+
+<div class="definicao" id="org18d0466">
+<p>
+A <i>primeira etapa</i> de um [BROKEN LINK: compiler&#x2013;def] é a <b>análise léxica</b> ou <i>scanning</i>.
+</p>
+
+<p>
+O <b>analisador léxico</b> é responsável pela leitura do <b>programa-fonte</b>, caracter-a-caracter, e seu <i>agrupamento em sequências semânticas</i> chamadas <b>lexemas</b>.
+</p>
+
+<p>
+Para cada lexema, o analisador léxico deverá produzir um <b>token</b>. Ao final, o analisador léxico produzirá uma <b>lista de <i>tokens</i>.</b>
+</p>
+
+</div>
+</div>
+<div id="outline-container-orgc4e0a40" class="outline-3">
+<h3 id="orgc4e0a40"><i>Token</i> do Analisador Léxico</h3>
+<div class="outline-text-3" id="text-orgc4e0a40">
+<p>
+O <i>token</i> produzido para cada lexema pelo analisador léxico é um <b>par</b> <code>nome do token</code> e <code>valor do atributo</code>.
+</p>
+
+<p>
+\((
+</p>
+
+<p>
+&lt; \text{nome do } \textit{token} \text{,  valor do atributo} &gt;
+</p>
+
+<p>
+))/
+</p>
+
+<ol class="org-ol">
+<li>O <b>nome do token</b> é um <b>símbolo abstrato</b> que será utilizado durante a <b>análise sintática</b>.</li>
+<li>O <b>valor do atributo</b> é a <b>entrada</b> na <b>tabela de símbolos</b> para o símbolo apontado por este <b>token</b>.</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-org6adf9ba" class="outline-2">
+<h2 id="org6adf9ba">Exemplo de Análise Léxica</h2>
+<div class="outline-text-2" id="text-org6adf9ba">
+<p>
+Considere <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 5, \S 1.2.1</cite>
+</p>
+
+<p>
+\((
+</p>
+
+<p>
+\code{position} = \code{initial} + \code{rate} * 60
+</p>
+
+<p>
+\))
+</p>
+
+<p>
+A tabela de símbolos associa informações a identificadores, como seu nome e seu tipo.
+</p>
+
+<p>
+<b>Primeiro</b>: mapeamento do lexema <code>position</code> para o <i>token</i> <code>&lt;id, 1&gt;</code>
+Considere que <code>id</code> é um <i>símbolo</i> para <code>identifier</code>.
+Queremos dizer que <code>position</code> é uma variável (i.e. identificador).
+<code>1</code> é a <i>entrada</i> na tabela de símbolos para <code>position</code>, ou seja, na primeira posição da tabela de símbolos estão <b>informações sobre o identificador</b> <code>position</code>.
+</p>
+
+<p>
+<b>Segundo</b>: O <i>símbolo de atribuição</i> <code>=</code> é mapeado para um <i>token</i> <code>&lt;=&gt;</code>.
+Este <i>token</i> não necessita de valor para atributo, então é omitido.
+Poderíamos ter associado um nome ao símbolo, como <code>&lt;assign&gt;</code>; mas <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 6</cite> não o fez.
+</p>
+
+<p>
+<b>Terceiro</b>: associamos <code>initial</code> ao <i>token</i> <code>&lt;id, 2&gt;</code>.
+</p>
+
+<p>
+<b>Quarto</b>: associamos <code>+</code> ao <i>token</i> <code>&lt;+&gt;</code>.
+</p>
+
+<p>
+<b>Quinto</b>: <code>rate</code> é o lexema que associaremos ao <i>token</i> <code>&lt;id, 3&gt;</code>.
+</p>
+
+<p>
+<b>Sexto</b>: associamos <code>*</code> ao <i>token</i> <code>&lt;*&gt;</code>.
+</p>
+
+<p>
+<b>Sétimo</b>: <code>60</code> é associado à <code>&lt;60&gt;</code>.
+</p>
+
+<p>
+Ao final de nossa análise, produzimos a seguinte lista de <i>tokens</i>: <code>&lt;id, 1&gt; &lt;=&gt; &lt;id, 2&gt; &lt;+&gt; &lt;id, 3&gt; &lt;*&gt; &lt;60&gt;</code>.
+</p>
+
+<p>
+e uma tabela de símbolos
+</p>
+
+<table>
+
+
+<colgroup>
+<col  class="org-right">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">entrada</th>
+<th scope="col" class="org-left">símbolo</th>
+<th scope="col" class="org-left">tabela</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left"><code>position</code></td>
+<td class="org-left">&#x2026;</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left"><code>initial</code></td>
+<td class="org-left">&#x2026;</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left"><code>rate</code></td>
+<td class="org-left">&#x2026;</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div id="outline-container-org4ee9d75" class="outline-2">
+<h2 id="org4ee9d75">Referências</h2>
+<div class="outline-text-2" id="text-org4ee9d75">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org9d1a575" class="outline-2">
+<h2 id="org9d1a575">Citada em</h2>
+<div class="outline-text-2" id="text-org9d1a575">
+<ul class="backlinks">
+<li><a href="/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">Índice de Anotações em Teoria dos Compiladores</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

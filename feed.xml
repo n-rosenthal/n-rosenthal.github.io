@@ -6,9 +6,45 @@
   <id>https://n-rosenthal.github.io/</id>
   <updated>2026-12-22T00:00:00Z</updated>
   <entry>
+    <title>Análise e Síntese em Compiladores</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/analise-e-sintese-em-compiladores.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/analise-e-sintese-em-compiladores.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Análise Léxica</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/analise-lexica.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/analise-lexica.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Compilador</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/compilador.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/compilador.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Fases da Compilação</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/fases-da-compilacao.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/fases-da-compilacao.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Aho, Compiladores. Exercícios 2.3.6.</title>
+    <link href="https://n-rosenthal.github.io/estudos/aho-compiladores-exercicio-2-3-6-esquemas-de-traducao-orientada-a-sintaxe.html"/>
+    <id>https://n-rosenthal.github.io/estudos/aho-compiladores-exercicio-2-3-6-esquemas-de-traducao-orientada-a-sintaxe.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
+  <entry>
     <title>Compiladores, Aho. Exercício 1.3</title>
     <link href="https://n-rosenthal.github.io/estudos/compiladores-aho-exercicio-1-3.html"/>
     <id>https://n-rosenthal.github.io/estudos/compiladores-aho-exercicio-1-3.html</id>
+    <updated>2026-12-22T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Índice de Anotações em Teoria dos Compiladores</title>
+    <link href="https://n-rosenthal.github.io/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html"/>
+    <id>https://n-rosenthal.github.io/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html</id>
     <updated>2026-12-22T00:00:00Z</updated>
   </entry>
   <entry>
@@ -164,47 +200,5 @@
     <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-cartesian-product.html</id>
     <updated>2026-11-28T00:00:00Z</updated>
     <summary>Definição de par ordenado, produto cartesiano de conjuntos e projeções canônicas</summary>
-  </entry>
-  <entry>
-    <title>(definition-2) Conjunto Vazio</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-empty-set.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-empty-set.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de conjunto vazio, unicidade por extensionalidade e vacuidade da inclusão</summary>
-  </entry>
-  <entry>
-    <title>(definition-3) Relação de Equivalência e Quociente</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-equivalence-relation.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-equivalence-relation.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de relação de equivalência, classes de equivalência, conjunto quociente e propriedade universal</summary>
-  </entry>
-  <entry>
-    <title>(definition-4) Função (Aplicação)</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-function-application.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-function-application.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição relacional de função (totalidade e unicidade), injetividade, sobrejetividade, bijetividade e decomposição canônica</summary>
-  </entry>
-  <entry>
-    <title>(definition-2) Operações e Propriedades de Relações</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-relation-operations.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-relation-operations.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de relação identidade, relação inversa, composição de relações e propriedades de endorrelações</summary>
-  </entry>
-  <entry>
-    <title>(definition-5) Operações Conjuntistas</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-set-operations.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-set-operations.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de união, interseção, diferença, complemento e leis de De Morgan sobre conjuntos</summary>
-  </entry>
-  <entry>
-    <title>(definition-1) Conjunto</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-set.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-set.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de conjunto, relação de pertinência, extensionalidade e subconjuntos</summary>
   </entry>
 </feed>

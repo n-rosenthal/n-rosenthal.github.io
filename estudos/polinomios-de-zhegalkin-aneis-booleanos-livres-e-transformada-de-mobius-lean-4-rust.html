@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 13:28 -->
+<!-- 2026-12-22 Tue 22:49 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Polinômios de Zhegalkin, Anéis Booleanos Livres e Transformada de Möbius (Lean 4 + Rust)</title>
@@ -62,32 +62,32 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orge405d07">Visão Geral: Do Valor de Verdade ao Anel Booleano Livre</a></li>
-<li><a href="#org87f7c89">Camada Formal em Lean 4 (<code>Zhegalkin.lean</code>)</a>
+<li><a href="#org6f3ba4d">Visão Geral: Do Valor de Verdade ao Anel Booleano Livre</a></li>
+<li><a href="#org25c970c">Camada Formal em Lean 4 (<code>Zhegalkin.lean</code>)</a>
 <ul>
-<li><a href="#orga818536">Representação de Vetores de Bits e Funções Booleanas</a></li>
-<li><a href="#org6981814">Teorema 1: Estrutura de Anel Booleano sobre \(\mathcal{B}_n\)</a>
+<li><a href="#org77e9b7f">Representação de Vetores de Bits e Funções Booleanas</a></li>
+<li><a href="#org091618c">Teorema 1: Estrutura de Anel Booleano sobre \(\mathcal{B}_n\)</a>
 <ul>
-<li><a href="#org252f258">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org2a9522d">Implementação em Lean 4</a></li>
+<li><a href="#org4f22c0f">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org7facebb">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#orgf3fda7c">Expansão de Shannon (Decomposição de Boole)</a>
+<li><a href="#org0de185b">Expansão de Shannon (Decomposição de Boole)</a>
 <ul>
-<li><a href="#org14e3e3e">Prova Matemática (LaTeX)</a></li>
-<li><a href="#orgfec9eae">Implementação em Lean 4</a></li>
+<li><a href="#org78163d8">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org0c97c0d">Implementação em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgfad6513">Motor Computacional em Rust: Transformada Rápida de Möbius</a></li>
-<li><a href="#org41948af">Roteiro de Verificação e Próximo Capítulo</a></li>
+<li><a href="#org4312378">Motor Computacional em Rust: Transformada Rápida de Möbius</a></li>
+<li><a href="#org202f2c4">Roteiro de Verificação e Próximo Capítulo</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orge405d07" class="outline-2">
-<h2 id="orge405d07">Visão Geral: Do Valor de Verdade ao Anel Booleano Livre</h2>
-<div class="outline-text-2" id="text-orge405d07">
+<div id="outline-container-org6f3ba4d" class="outline-2">
+<h2 id="org6f3ba4d">Visão Geral: Do Valor de Verdade ao Anel Booleano Livre</h2>
+<div class="outline-text-2" id="text-org6f3ba4d">
 <p>
 Nos três documentos anteriores, partimos de <code>TruthValue</code> (\(\mathbb{F}_2\)) e provamos que \((\mathsf{TruthValue}, \oplus, \land, \mathsf{f}, \mathsf{t})\) é um <b><b>Anel Booleano</b></b> de característica \(2\). 
 </p>
@@ -111,13 +111,13 @@ Neste estudo:
 </ol>
 </div>
 </div>
-<div id="outline-container-org87f7c89" class="outline-2">
-<h2 id="org87f7c89">Camada Formal em Lean 4 (<code>Zhegalkin.lean</code>)</h2>
-<div class="outline-text-2" id="text-org87f7c89">
+<div id="outline-container-org25c970c" class="outline-2">
+<h2 id="org25c970c">Camada Formal em Lean 4 (<code>Zhegalkin.lean</code>)</h2>
+<div class="outline-text-2" id="text-org25c970c">
 </div>
-<div id="outline-container-orga818536" class="outline-3">
-<h3 id="orga818536">Representação de Vetores de Bits e Funções Booleanas</h3>
-<div class="outline-text-3" id="text-orga818536">
+<div id="outline-container-org77e9b7f" class="outline-3">
+<h3 id="org77e9b7f">Representação de Vetores de Bits e Funções Booleanas</h3>
+<div class="outline-text-3" id="text-org77e9b7f">
 <p>
 Representamos uma valoração de \(n\) variáveis booleanas como um vetor <code>Fin n → TruthValue</code> (ou indexada por um subconjunto <code>Finset (Fin n)</code>). Uma função booleana de \(n\) variáveis é simplesmente o espaço funcional <code>(Fin n → TruthValue) → TruthValue</code>.
 </p>
@@ -144,13 +144,13 @@ def fnMul  {n : Nat} (f g : BoolFn n) : BoolFn n := fun v =&gt; TruthValue.land 
 </div>
 </div>
 </div>
-<div id="outline-container-org6981814" class="outline-3">
-<h3 id="org6981814">Teorema 1: Estrutura de Anel Booleano sobre \(\mathcal{B}_n\)</h3>
-<div class="outline-text-3" id="text-org6981814">
+<div id="outline-container-org091618c" class="outline-3">
+<h3 id="org091618c">Teorema 1: Estrutura de Anel Booleano sobre \(\mathcal{B}_n\)</h3>
+<div class="outline-text-3" id="text-org091618c">
 </div>
-<div id="outline-container-org252f258" class="outline-4">
-<h4 id="org252f258">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org252f258">
+<div id="outline-container-org4f22c0f" class="outline-4">
+<h4 id="org4f22c0f">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org4f22c0f">
 <p>
 <b>Teorema 1.1 (Anel Booleano de Funções).</b> Para todo \(n \in \mathbb{N}\), o conjunto \(\mathcal{B}_n = (\mathsf{Fin}\ n \to \mathsf{TruthValue}) \to \mathsf{TruthValue}\) munido das operações pontuais \((f \oplus g)(v) = f(v) \oplus g(v)\) e \((f \land g)(v) = f(v) \land g(v)\) forma um Anel Booleano.
 </p>
@@ -160,9 +160,9 @@ def fnMul  {n : Nat} (f g : BoolFn n) : BoolFn n := fun v =&gt; TruthValue.land 
 </p>
 </div>
 </div>
-<div id="outline-container-org2a9522d" class="outline-4">
-<h4 id="org2a9522d">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-org2a9522d">
+<div id="outline-container-org7facebb" class="outline-4">
+<h4 id="org7facebb">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org7facebb">
 <p>
 No Lean 4, a tática <code>funext v</code> introduz um vetor arbitrário \(v : \mathsf{Fin}\ n \to \mathsf{TruthValue}\) e reduz a igualdade entre funções à igualdade entre seus valores pontuais:
 </p>
@@ -190,16 +190,16 @@ instance (n : Nat) : BooleanRing (BoolFn n) where
 </div>
 </div>
 </div>
-<div id="outline-container-orgf3fda7c" class="outline-3">
-<h3 id="orgf3fda7c">Expansão de Shannon (Decomposição de Boole)</h3>
-<div class="outline-text-3" id="text-orgf3fda7c">
+<div id="outline-container-org0de185b" class="outline-3">
+<h3 id="org0de185b">Expansão de Shannon (Decomposição de Boole)</h3>
+<div class="outline-text-3" id="text-org0de185b">
 <p>
 A existência da Forma Normal Algébrica fundamenta-se na <b><b>Expansão de Shannon</b></b> (decomposição em relação a uma variável \(x_i\)):
 </p>
 </div>
-<div id="outline-container-org14e3e3e" class="outline-4">
-<h4 id="org14e3e3e">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org14e3e3e">
+<div id="outline-container-org78163d8" class="outline-4">
+<h4 id="org78163d8">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org78163d8">
 <p>
 <b>Teorema 2.1 (Expansão de Shannon sobre \(\mathbb{F}_2\)).</b> Para toda função booleana \(f(x_0, \dots, x_{n-1})\) e qualquer variável \(x_i\):
 \[f(\mathbf{x}) = f(\mathbf{x}|_{x_i = \mathsf{f}}) \oplus \Big( x_i \land \big( f(\mathbf{x}|_{x_i = \mathsf{f}}) \oplus f(\mathbf{x}|_{x_i = \mathsf{t}}) \big) \Big).\]
@@ -214,9 +214,9 @@ A existência da Forma Normal Algébrica fundamenta-se na <b><b>Expansão de Sha
 </ul>
 </div>
 </div>
-<div id="outline-container-orgfec9eae" class="outline-4">
-<h4 id="orgfec9eae">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-orgfec9eae">
+<div id="outline-container-org0c97c0d" class="outline-4">
+<h4 id="org0c97c0d">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org0c97c0d">
 <div class="org-src-container">
 <pre class="src src-lean4">/-- Substituição da i-ésima coordenada de um vetor v por um valor b -/
 def update {n : Nat} (v : Fin n → TruthValue) (i : Fin n) (b : TruthValue) : Fin n → TruthValue :=
@@ -249,9 +249,9 @@ end StrangeAlgebras.Zhegalkin
 </div>
 </div>
 </div>
-<div id="outline-container-orgfad6513" class="outline-2">
-<h2 id="orgfad6513">Motor Computacional em Rust: Transformada Rápida de Möbius</h2>
-<div class="outline-text-2" id="text-orgfad6513">
+<div id="outline-container-org4312378" class="outline-2">
+<h2 id="org4312378">Motor Computacional em Rust: Transformada Rápida de Möbius</h2>
+<div class="outline-text-2" id="text-org4312378">
 <p>
 A Expansão de Shannon aplicada iterativamente para \(i = 0, 1, \dots, n-1\) fornece exatamente o algoritmo <b><b>butterfly XOR</b></b> (Transformada Rápida de Möbius sobre o reticulado booleano \(2^{\{0,\dots,n-1\}}\)).
 </p>
@@ -425,9 +425,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org41948af" class="outline-2">
-<h2 id="org41948af">Roteiro de Verificação e Próximo Capítulo</h2>
-<div class="outline-text-2" id="text-org41948af">
+<div id="outline-container-org202f2c4" class="outline-2">
+<h2 id="org202f2c4">Roteiro de Verificação e Próximo Capítulo</h2>
+<div class="outline-text-2" id="text-org202f2c4">
 <ol class="org-ol">
 <li><b><b>Sincronização:</b></b> Execute <code>C-c C-v t</code> para extrair tanto o arquivo Lean (`lean/StrangeAlgebras/Zhegalkin.lean`) quanto o módulo Rust (`rust/crates/ch02-rings/src/zhegalkin.rs`).</li>
 <li><b><b>Validação:</b></b> Rode <code>lake build</code> para verificar a prova formal da Expansão de Shannon e <code>cargo test</code> para validar a Transformada Rápida de Möbius.</li>

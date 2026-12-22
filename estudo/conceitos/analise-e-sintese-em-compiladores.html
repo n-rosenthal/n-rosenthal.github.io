@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-22 Tue 22:49 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Análise e Síntese em Compiladores</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Análise e Síntese em Compiladores">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/analise-e-sintese-em-compiladores.html">
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-12-22</span><span>atualizada em 2026-12-22</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Análise e Síntese em Compiladores</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org54bbf70">Definição</a></li>
+<li><a href="#org9bc0be7">Referências</a></li>
+<li><a href="#orgcf84fc6">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org54bbf70" class="outline-2">
+<h2 id="org54bbf70">Definição</h2>
+<div class="outline-text-2" id="text-org54bbf70">
+<div class="definicao" id="orgd6287ae">
+<p>
+As <b>estrutura</b> de um compilador é constituída por uma série de programas. Há dois <i>agrupamentos</i> importantes quanto a sua função: uma parte dedicada à <b>anàlise</b> do programa-fonte, e outra à <b>síntese</b> do programa-alvo. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.1</cite>
+</p>
+
+</div>
+
+<div class="definicao" id="orgc3dfb2b">
+<p>
+A parte <b>analítica</b> toma o <b>programa-fonte</b> e <i>quebra-o em seus elementos constituintes</i>, <b>impondo estrutura gramatical sobre eles</b>. Esta estrutura é utilizada para a construção de uma <code>conceito/representação intermediária</code> do programa-fonte. A análise também é responsável por <b>detectar erros de sintaxe</b> do programa de entrada e fornecer <i>feedback</i> diagnóstico.
+</p>
+
+<p>
+A estrutura de dados <code>conceito/tabela de símbolos</code> é construída durante a análise e é utilizada, juntamente com a <code>conceito/representação intermediária</code>, para a etapa de síntese. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.2</cite>
+</p>
+
+<p>
+A etapa de análise também é conhecida por <b>front-end</b> do compilador. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.4</cite>
+</p>
+
+</div>
+
+<div class="definicao" id="org45c548c">
+<p>
+A <b>síntese</b> é a construção, através da <code>conceito/tabela de símbolos</code> e da <code>conceito/representação intermediária</code>, do programa-alvo. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.3</cite>
+</p>
+
+<p>
+A etapa de síntese também é conhecida por <b>back-end</b> do compilador. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.4</cite>
+</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org9bc0be7" class="outline-2">
+<h2 id="org9bc0be7">Referências</h2>
+<div class="outline-text-2" id="text-org9bc0be7">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgcf84fc6" class="outline-2">
+<h2 id="orgcf84fc6">Citada em</h2>
+<div class="outline-text-2" id="text-orgcf84fc6">
+<ul class="backlinks">
+<li><a href="/estudo/conceitos/fases-da-compilacao.html">Fases da Compilação</a></li>
+<li><a href="/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">Índice de Anotações em Teoria dos Compiladores</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

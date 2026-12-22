@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-22 Tue 22:49 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Aho, Compiladores. Exercícios 2.3.6.</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Aho, Compiladores. Exercícios 2.3.6.">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudos/aho-compiladores-exercicio-2-3-6-esquemas-de-traducao-orientada-a-sintaxe.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>4 min de leitura</span><span>criada em 2026-12-22</span><span>atualizada em 2026-12-22</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Aho, Compiladores. Exercícios 2.3.6.</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org81daafe">Exercícios \( \S \quad 2.3.6 \) – Tradução Dirigida pela Sintaxe</a>
+<ul>
+<li><a href="#org2c3c1e2">\( 2.3.1 \) Exercício 2.3.1</a>
+<ul>
+<li><a href="#org5c839b3">Gramática</a></li>
+<li><a href="#org4d3d986">Esquema de tradução (SDT)</a></li>
+<li><a href="#org1536187">Árvore sintática anotada para <code>9-5+2</code></a></li>
+<li><a href="#org083a200">Árvore sintática anotada para <code>9-5*2</code></a></li>
+</ul>
+</li>
+<li><a href="#org93e6ae2">\( 2.3.2 \) Exercício 2.3.2</a>
+<ul>
+<li><a href="#orgd7b72f0">Gramática para notação pós-fixa</a></li>
+<li><a href="#orgb79c997">Esquema de tradução (SDT)</a></li>
+<li><a href="#org3d0c75d">Árvore sintática anotada para <code>95-2*</code></a></li>
+<li><a href="#org0bcffe9">Árvore sintática anotada para <code>952*-</code></a></li>
+</ul>
+</li>
+<li><a href="#org2fd8273">\( 2.3.3 \) Exercício 2.3.3</a>
+<ul>
+<li><a href="#org57e8d7e">Gramática</a></li>
+<li><a href="#org81146e1">Esquema de tradução (SDD/SDT)</a></li>
+<li><a href="#org39ab75e">Tabela de <code>rom(d, p)</code></a></li>
+<li><a href="#org40d3d36">Exemplo: <code>1994</code></a></li>
+</ul>
+</li>
+<li><a href="#org165b565">\( 2.3.4 \) Exercício 2.3.4</a>
+<ul>
+<li><a href="#org1c49770">Gramática</a></li>
+<li><a href="#org3f0d6fb">Esquema de tradução (SDD/SDT)</a></li>
+<li><a href="#org67126ae">Exemplo: <code>MCMXCIV</code> (<code>1994</code>)</a></li>
+</ul>
+</li>
+<li><a href="#org2c25d31">\( 2.3.5 \) Exercício 2.3.5</a>
+<ul>
+<li><a href="#org9f8436c">Gramática</a></li>
+<li><a href="#org56fb033">Esquema de tradução (SDT)</a></li>
+<li><a href="#orgf529b50">Exemplos</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#org0a66ddf">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-org81daafe" class="outline-2">
+<h2 id="org81daafe">Exercícios \( \S \quad 2.3.6 \) – Tradução Dirigida pela Sintaxe</h2>
+<div class="outline-text-2" id="text-org81daafe">
+</div>
+<div id="outline-container-org2c3c1e2" class="outline-3">
+<h3 id="org2c3c1e2">\( 2.3.1 \) Exercício 2.3.1</h3>
+<div class="outline-text-3" id="text-org2c3c1e2">
+<blockquote>
+<p>
+Construct a syntax-directed translation scheme that translates arithmetic expressions from infix notation into prefix notation in which an operator appears before its operands; e.g., - x y is the prefix notation for x - y. Give annotated parse trees for the inputs 9-5+2 and 9-5*2.
+</p>
+</blockquote>
+</div>
+<div id="outline-container-org5c839b3" class="outline-4">
+<h4 id="org5c839b3">Gramática</h4>
+<div class="outline-text-4" id="text-org5c839b3">
+<pre class="example" id="orge0395d3">
+expr -&gt; expr + term | expr - term | term
+term -&gt; term * factor | term / factor | factor
+factor -&gt; ( expr ) | num
+</pre>
+</div>
+</div>
+<div id="outline-container-org4d3d986" class="outline-4">
+<h4 id="org4d3d986">Esquema de tradução (SDT)</h4>
+<div class="outline-text-4" id="text-org4d3d986">
+<p>
+A ação é colocada no <b>início</b> da produção para que o operador seja impresso antes dos operandos:
+</p>
+
+<pre class="example" id="org567db60">
+expr   -&gt; { print('+') } expr1 + term
+        | { print('-') } expr1 - term
+        | term
+term   -&gt; { print('*') } term1 * factor
+        | { print('/') } term1 / factor
+        | factor
+factor -&gt; ( expr )
+        | num { print(num.lexeme) }
+</pre>
+
+<p>
+Observação: em implementações bottom-up (ex.: yacc/bison), ações no meio da produção devem ser transformadas em novos não-terminais (ex.: <code>expr -&gt; A expr1 + term</code>, <code>A -&gt; ε { print('+') }</code>) para preservar a ordem de execução.
+</p>
+</div>
+</div>
+<div id="outline-container-org1536187" class="outline-4">
+<h4 id="org1536187">Árvore sintática anotada para <code>9-5+2</code></h4>
+<div class="outline-text-4" id="text-org1536187">
+<pre class="example" id="org1b56f58">
+expr  → "+ - 9 5 2"
+├── { print('+') }  → "+"
+├── expr1  → "- 9 5"
+│   ├── { print('-') }  → "-"
+│   ├── expr2  → "9"
+│   │   └── term → factor → num(9)  → "9"
+│   ├── "-"
+│   └── term2  → "5"
+│       └── factor → num(5)  → "5"
+├── "+"
+└── term  → "2"
+    └── factor → num(2)  → "2"
+</pre>
+
+<p>
+Saída final: <code>+ - 9 5 2</code> ✓
+</p>
+</div>
+</div>
+<div id="outline-container-org083a200" class="outline-4">
+<h4 id="org083a200">Árvore sintática anotada para <code>9-5*2</code></h4>
+<div class="outline-text-4" id="text-org083a200">
+<pre class="example" id="org75c9e47">
+expr  → "- 9 * 5 2"
+├── { print('-') }  → "-"
+├── expr1  → "9"
+│   └── term → factor → num(9)  → "9"
+├── "-"
+└── term  → "* 5 2"
+    ├── { print('*') }  → "*"
+    ├── term1  → "5"
+    │   └── factor → num(5)  → "5"
+    ├── "*"
+    └── factor → num(2)  → "2"
+</pre>
+
+<p>
+Saída final: <code>- 9 * 5 2</code> ✓
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org93e6ae2" class="outline-3">
+<h3 id="org93e6ae2">\( 2.3.2 \) Exercício 2.3.2</h3>
+<div class="outline-text-3" id="text-org93e6ae2">
+<blockquote>
+<p>
+Construct a syntax-directed translation scheme that translates arithmetic expressions from postfix notation into infix notation. Give annotated parse trees for the inputs 95-2* and 952*-.
+</p>
+</blockquote>
+</div>
+<div id="outline-container-orgd7b72f0" class="outline-4">
+<h4 id="orgd7b72f0">Gramática para notação pós-fixa</h4>
+<div class="outline-text-4" id="text-orgd7b72f0">
+<pre class="example" id="orge10eb0d">
+E -&gt; E E op | num
+op -&gt; + | - | * | /
+</pre>
+</div>
+</div>
+<div id="outline-container-orgb79c997" class="outline-4">
+<h4 id="orgb79c997">Esquema de tradução (SDT)</h4>
+<div class="outline-text-4" id="text-orgb79c997">
+<pre class="example" id="orge85967a">
+E -&gt; E1 E2 op { E.val = "(" || E1.val || op.lexeme || E2.val || ")" }
+E -&gt; num       { E.val = num.lexeme }
+</pre>
+
+<p>
+A versão acima sempre coloca parênteses externos, garantindo que a estrutura da expressão seja preservada. Se se desejar evitar parênteses redundantes, pode-se usar um atributo auxiliar <code>is_atom</code> ou remover os parênteses externos na raiz.
+</p>
+</div>
+</div>
+<div id="outline-container-org3d0c75d" class="outline-4">
+<h4 id="org3d0c75d">Árvore sintática anotada para <code>95-2*</code></h4>
+<div class="outline-text-4" id="text-org3d0c75d">
+<pre class="example" id="org66f4417">
+E  val = "((9-5)*2)"
+├── E1  val = "(9-5)"
+│   ├── E3  val = "9"
+│   │   └── num(9)
+│   ├── E4  val = "5"
+│   │   └── num(5)
+│   └── "-"
+├── E2  val = "2"
+│   └── num(2)
+└── "*"
+</pre>
+
+<p>
+Sem os parênteses externos: <code>(9-5)*2</code>. Sem parênteses: <code>9-5*2</code>, que <b>não</b> é equivalente (a precedência mudaria o valor).
+</p>
+</div>
+</div>
+<div id="outline-container-org0bcffe9" class="outline-4">
+<h4 id="org0bcffe9">Árvore sintática anotada para <code>952*-</code></h4>
+<div class="outline-text-4" id="text-org0bcffe9">
+<pre class="example" id="org258a80a">
+E  val = "(9-(5*2))"
+├── E1  val = "9"
+│   └── num(9)
+├── E2  val = "(5*2)"
+│   ├── E3  val = "5"
+│   │   └── num(5)
+│   ├── E4  val = "2"
+│   │   └── num(2)
+│   └── "*"
+└── "-"
+</pre>
+
+<p>
+Sem os parênteses externos: <code>9-(5*2)</code>, equivalente a <code>9-5*2</code>.
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org2fd8273" class="outline-3">
+<h3 id="org2fd8273">\( 2.3.3 \) Exercício 2.3.3</h3>
+<div class="outline-text-3" id="text-org2fd8273">
+<blockquote>
+<p>
+Construct a syntax-directed translation scheme that translates integers into roman numerals.
+</p>
+</blockquote>
+</div>
+<div id="outline-container-org57e8d7e" class="outline-4">
+<h4 id="org57e8d7e">Gramática</h4>
+<div class="outline-text-4" id="text-org57e8d7e">
+<pre class="example" id="org175405f">
+N -&gt; digit N_rest
+N -&gt; ε
+</pre>
+</div>
+</div>
+<div id="outline-container-org81146e1" class="outline-4">
+<h4 id="org81146e1">Esquema de tradução (SDD/SDT)</h4>
+<div class="outline-text-4" id="text-org81146e1">
+<p>
+Atributos:
+</p>
+<ul class="org-ul">
+<li><code>N.len</code> (sintetizado): número de dígitos no numeral.</li>
+<li><code>N.val</code> (sintetizado): representação em algarismos romanos.</li>
+<li><code>rom(d, p)</code>: função que mapeia o dígito <code>d</code> na posição <code>p</code> (0 = unidades, 1 = dezenas, 2 = centenas, 3 = milhares).</li>
+</ul>
+
+<pre class="example" id="org740a096">
+N -&gt; digit N_rest {
+        N.len = 1 + N_rest.len;
+        N.val = rom(digit.lexeme, N_rest.len) || N_rest.val
+     }
+N -&gt; ε {
+        N.len = 0;
+        N.val = ""
+     }
+</pre>
+</div>
+</div>
+<div id="outline-container-org39ab75e" class="outline-4">
+<h4 id="org39ab75e">Tabela de <code>rom(d, p)</code></h4>
+<div class="outline-text-4" id="text-org39ab75e">
+<table>
+
+
+<colgroup>
+<col  class="org-right">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+
+<col  class="org-left">
+</colgroup>
+<thead>
+<tr>
+<th scope="col" class="org-right">dígito</th>
+<th scope="col" class="org-left">p=0 (unid.)</th>
+<th scope="col" class="org-left">p=1 (dezenas)</th>
+<th scope="col" class="org-left">p=2 (centenas)</th>
+<th scope="col" class="org-left">p=3 (milhares)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="org-right">1</td>
+<td class="org-left">I</td>
+<td class="org-left">X</td>
+<td class="org-left">C</td>
+<td class="org-left">M</td>
+</tr>
+
+<tr>
+<td class="org-right">2</td>
+<td class="org-left">II</td>
+<td class="org-left">XX</td>
+<td class="org-left">CC</td>
+<td class="org-left">MM</td>
+</tr>
+
+<tr>
+<td class="org-right">3</td>
+<td class="org-left">III</td>
+<td class="org-left">XXX</td>
+<td class="org-left">CCC</td>
+<td class="org-left">MMM</td>
+</tr>
+
+<tr>
+<td class="org-right">4</td>
+<td class="org-left">IV</td>
+<td class="org-left">XL</td>
+<td class="org-left">CD</td>
+<td class="org-left">(M̄)</td>
+</tr>
+
+<tr>
+<td class="org-right">5</td>
+<td class="org-left">V</td>
+<td class="org-left">L</td>
+<td class="org-left">D</td>
+<td class="org-left">(V̄)</td>
+</tr>
+
+<tr>
+<td class="org-right">6</td>
+<td class="org-left">VI</td>
+<td class="org-left">LX</td>
+<td class="org-left">DC</td>
+<td class="org-left">(V̄I)</td>
+</tr>
+
+<tr>
+<td class="org-right">7</td>
+<td class="org-left">VII</td>
+<td class="org-left">LXX</td>
+<td class="org-left">DCC</td>
+<td class="org-left">(V̄II)</td>
+</tr>
+
+<tr>
+<td class="org-right">8</td>
+<td class="org-left">VIII</td>
+<td class="org-left">LXXX</td>
+<td class="org-left">DCCC</td>
+<td class="org-left">(V̄III)</td>
+</tr>
+
+<tr>
+<td class="org-right">9</td>
+<td class="org-left">IX</td>
+<td class="org-left">XC</td>
+<td class="org-left">CM</td>
+<td class="org-left">(ĪX)</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Algarismos romanos padrão cobrem 1–3999; para milhares 4–9 usa-se usualmente a barra superior (vinculum).
+</p>
+</div>
+</div>
+<div id="outline-container-org40d3d36" class="outline-4">
+<h4 id="org40d3d36">Exemplo: <code>1994</code></h4>
+<div class="outline-text-4" id="text-org40d3d36">
+<ul class="org-ul">
+<li><code>N -&gt; 1 N'(994)</code>: <code>N'.len</code> = 3 → <code>rom(1,3)</code> = <code>M</code></li>
+<li><code>N' -&gt; 9 N''(94)</code>: <code>N''.len</code> = 2 → <code>rom(9,2)</code> = <code>CM</code></li>
+<li><code>N'' -&gt; 9 N'''(4)</code>: <code>N'''.len</code> = 1 → <code>rom(9,1)</code> = <code>XC</code></li>
+<li><code>N''' -&gt; 4 N''''(ε)</code>: <code>N''''.len</code> = 0 → <code>rom(4,0)</code> = <code>IV</code></li>
+<li><code>N'''' -&gt; ε</code>: <code>val = ""</code></li>
+</ul>
+
+<p>
+Resultado: <code>MCMXCIV</code> ✓
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org165b565" class="outline-3">
+<h3 id="org165b565">\( 2.3.4 \) Exercício 2.3.4</h3>
+<div class="outline-text-3" id="text-org165b565">
+<blockquote>
+<p>
+Construct a syntax-directed translation scheme that translates roman numerals into integers.
+</p>
+</blockquote>
+</div>
+<div id="outline-container-org1c49770" class="outline-4">
+<h4 id="org1c49770">Gramática</h4>
+<div class="outline-text-4" id="text-org1c49770">
+<pre class="example" id="org93e1abb">
+R -&gt; sym R_rest
+R -&gt; ε
+sym -&gt; I | V | X | L | C | D | M
+</pre>
+</div>
+</div>
+<div id="outline-container-org3f0d6fb" class="outline-4">
+<h4 id="org3f0d6fb">Esquema de tradução (SDD/SDT)</h4>
+<div class="outline-text-4" id="text-org3f0d6fb">
+<p>
+Atributos:
+</p>
+<ul class="org-ul">
+<li><code>R.val</code> (sintetizado): valor inteiro.</li>
+<li><code>R.first</code> (sintetizado): valor do símbolo mais à esquerda de <code>R</code> (0 se <code>R</code> for vazio).</li>
+</ul>
+
+<p>
+Regra: se o valor do símbolo atual for menor que o do símbolo seguinte, subtrai-se; caso contrário, soma-se.
+</p>
+
+<pre class="example" id="orgcdeae24">
+R -&gt; sym R_rest {
+        R.first = val(sym);
+        if (val(sym) &gt;= R_rest.first)
+            R.val = R_rest.val + val(sym);
+        else
+            R.val = R_rest.val - val(sym)
+     }
+R -&gt; ε {
+        R.first = 0;
+        R.val = 0
+     }
+</pre>
+
+<p>
+Valores dos símbolos: I=1, V=5, X=10, L=50, C=100, D=500, M=1000.
+</p>
+
+<p>
+O sentinela <code>R.first = 0</code> para <code>R</code> vazio garante que o último símbolo (mais à direita) sempre seja somado, pois <code>val(sym) &gt;</code> 0=.
+</p>
+</div>
+</div>
+<div id="outline-container-org67126ae" class="outline-4">
+<h4 id="org67126ae">Exemplo: <code>MCMXCIV</code> (<code>1994</code>)</h4>
+<div class="outline-text-4" id="text-org67126ae">
+<ul class="org-ul">
+<li><code>V</code>: <code>R.first=5, =R.val=5</code></li>
+<li><code>IV</code>: <code>I</code> (1) &lt; 5 → <code>R.val = 5 − 1 = 4</code>, <code>R.first = 1</code></li>
+<li><code>CIV</code>: <code>C</code> (100) ≥ 1 → <code>R.val = 4 + 100 = 104</code>, <code>R.first = 100</code></li>
+<li><code>XCIV</code>: <code>X</code> (10) &lt; 100 → <code>R.val = 104 − 10 = 94</code>, <code>R.first = 10</code></li>
+<li><code>MXCIV</code>: <code>M</code> (1000) ≥ 10 → <code>R.val = 94 + 1000 = 1094</code>, <code>R.first = 1000</code></li>
+<li><code>CMXCIV</code>: <code>C</code> (100) &lt; 1000 → <code>R.val = 1094 − 100 = 994</code>, <code>R.first = 100</code></li>
+<li><code>MCMXCIV</code>: <code>M</code> (1000) ≥ 100 → <code>R.val = 994 + 1000 = 1994</code>, <code>R.first = 1000</code></li>
+</ul>
+
+<p>
+Resultado: <code>1994</code> ✓
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org2c25d31" class="outline-3">
+<h3 id="org2c25d31">\( 2.3.5 \) Exercício 2.3.5</h3>
+<div class="outline-text-3" id="text-org2c25d31">
+<blockquote>
+<p>
+Construct a syntax-directed translation scheme that translates postfix arithmetic expressions into equivalent infix arithmetic expressions.
+</p>
+</blockquote>
+
+<p>
+Este exercício é essencialmente equivalente ao 2.3.2: a tradução de pós-fixa para infixa. A mesma gramática e o mesmo SDT se aplicam.
+</p>
+</div>
+<div id="outline-container-org9f8436c" class="outline-4">
+<h4 id="org9f8436c">Gramática</h4>
+<div class="outline-text-4" id="text-org9f8436c">
+<pre class="example" id="org5707c53">
+E -&gt; E E op | num
+op -&gt; + | - | * | /
+</pre>
+</div>
+</div>
+<div id="outline-container-org56fb033" class="outline-4">
+<h4 id="org56fb033">Esquema de tradução (SDT)</h4>
+<div class="outline-text-4" id="text-org56fb033">
+<pre class="example" id="org33db183">
+E -&gt; E1 E2 op { E.val = "(" || E1.val || op.lexeme || E2.val || ")" }
+E -&gt; num       { E.val = num.lexeme }
+</pre>
+</div>
+</div>
+<div id="outline-container-orgf529b50" class="outline-4">
+<h4 id="orgf529b50">Exemplos</h4>
+<div class="outline-text-4" id="text-orgf529b50">
+<ul class="org-ul">
+<li><code>95-2*</code> → <code>((9-5)*2)</code> (ou <code>(9-5)*2</code> sem os parênteses externos)</li>
+<li><code>952*-</code> → <code>(9-(5*2))</code> (ou <code>9-(5*2)</code>)</li>
+</ul>
+
+<p>
+As árvores sintáticas anotadas são as mesmas apresentadas no Exercício 2.3.2.
+</p>
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org0a66ddf" class="outline-2">
+<h2 id="org0a66ddf">Citada em</h2>
+<div class="outline-text-2" id="text-org0a66ddf">
+<ul class="backlinks">
+<li><a href="/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">Índice de Anotações em Teoria dos Compiladores</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="study/exercises"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="estudo"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

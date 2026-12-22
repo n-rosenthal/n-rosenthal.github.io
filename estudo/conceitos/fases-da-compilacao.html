@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-22 Tue 22:49 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Fases da Compilação</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fases da Compilação">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/fases-da-compilacao.html">
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-12-22</span><span>atualizada em 2026-12-22</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Fases da Compilação</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org9782b24">(<code>imagem</code>) <i>fases de um compilador</i></a></li>
+<li><a href="#org1c5c306">(<code>imagem</code>) <i>fases e representações intermediárias</i></a></li>
+<li><a href="#org8ee5c5f"><code>conceito/Fase de Otimização Independente de Máquina</code></a></li>
+<li><a href="#org723fb92">Referências</a></li>
+<li><a href="#org0ff8533">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div class="teorema" id="orgf83ebe9">
+<p>
+Durante as <a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">etapas da <i>análise</i> e da <i>síntese</i> em um compilador</a>, percebemos que este opera <b>em uma sequência de fases</b>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.5</cite>
+</p>
+
+</div>
+
+<ol class="org-ol">
+<li>na prática, diversas fases podem ser agrupadas em uma só fase;</li>
+<li>não é necessário que, para <b>toda</b> fase, a <i>representação</i> de entrada seja diferente da <i>representação</i> ("<code>formato</code>") da saída.</li>
+</ol>
+<div id="outline-container-org9782b24" class="outline-2">
+<h2 id="org9782b24">(<code>imagem</code>) <i>fases de um compilador</i></h2>
+<div class="outline-text-2" id="text-org9782b24">
+
+<figure id="org50afa24">
+<img src="compilers--phases-of-a-compiler.png" alt="compilers--phases-of-a-compiler.png">
+
+</figure>
+</div>
+</div>
+<div id="outline-container-org1c5c306" class="outline-2">
+<h2 id="org1c5c306">(<code>imagem</code>) <i>fases e representações intermediárias</i></h2>
+<div class="outline-text-2" id="text-org1c5c306">
+<p>
+Exemplo para um comando de atribuição.
+</p>
+
+
+<figure id="org0d0155d">
+<img src="compilers--translation-of-an-assignment-statement.png" alt="compilers--translation-of-an-assignment-statement.png">
+
+</figure>
+</div>
+</div>
+<div id="outline-container-org8ee5c5f" class="outline-2">
+<h2 id="org8ee5c5f"><code>conceito/Fase de Otimização Independente de Máquina</code></h2>
+<div class="outline-text-2" id="text-org8ee5c5f">
+<div class="citacao" id="orgea43b64">
+<blockquote>
+<p>
+Some compilers have a machine-independent optimization phase between the front end and the back end. The purpose of this optimization phase is to perform transformations on the intermediate representation, so that the back end can produce a better target program than it would have otherwise produced from an unoptimized intermediate representation. Since optimization is optional, one or the other of the two optimization phases shown in Fig. 1.6 may be missing.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-org723fb92" class="outline-2">
+<h2 id="org723fb92">Referências</h2>
+<div class="outline-text-2" id="text-org723fb92">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org0ff8533" class="outline-2">
+<h2 id="org0ff8533">Citada em</h2>
+<div class="outline-text-2" id="text-org0ff8533">
+<ul class="backlinks">
+<li><a href="/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">Índice de Anotações em Teoria dos Compiladores</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>
