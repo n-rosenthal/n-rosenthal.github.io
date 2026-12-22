@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-21 Mon 23:47 -->
+<!-- 2026-12-22 Tue 01:09 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações de Ordem em Rust</title>
@@ -62,20 +62,20 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orga4ef5b2">Implementação</a>
+<li><a href="#org5e953df">Implementação</a>
 <ul>
-<li><a href="#orgf4168b5">Importações</a></li>
-<li><a href="#orgd72467d">Fundamentos e Erros</a>
+<li><a href="#org4f54995">Importações</a></li>
+<li><a href="#orgf1518c1">Fundamentos e Erros</a>
 <ul>
-<li><a href="#orgfe60a92">Representação para Erros</a></li>
+<li><a href="#org140f987">Representação para Erros</a></li>
 </ul>
 </li>
-<li><a href="#org5f4c4fd">Definições</a>
+<li><a href="#org32a7679">Definições</a>
 <ul>
-<li><a href="#orgbb7635f">Traço <code>Preorder</code></a></li>
-<li><a href="#orgdcbc66d">Relações Binárias Finitas</a></li>
-<li><a href="#org9afa364">Fechos e Estruturas Validadas</a></li>
-<li><a href="#orgf386fc9">Representações</a></li>
+<li><a href="#org8a8e8f3">Traço <code>Preorder</code></a></li>
+<li><a href="#org3d5e9b1">Relações Binárias Finitas</a></li>
+<li><a href="#org376eec2">Fechos e Estruturas Validadas</a></li>
+<li><a href="#org5661f85">Representações</a></li>
 </ul>
 </li>
 </ul>
@@ -83,13 +83,13 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-orga4ef5b2" class="outline-2">
-<h2 id="orga4ef5b2">Implementação</h2>
-<div class="outline-text-2" id="text-orga4ef5b2">
+<div id="outline-container-org5e953df" class="outline-2">
+<h2 id="org5e953df">Implementação</h2>
+<div class="outline-text-2" id="text-org5e953df">
 </div>
-<div id="outline-container-orgf4168b5" class="outline-3">
-<h3 id="orgf4168b5">Importações</h3>
-<div class="outline-text-3" id="text-orgf4168b5">
+<div id="outline-container-org4f54995" class="outline-3">
+<h3 id="org4f54995">Importações</h3>
+<div class="outline-text-3" id="text-org4f54995">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::HashSet;
 use std::error::Error;
@@ -99,9 +99,9 @@ use std::hash::Hash;
 </div>
 </div>
 </div>
-<div id="outline-container-orgd72467d" class="outline-3">
-<h3 id="orgd72467d">Fundamentos e Erros</h3>
-<div class="outline-text-3" id="text-orgd72467d">
+<div id="outline-container-orgf1518c1" class="outline-3">
+<h3 id="orgf1518c1">Fundamentos e Erros</h3>
+<div class="outline-text-3" id="text-orgf1518c1">
 <p>
 Seja \( S \) um conjunto (domínio) e \( R \subseteq S \times S \) uma relação binária sobre \( S \), onde \( (x, y) \in R \) denota \( x \preceq y \). Os axiomas fundamentais de ordem são:
 </p>
@@ -147,9 +147,9 @@ pub enum OrderError {
 </pre>
 </div>
 </div>
-<div id="outline-container-orgfe60a92" class="outline-4">
-<h4 id="orgfe60a92">Representação para Erros</h4>
-<div class="outline-text-4" id="text-orgfe60a92">
+<div id="outline-container-org140f987" class="outline-4">
+<h4 id="org140f987">Representação para Erros</h4>
+<div class="outline-text-4" id="text-org140f987">
 <div class="org-src-container">
 <pre class="src src-rust">impl fmt::Display for OrderError {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
@@ -179,13 +179,13 @@ impl Error for OrderError {}
 </div>
 </div>
 </div>
-<div id="outline-container-org5f4c4fd" class="outline-3">
-<h3 id="org5f4c4fd">Definições</h3>
-<div class="outline-text-3" id="text-org5f4c4fd">
+<div id="outline-container-org32a7679" class="outline-3">
+<h3 id="org32a7679">Definições</h3>
+<div class="outline-text-3" id="text-org32a7679">
 </div>
-<div id="outline-container-orgbb7635f" class="outline-4">
-<h4 id="orgbb7635f">Traço <code>Preorder</code></h4>
-<div class="outline-text-4" id="text-orgbb7635f">
+<div id="outline-container-org8a8e8f3" class="outline-4">
+<h4 id="org8a8e8f3">Traço <code>Preorder</code></h4>
+<div class="outline-text-4" id="text-org8a8e8f3">
 <p>
 A biblioteca padrão do Rust modela ordens parciais (<code>PartialOrd</code>) e ordens totais (<code>Ord</code>), mas não fornece um traço dedicado a pré-ordens. O traço <code>Preorder</code> exige apenas o operador não estrito <code>le</code> (\( x \preceq y \)), derivando a equivalência induzida <code>equiv</code> (\( x \sim y \iff x \preceq y \land y \preceq x \)) e a pré-ordem estrita <code>lt</code> (\( x \prec y \iff x \preceq y \land y \npreceq x \)).
 </p>
@@ -214,9 +214,9 @@ A biblioteca padrão do Rust modela ordens parciais (<code>PartialOrd</code>) e 
 </div>
 </div>
 </div>
-<div id="outline-container-orgdcbc66d" class="outline-4">
-<h4 id="orgdcbc66d">Relações Binárias Finitas</h4>
-<div class="outline-text-4" id="text-orgdcbc66d">
+<div id="outline-container-org3d5e9b1" class="outline-4">
+<h4 id="org3d5e9b1">Relações Binárias Finitas</h4>
+<div class="outline-text-4" id="text-org3d5e9b1">
 <p>
 Para inspecionar e validar relações finitas em tempo de execução, definimos <code>Relation&lt;T&gt;</code> como um par \( (S, R) \) sobre um domínio finito \( S \). A partir de <code>Relation&lt;T&gt;</code>, os tipos <code>PreorderSet&lt;T&gt;</code>, <code>PartialOrderSet&lt;T&gt;</code> e <code>TotalOrderSet&lt;T&gt;</code> garantem por construção (via <code>TryFrom</code>) os respectivos invariantes axiomáticos.
 </p>
@@ -316,9 +316,9 @@ impl&lt;T: Eq + Hash&gt; Relation&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org9afa364" class="outline-4">
-<h4 id="org9afa364">Fechos e Estruturas Validadas</h4>
-<div class="outline-text-4" id="text-org9afa364">
+<div id="outline-container-org376eec2" class="outline-4">
+<h4 id="org376eec2">Fechos e Estruturas Validadas</h4>
+<div class="outline-text-4" id="text-org376eec2">
 <p>
 O fecho reflexivo-transitivo \( R^* \) transforma qualquer relação binária finita \( R \) sobre \( S \) na menor pré-ordem que a contém.
 </p>
@@ -475,13 +475,13 @@ impl&lt;T: Eq + Hash + Clone&gt; TotalOrderSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-orgf386fc9" class="outline-4">
-<h4 id="orgf386fc9">Representações</h4>
-<div class="outline-text-4" id="text-orgf386fc9">
+<div id="outline-container-org5661f85" class="outline-4">
+<h4 id="org5661f85">Representações</h4>
+<div class="outline-text-4" id="text-org5661f85">
 </div>
 <ul class="org-ul">
-<li><a id="org0a9e8a0"></a><code>Display</code><br>
-<div class="outline-text-5" id="text-org0a9e8a0">
+<li><a id="org3de39ff"></a><code>Display</code><br>
+<div class="outline-text-5" id="text-org3de39ff">
 <div class="org-src-container">
 <pre class="src src-rust">impl&lt;T: Eq + Hash + fmt::Display&gt; fmt::Display for Relation&lt;T&gt; {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {

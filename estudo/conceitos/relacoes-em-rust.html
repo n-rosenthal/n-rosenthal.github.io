@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-21 Mon 23:47 -->
+<!-- 2026-12-22 Tue 01:09 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relações em Rust</title>
@@ -62,24 +62,24 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9206c5a">Visão Geral</a></li>
-<li><a href="#orgf7de48b">Implementação em Rust</a></li>
-<li><a href="#org7dcdf25">Conexões</a></li>
-<li><a href="#org104e36c">Citada em</a></li>
+<li><a href="#org2f0f175">Visão Geral</a></li>
+<li><a href="#org065074b">Implementação em Rust</a></li>
+<li><a href="#org44c0d62">Conexões</a></li>
+<li><a href="#orgf7a42f8">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org9206c5a" class="outline-2">
-<h2 id="org9206c5a">Visão Geral</h2>
-<div class="outline-text-2" id="text-org9206c5a">
+<div id="outline-container-org2f0f175" class="outline-2">
+<h2 id="org2f0f175">Visão Geral</h2>
+<div class="outline-text-2" id="text-org2f0f175">
 <p>
 Para computar efetivamente com o conceito de <a href="/estudo/conceitos/relacao.html">Relação</a> sobre domínios finitos, representamos \(R \subseteq A \times B\) em Rust como uma estrutura genérica <code>Relation&lt;A, B&gt;</code> apoiada em <code>BTreeSet&lt;(A, B)&gt;</code>. O uso de <code>BTreeSet</code> garante representação canônica ordenada, ausência de pares duplicados (espelhando a idempotência da união em <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a>) e igualdade estrutural determinística.
 </p>
 </div>
 </div>
-<div id="outline-container-orgf7de48b" class="outline-2">
-<h2 id="orgf7de48b">Implementação em Rust</h2>
-<div class="outline-text-2" id="text-orgf7de48b">
+<div id="outline-container-org065074b" class="outline-2">
+<h2 id="org065074b">Implementação em Rust</h2>
+<div class="outline-text-2" id="text-org065074b">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::BTreeSet;
 
@@ -213,9 +213,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org7dcdf25" class="outline-2">
-<h2 id="org7dcdf25">Conexões</h2>
-<div class="outline-text-2" id="text-org7dcdf25">
+<div id="outline-container-org44c0d62" class="outline-2">
+<h2 id="org44c0d62">Conexões</h2>
+<div class="outline-text-2" id="text-org44c0d62">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/relacao.html">Relação</a></li>
 <li>Especificação equacional em Maude: <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a></li>
@@ -223,9 +223,9 @@ mod tests {
 </ul>
 </div>
 </div>
-<div id="outline-container-org104e36c" class="outline-2">
-<h2 id="org104e36c">Citada em</h2>
-<div class="outline-text-2" id="text-org104e36c">
+<div id="outline-container-orgf7a42f8" class="outline-2">
+<h2 id="orgf7a42f8">Citada em</h2>
+<div class="outline-text-2" id="text-orgf7a42f8">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/relacao.html">Relação</a></li>
 <li><a href="/estudo/conceitos/relacoes-de-equivalencia-em-rust.html">Relações de Equivalência em Rust</a></li>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-21 Mon 23:47 -->
+<!-- 2026-12-22 Tue 01:09 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Relação</title>
@@ -62,18 +62,18 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org5a5eddd">Definição Formal</a></li>
-<li><a href="#orgbe0520e">Operações Fundamentais</a></li>
-<li><a href="#orgbacad17">Propriedades de Endorrelações (\(R \subseteq A \times A\))</a></li>
-<li><a href="#org3fc90ce">Teorema Elementar (Involução da Inversa)</a></li>
-<li><a href="#orgeb6b410">Realizações Computacionais e Formais</a></li>
-<li><a href="#org01aa206">Citada em</a></li>
+<li><a href="#org5c2ab0d">Definição Formal</a></li>
+<li><a href="#orga76df34">Operações Fundamentais</a></li>
+<li><a href="#orga3b42d4">Propriedades de Endorrelações (\(R \subseteq A \times A\))</a></li>
+<li><a href="#org295c910">Teorema Elementar (Involução da Inversa)</a></li>
+<li><a href="#org2e52c57">Realizações Computacionais e Formais</a></li>
+<li><a href="#org3c0d22c">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org5a5eddd" class="outline-2">
-<h2 id="org5a5eddd">Definição Formal</h2>
-<div class="outline-text-2" id="text-org5a5eddd">
+<div id="outline-container-org5c2ab0d" class="outline-2">
+<h2 id="org5c2ab0d">Definição Formal</h2>
+<div class="outline-text-2" id="text-org5c2ab0d">
 <p>
 Sejam \(A\) e \(B\) dois conjuntos. Uma <b><b>relação binária</b></b> \(R\) de \(A\) em \(B\) é um subconjunto do produto cartesiano \(A \times B\):
 \[R \subseteq A \times B.\]
@@ -81,9 +81,9 @@ Escrevemos \(a \mathrel{R} b\) (ou \((a, b) \in R\)) para indicar que \(a \in A\
 </p>
 </div>
 </div>
-<div id="outline-container-orgbe0520e" class="outline-2">
-<h2 id="orgbe0520e">Operações Fundamentais</h2>
-<div class="outline-text-2" id="text-orgbe0520e">
+<div id="outline-container-orga76df34" class="outline-2">
+<h2 id="orga76df34">Operações Fundamentais</h2>
+<div class="outline-text-2" id="text-orga76df34">
 <ol class="org-ol">
 <li><b>Relação Identidade (\(\mathrm{id}_A\)):</b>
 \[\mathrm{id}_A = \{ (a, a) \mid a \in A \}.\]</li>
@@ -94,9 +94,9 @@ Escrevemos \(a \mathrel{R} b\) (ou \((a, b) \in R\)) para indicar que \(a \in A\
 </ol>
 </div>
 </div>
-<div id="outline-container-orgbacad17" class="outline-2">
-<h2 id="orgbacad17">Propriedades de Endorrelações (\(R \subseteq A \times A\))</h2>
-<div class="outline-text-2" id="text-orgbacad17">
+<div id="outline-container-orga3b42d4" class="outline-2">
+<h2 id="orga3b42d4">Propriedades de Endorrelações (\(R \subseteq A \times A\))</h2>
+<div class="outline-text-2" id="text-orga3b42d4">
 <ul class="org-ul">
 <li><b>Reflexiva:</b> \(\forall a \in A,\; (a, a) \in R\) (equivalente a \(\mathrm{id}_A \subseteq R\)).</li>
 <li><b>Simétrica:</b> \(\forall a, b \in A,\; (a, b) \in R \implies (b, a) \in R\) (equivalente a \(R = R^{-1}\)).</li>
@@ -105,9 +105,9 @@ Escrevemos \(a \mathrel{R} b\) (ou \((a, b) \in R\)) para indicar que \(a \in A\
 </ul>
 </div>
 </div>
-<div id="outline-container-org3fc90ce" class="outline-2">
-<h2 id="org3fc90ce">Teorema Elementar (Involução da Inversa)</h2>
-<div class="outline-text-2" id="text-org3fc90ce">
+<div id="outline-container-org295c910" class="outline-2">
+<h2 id="org295c910">Teorema Elementar (Involução da Inversa)</h2>
+<div class="outline-text-2" id="text-org295c910">
 <p>
 <b>Proposição.</b> Para toda relação \(R \subseteq A \times B\), vale \((R^{-1})^{-1} = R\).
 </p>
@@ -118,9 +118,9 @@ Escrevemos \(a \mathrel{R} b\) (ou \((a, b) \in R\)) para indicar que \(a \in A\
 </p>
 </div>
 </div>
-<div id="outline-container-orgeb6b410" class="outline-2">
-<h2 id="orgeb6b410">Realizações Computacionais e Formais</h2>
-<div class="outline-text-2" id="text-orgeb6b410">
+<div id="outline-container-org2e52c57" class="outline-2">
+<h2 id="org2e52c57">Realizações Computacionais e Formais</h2>
+<div class="outline-text-2" id="text-org2e52c57">
 <ul class="org-ul">
 <li>Especificação equacional em Maude: <a href="/estudo/conceitos/relacoes-em-maude.html">Relações em Maude</a></li>
 <li>Formalização dependente e provas em Lean 4: <a href="/estudo/conceitos/relacoes-em-lean-4.html">Relações em Lean 4</a></li>
@@ -128,9 +128,9 @@ Escrevemos \(a \mathrel{R} b\) (ou \((a, b) \in R\)) para indicar que \(a \in A\
 </ul>
 </div>
 </div>
-<div id="outline-container-org01aa206" class="outline-2">
-<h2 id="org01aa206">Citada em</h2>
-<div class="outline-text-2" id="text-org01aa206">
+<div id="outline-container-org3c0d22c" class="outline-2">
+<h2 id="org3c0d22c">Citada em</h2>
+<div class="outline-text-2" id="text-org3c0d22c">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/conjunto.html">Conjunto</a></li>
 <li><a href="/estudo/conceitos/produto-cartesiano.html">Produto Cartesiano</a></li>
