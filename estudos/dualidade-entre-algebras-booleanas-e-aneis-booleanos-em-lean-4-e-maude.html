@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 01:09 -->
+<!-- 2026-12-22 Tue 01:18 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Dualidade entre Álgebras Booleanas e Anéis Booleanos em Lean 4 e Maude</title>
@@ -62,39 +62,39 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd5b60f7">Visão Geral: A Ponte Lógica-Algébrica (Lang, Capítulos I e II)</a></li>
-<li><a href="#org8e70479">Especificação Parametrizada em Maude (<code>THEORY</code> e <code>VIEW</code>)</a></li>
-<li><a href="#orgf53326e">Estruturas Algébricas e Equivalência em Lean 4</a>
+<li><a href="#orgbcc24d8">Visão Geral: A Ponte Lógica-Algébrica (Lang, Capítulos I e II)</a></li>
+<li><a href="#orgdcbc297">Especificação Parametrizada em Maude (<code>THEORY</code> e <code>VIEW</code>)</a></li>
+<li><a href="#org79d01c0">Estruturas Algébricas e Equivalência em Lean 4</a>
 <ul>
-<li><a href="#orgc6f02c0">Importação e Hierarquia de Anéis Booleanos</a></li>
-<li><a href="#orge4a6079">Álgebra Booleana Abstrata</a></li>
+<li><a href="#orge67cb43">Importação e Hierarquia de Anéis Booleanos</a></li>
+<li><a href="#org5e89800">Álgebra Booleana Abstrata</a></li>
 </ul>
 </li>
-<li><a href="#orga89e1e4">Teoremas Fundamentais da Equivalência de Stone (Provas em LaTeX e Lean 4)</a>
+<li><a href="#org47b331e">Teoremas Fundamentais da Equivalência de Stone (Provas em LaTeX e Lean 4)</a>
 <ul>
-<li><a href="#orgaa09ac2">Metodologia de Prova no Lean 4 para Classes Abstratas</a></li>
-<li><a href="#orgb3286dd">1. Característica \(2\) em Qualquer Anel Booleano (\(x + x = 0\))</a>
+<li><a href="#org86d45cb">Metodologia de Prova no Lean 4 para Classes Abstratas</a></li>
+<li><a href="#org7b22c4a">1. Característica \(2\) em Qualquer Anel Booleano (\(x + x = 0\))</a>
 <ul>
-<li><a href="#orgccf47e9">Prova Matemática (LaTeX)</a></li>
-<li><a href="#org1e0299b">Implementação em Lean 4</a></li>
+<li><a href="#org41cc193">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org4367c00">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#orgbef06eb">2. Funtor de Conversão: Todo Anel Booleano é uma Álgebra Booleana</a>
+<li><a href="#orgb56ff21">2. Funtor de Conversão: Todo Anel Booleano é uma Álgebra Booleana</a>
 <ul>
-<li><a href="#org7e93718">Prova Matemática (LaTeX)</a></li>
-<li><a href="#orga658454">Implementação em Lean 4</a></li>
+<li><a href="#orgc513581">Prova Matemática (LaTeX)</a></li>
+<li><a href="#org425df05">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#org73d8d6b">3. Instanciação Concreta: <code>TruthValue</code> como <code>BooleanRing</code> e <code>BoolAlg</code></a></li>
+<li><a href="#org98f7677">3. Instanciação Concreta: <code>TruthValue</code> como <code>BooleanRing</code> e <code>BoolAlg</code></a></li>
 </ul>
 </li>
-<li><a href="#orgfba6dda">Próximo Passo: Conexão com o Motor Computacional em Rust</a></li>
+<li><a href="#org87ef94d">Próximo Passo: Conexão com o Motor Computacional em Rust</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgd5b60f7" class="outline-2">
-<h2 id="orgd5b60f7">Visão Geral: A Ponte Lógica-Algébrica (Lang, Capítulos I e II)</h2>
-<div class="outline-text-2" id="text-orgd5b60f7">
+<div id="outline-container-orgbcc24d8" class="outline-2">
+<h2 id="orgbcc24d8">Visão Geral: A Ponte Lógica-Algébrica (Lang, Capítulos I e II)</h2>
+<div class="outline-text-2" id="text-orgbcc24d8">
 <p>
 Nos dois estudos anteriores, construímos o tipo indutivo <code>TruthValue</code> e provamos suas leis lógicas (\(\land, \lor, \neg, \Rightarrow, \Leftrightarrow\)) e aritméticas (\(\oplus\)). Neste documento, damos o passo estrutural de <b><b>Álgebra Abstrata</b></b>:
 </p>
@@ -106,9 +106,9 @@ Nos dois estudos anteriores, construímos o tipo indutivo <code>TruthValue</code
 </ol>
 </div>
 </div>
-<div id="outline-container-org8e70479" class="outline-2">
-<h2 id="org8e70479">Especificação Parametrizada em Maude (<code>THEORY</code> e <code>VIEW</code>)</h2>
-<div class="outline-text-2" id="text-org8e70479">
+<div id="outline-container-orgdcbc297" class="outline-2">
+<h2 id="orgdcbc297">Especificação Parametrizada em Maude (<code>THEORY</code> e <code>VIEW</code>)</h2>
+<div class="outline-text-2" id="text-orgdcbc297">
 <p>
 Em Maude, estruturas algébricas abstratas são modeladas como <b><b>teorias</b></b> (<code>th</code>) e conectadas a modelos concretos através de <b><b>visões</b></b> (<code>view</code>). Abaixo definimos a teoria de um Anel Booleano e a visão que interpreta <code>Truth-Value</code> como um Anel Booleano:
 </p>
@@ -139,16 +139,16 @@ endv
 </div>
 </div>
 </div>
-<div id="outline-container-orgf53326e" class="outline-2">
-<h2 id="orgf53326e">Estruturas Algébricas e Equivalência em Lean 4</h2>
-<div class="outline-text-2" id="text-orgf53326e">
+<div id="outline-container-org79d01c0" class="outline-2">
+<h2 id="org79d01c0">Estruturas Algébricas e Equivalência em Lean 4</h2>
+<div class="outline-text-2" id="text-org79d01c0">
 <p>
 No Lean 4, o papel das <code>theories</code> e <code>views</code> do Maude é desempenhado por <code>class</code> e <code>instance</code>. Importamos os módulos anteriores e definimos a hierarquia algébrica do Capítulo II do Lang.
 </p>
 </div>
-<div id="outline-container-orgc6f02c0" class="outline-3">
-<h3 id="orgc6f02c0">Importação e Hierarquia de Anéis Booleanos</h3>
-<div class="outline-text-3" id="text-orgc6f02c0">
+<div id="outline-container-orge67cb43" class="outline-3">
+<h3 id="orge67cb43">Importação e Hierarquia de Anéis Booleanos</h3>
+<div class="outline-text-3" id="text-orge67cb43">
 <div class="org-src-container">
 <pre class="src src-lean4">import TruthValues
 import BooleanAlgebra
@@ -178,9 +178,9 @@ class BooleanRing (R : Type u) extends CommRing R where
 </div>
 </div>
 </div>
-<div id="outline-container-orge4a6079" class="outline-3">
-<h3 id="orge4a6079">Álgebra Booleana Abstrata</h3>
-<div class="outline-text-3" id="text-orge4a6079">
+<div id="outline-container-org5e89800" class="outline-3">
+<h3 id="org5e89800">Álgebra Booleana Abstrata</h3>
+<div class="outline-text-3" id="text-org5e89800">
 <p>
 Definimos também a estrutura de Álgebra Booleana pelos axiomas equacionais de Huntington/Reticulado Complementado:
 </p>
@@ -208,13 +208,13 @@ class BoolAlg (B : Type u) where
 </div>
 </div>
 </div>
-<div id="outline-container-orga89e1e4" class="outline-2">
-<h2 id="orga89e1e4">Teoremas Fundamentais da Equivalência de Stone (Provas em LaTeX e Lean 4)</h2>
-<div class="outline-text-2" id="text-orga89e1e4">
+<div id="outline-container-org47b331e" class="outline-2">
+<h2 id="org47b331e">Teoremas Fundamentais da Equivalência de Stone (Provas em LaTeX e Lean 4)</h2>
+<div class="outline-text-2" id="text-org47b331e">
 </div>
-<div id="outline-container-orgaa09ac2" class="outline-3">
-<h3 id="orgaa09ac2">Metodologia de Prova no Lean 4 para Classes Abstratas</h3>
-<div class="outline-text-3" id="text-orgaa09ac2">
+<div id="outline-container-org86d45cb" class="outline-3">
+<h3 id="org86d45cb">Metodologia de Prova no Lean 4 para Classes Abstratas</h3>
+<div class="outline-text-3" id="text-org86d45cb">
 <p>
 Diferente dos documentos anteriores — onde provávamos fatos sobre um tipo concreto (<code>TruthValue</code>) abrindo casos (<code>cases</code>) — aqui provamos teoremas <b><b>universais sobre qualquer tipo abstrato <code>R</code></b></b> equipado com <code>[BooleanRing R]</code>. Como <code>R</code> é desconhecido, a tática <code>cases</code> não se aplica; utilizamos exclusivamente reescrita algébrica (<code>rw</code>), cálculo equacional (<code>calc</code>) e propriedades de anéis.
 </p>
@@ -224,13 +224,13 @@ Diferente dos documentos anteriores — onde provávamos fatos sobre um tipo con
 </p>
 </div>
 </div>
-<div id="outline-container-orgb3286dd" class="outline-3">
-<h3 id="orgb3286dd">1. Característica \(2\) em Qualquer Anel Booleano (\(x + x = 0\))</h3>
-<div class="outline-text-3" id="text-orgb3286dd">
+<div id="outline-container-org7b22c4a" class="outline-3">
+<h3 id="org7b22c4a">1. Característica \(2\) em Qualquer Anel Booleano (\(x + x = 0\))</h3>
+<div class="outline-text-3" id="text-org7b22c4a">
 </div>
-<div id="outline-container-orgccf47e9" class="outline-4">
-<h4 id="orgccf47e9">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-orgccf47e9">
+<div id="outline-container-org41cc193" class="outline-4">
+<h4 id="org41cc193">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-org41cc193">
 <p>
 <b>Teorema 1.1 (Característica \(2\)).</b> Seja \((R, +, \cdot, 0, 1)\) um anel booleano. Então, para todo \(x \in R\), tem-se \(x + x = 0\) e, consequentemente, \(-x = x\).
 </p>
@@ -244,9 +244,9 @@ Por fim, somando \(-x\) a \(x + x = 0\), concluímos \(x = -x\). \(\blacksquare\
 </p>
 </div>
 </div>
-<div id="outline-container-org1e0299b" class="outline-4">
-<h4 id="org1e0299b">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-org1e0299b">
+<div id="outline-container-org4367c00" class="outline-4">
+<h4 id="org4367c00">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org4367c00">
 <div class="org-src-container">
 <pre class="src src-lean4">section BooleanRingProperties
 variable {R : Type u} [BooleanRing R]
@@ -289,13 +289,13 @@ end BooleanRingProperties
 </div>
 </div>
 </div>
-<div id="outline-container-orgbef06eb" class="outline-3">
-<h3 id="orgbef06eb">2. Funtor de Conversão: Todo Anel Booleano é uma Álgebra Booleana</h3>
-<div class="outline-text-3" id="text-orgbef06eb">
+<div id="outline-container-orgb56ff21" class="outline-3">
+<h3 id="orgb56ff21">2. Funtor de Conversão: Todo Anel Booleano é uma Álgebra Booleana</h3>
+<div class="outline-text-3" id="text-orgb56ff21">
 </div>
-<div id="outline-container-org7e93718" class="outline-4">
-<h4 id="org7e93718">Prova Matemática (LaTeX)</h4>
-<div class="outline-text-4" id="text-org7e93718">
+<div id="outline-container-orgc513581" class="outline-4">
+<h4 id="orgc513581">Prova Matemática (LaTeX)</h4>
+<div class="outline-text-4" id="text-orgc513581">
 <p>
 <b>Teorema 2.1 (Indução da Estrutura Booleana).</b> Dado um anel booleano \((R, +, \cdot, 0, 1)\), defina sobre \(R\):
 \[a \sqcap b := a \cdot b, \qquad a \sqcup b := a + b + (a \cdot b), \qquad \neg a := 1 + a, \qquad \bot := 0, \qquad \top := 1.\]
@@ -309,9 +309,9 @@ Então \((R, \sqcap, \sqcup, \neg, \bot, \top)\) satisfaz as leis de absorção 
 </ol>
 </div>
 </div>
-<div id="outline-container-orga658454" class="outline-4">
-<h4 id="orga658454">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-orga658454">
+<div id="outline-container-org425df05" class="outline-4">
+<h4 id="org425df05">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org425df05">
 <p>
 Provamos formalmente as leis de complementaridade e absorção para qualquer <code>[BooleanRing R]</code>:
 </p>
@@ -357,9 +357,9 @@ end InducedBoolAlg
 </div>
 </div>
 </div>
-<div id="outline-container-org73d8d6b" class="outline-3">
-<h3 id="org73d8d6b">3. Instanciação Concreta: <code>TruthValue</code> como <code>BooleanRing</code> e <code>BoolAlg</code></h3>
-<div class="outline-text-3" id="text-org73d8d6b">
+<div id="outline-container-org98f7677" class="outline-3">
+<h3 id="org98f7677">3. Instanciação Concreta: <code>TruthValue</code> como <code>BooleanRing</code> e <code>BoolAlg</code></h3>
+<div class="outline-text-3" id="text-org98f7677">
 <p>
 Fechamos o ciclo conectando o tipo indutivo <code>TruthValue</code> (definido no primeiro documento) às duas estruturas algébricas abstratas:
 </p>
@@ -411,9 +411,9 @@ end StrangeAlgebras.BooleanDuality
 </div>
 </div>
 </div>
-<div id="outline-container-orgfba6dda" class="outline-2">
-<h2 id="orgfba6dda">Próximo Passo: Conexão com o Motor Computacional em Rust</h2>
-<div class="outline-text-2" id="text-orgfba6dda">
+<div id="outline-container-org87ef94d" class="outline-2">
+<h2 id="org87ef94d">Próximo Passo: Conexão com o Motor Computacional em Rust</h2>
+<div class="outline-text-2" id="text-org87ef94d">
 <p>
 Com <code>TruthValue</code> formalmente instanciado como <code>BooleanRing</code> e <code>BoolAlg</code> em Lean 4, o próximo passo natural no repositório `strange-algebra` é implementar em Rust o anel booleano generalizado \(\mathbb{F}_2^n\) (vetores de bits e funções booleanas / Forma Normal Algébrica — ANF) para computar polinômios de Zhegalkin sobre variáveis booleanas.
 </p>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 01:09 -->
+<!-- 2026-12-22 Tue 01:18 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Processadores de Linguagem</title>
@@ -61,20 +61,20 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org8d8fa02">Java</a></li>
-<li><a href="#orge1fa5b0">Estrutura de um Compilador</a>
+<li><a href="#orga594adf">Java</a></li>
+<li><a href="#org9c53a07">Estrutura de um Compilador</a>
 <ul>
-<li><a href="#org8fb8171">Análise</a></li>
-<li><a href="#org1caa8c6">Síntese</a></li>
-<li><a href="#orga7548a6">Otimização Independente de Máquina</a></li>
+<li><a href="#org6212871">Análise</a></li>
+<li><a href="#org255f425">Síntese</a></li>
+<li><a href="#org5fbf289">Otimização Independente de Máquina</a></li>
 </ul>
 </li>
-<li><a href="#orgde30590">Fases da Compilação</a>
+<li><a href="#orga80d667">Fases da Compilação</a>
 <ul>
-<li><a href="#org591935e">Análise Léxica</a></li>
+<li><a href="#orgfcde611">Análise Léxica</a></li>
 </ul>
 </li>
-<li><a href="#orgf9e7eab">Referências</a></li>
+<li><a href="#orgeee0718">Referências</a></li>
 </ul>
 </div>
 </nav>
@@ -106,14 +106,14 @@ Um <b>interpretador</b> <b>não</b> traduz um programa em linguagem fonte para u
 </ol>
 
 
-<figure id="orgc7b31c8">
+<figure id="org7ed9875">
 <img src="fig 1.5 a-language-processing-system.png" alt="fig 1.5 a-language-processing-system.png">
 
 </figure>
-<div id="outline-container-org8d8fa02" class="outline-2">
-<h2 id="org8d8fa02">Java</h2>
-<div class="outline-text-2" id="text-org8d8fa02">
-<div class="citacao" id="org1d6709e">
+<div id="outline-container-orga594adf" class="outline-2">
+<h2 id="orga594adf">Java</h2>
+<div class="outline-text-2" id="text-orga594adf">
+<div class="citacao" id="org00a2cc9">
 <blockquote>
 <p>
 <b>Example 1.1</b>: Java language processors combine compilation and interpretation, as shown in Fig. 1.4. A Java source program may first be compiled into an intermediate form called bytecodes. The bytecodes are then interpreted by a virtual machine. A benefit of this arrangement is that bytecodes compiled on one machine can be interpreted on another machine, perhaps across a network.
@@ -125,9 +125,9 @@ In order to achieve faster processing of inputs to outputs, some Java compilers,
 </div>
 </div>
 </div>
-<div id="outline-container-orge1fa5b0" class="outline-2">
-<h2 id="orge1fa5b0">Estrutura de um Compilador</h2>
-<div class="outline-text-2" id="text-orge1fa5b0">
+<div id="outline-container-org9c53a07" class="outline-2">
+<h2 id="org9c53a07">Estrutura de um Compilador</h2>
+<div class="outline-text-2" id="text-org9c53a07">
 <p>
 Um compilador pode ser dividido em duas etapas: <b>análise</b> e <b>síntese</b>. Chamamos aos elementos da etapa de <i>análise</i> de <b>front-end</b> do compilador; e <b>back-end</b>, à <i>síntese</i> do compilador.
 </p>
@@ -137,7 +137,7 @@ Um compilador pode ser dividido em duas etapas: <b>análise</b> e <b>síntese</b
 </p>
 
 
-<figure id="org6ea632d">
+<figure id="org2a0650b">
 <img src="fig 1.6 phases-of-a-compiler.png" alt="fig 1.6 phases-of-a-compiler.png">
 
 </figure>
@@ -146,10 +146,10 @@ Um compilador pode ser dividido em duas etapas: <b>análise</b> e <b>síntese</b
 Na prática, algumas etapas são agrupadas e algumas <i>representações intermediárias</i> entre determinadas etapas não precisam ser construídas. Não é necessário, então, que a saída de uma etapa esteja em uma forma de representação (e.g. linguagem) distinta da de entrada. 
 </p>
 </div>
-<div id="outline-container-org8fb8171" class="outline-3">
-<h3 id="org8fb8171">Análise</h3>
-<div class="outline-text-3" id="text-org8fb8171">
-<div class="citacao" id="org2604761">
+<div id="outline-container-org6212871" class="outline-3">
+<h3 id="org6212871">Análise</h3>
+<div class="outline-text-3" id="text-org6212871">
+<div class="citacao" id="orgb8c05b8">
 <blockquote>
 <p>
 The analysis part breaks up the source program into constituent pieces and imposes a grammatical structure on them. It then uses this structure to create an intermediate representation of the source program. If the analysis part detects that the source program is either syntactically ill formed or semantically unsound, then it must provide informative messages, so the user can take corrective action. The analysis part also collects information about the source program and stores it in a data structure called a symbol table, which is passed along with the intermediate representation to the synthesis part.
@@ -160,10 +160,10 @@ The analysis part breaks up the source program into constituent pieces and impos
 </div>
 </div>
 </div>
-<div id="outline-container-org1caa8c6" class="outline-3">
-<h3 id="org1caa8c6">Síntese</h3>
-<div class="outline-text-3" id="text-org1caa8c6">
-<div class="citacao" id="org5bff978">
+<div id="outline-container-org255f425" class="outline-3">
+<h3 id="org255f425">Síntese</h3>
+<div class="outline-text-3" id="text-org255f425">
+<div class="citacao" id="orgcc52ef6">
 <blockquote>
 <p>
 The synthesis part constructs the desired target program from the intermediate representation and the information in the symbol table. The analysis part is often called the front end of the compiler; the synthesis part is the back end.
@@ -174,22 +174,27 @@ The synthesis part constructs the desired target program from the intermediate r
 </div>
 </div>
 </div>
-<div id="outline-container-orga7548a6" class="outline-3">
-<h3 id="orga7548a6">Otimização Independente de Máquina</h3>
-<div class="outline-text-3" id="text-orga7548a6">
+<div id="outline-container-org5fbf289" class="outline-3">
+<h3 id="org5fbf289">Otimização Independente de Máquina</h3>
+<div class="outline-text-3" id="text-org5fbf289">
 <p>
 Alguns compiladores possuem uma <i>fase</i> entre o <i>front-</i> e o <i>back-end</i>. Esta é uma <b>etapa de otimização</b> através da qual são realizadas <b>transformações</b> sobre a <b>representaçõo intermediária</b> <code>[do programa-fonte]</code> para que as fases seguintes possam produzir um <b>programa-alvo melhor</b> (do que seria produzido sem as otimizações). <b>É uma fase otimizatória, portanto, é opcional.</b>
 </p>
 </div>
 </div>
 </div>
-<div id="outline-container-orgde30590" class="outline-2">
-<h2 id="orgde30590">Fases da Compilação</h2>
-<div class="outline-text-2" id="text-orgde30590">
+<div id="outline-container-orga80d667" class="outline-2">
+<h2 id="orga80d667">Fases da Compilação</h2>
+<div class="outline-text-2" id="text-orga80d667">
+
+<figure id="org81e4712">
+<img src="comp-fases.png" alt="comp-fases.png">
+
+</figure>
 </div>
-<div id="outline-container-org591935e" class="outline-3">
-<h3 id="org591935e">Análise Léxica</h3>
-<div class="outline-text-3" id="text-org591935e">
+<div id="outline-container-orgfcde611" class="outline-3">
+<h3 id="orgfcde611">Análise Léxica</h3>
+<div class="outline-text-3" id="text-orgfcde611">
 <p>
 \( \text{alias} \) <i>scanning</i>.
 O <b>analisador léxico</b> varre o programa-fonte enquanto <i>vetor de caracteres</i> e agrupa os caracteres em sequências de caracteres com algum sentido comum, <b>lexemes</b>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 28.3</cite>
@@ -209,9 +214,9 @@ A <i>lista de pares</i> passa para a próxima etapa.
 </div>
 </div>
 </div>
-<div id="outline-container-orgf9e7eab" class="outline-2">
-<h2 id="orgf9e7eab">Referências</h2>
-<div class="outline-text-2" id="text-orgf9e7eab">
+<div id="outline-container-orgeee0718" class="outline-2">
+<h2 id="orgeee0718">Referências</h2>
+<div class="outline-text-2" id="text-orgeee0718">
 <ul class="org-ul">
 <li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
 </ul>

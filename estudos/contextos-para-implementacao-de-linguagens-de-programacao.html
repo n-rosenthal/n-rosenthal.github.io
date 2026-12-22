@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 01:09 -->
+<!-- 2026-12-22 Tue 01:18 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Contextos para Implementação de Linguagens de Programação</title>
@@ -62,84 +62,84 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org6812a8c">Definições</a>
+<li><a href="#orge941f83">Definições</a>
 <ul>
-<li><a href="#org50f98f6">Binding</a></li>
-<li><a href="#org1e4dc57">Contexto</a></li>
-<li><a href="#orgec16b84">Contextos persistentes</a></li>
-<li><a href="#orgc7f6192">Sombreamento</a></li>
+<li><a href="#orgbf6ae6e">Binding</a></li>
+<li><a href="#org3f05ba4">Contexto</a></li>
+<li><a href="#org5dcf918">Contextos persistentes</a></li>
+<li><a href="#org81e6677">Sombreamento</a></li>
 </ul>
 </li>
-<li><a href="#org2999b18">Implementação</a>
+<li><a href="#org86ddf17">Implementação</a>
 <ul>
-<li><a href="#orga71aac5">Reutilização de LinkedList</a></li>
-<li><a href="#orgfbd72e3">Representação de Context</a></li>
-<li><a href="#orgfe1e705">Responsabilidades</a></li>
+<li><a href="#orgc74e1f6">Reutilização de LinkedList</a></li>
+<li><a href="#org2479540">Representação de Context</a></li>
+<li><a href="#orgacfcb42">Responsabilidades</a></li>
 </ul>
 </li>
-<li><a href="#orga37f8e9">Operações</a>
+<li><a href="#org4b1b07c">Operações</a>
 <ul>
-<li><a href="#org0505f6a">Construção</a></li>
-<li><a href="#orga806a83">Extensão</a></li>
-<li><a href="#orgcc5d758">Consulta por identificador</a></li>
-<li><a href="#orge314fa9">Consulta por índice</a></li>
-<li><a href="#org9a850a1">Iteração</a></li>
+<li><a href="#orgc528f13">Construção</a></li>
+<li><a href="#orge09c097">Extensão</a></li>
+<li><a href="#orga6ba0e8">Consulta por identificador</a></li>
+<li><a href="#org56f64dc">Consulta por índice</a></li>
+<li><a href="#orgc94fe9f">Iteração</a></li>
 </ul>
 </li>
-<li><a href="#org47e49ad">Contextos genéricos</a>
+<li><a href="#org6d803b4">Contextos genéricos</a>
 <ul>
-<li><a href="#orgb9466a0">Contexto de tipos</a></li>
-<li><a href="#org223228c">Contexto de valores</a></li>
-<li><a href="#orgc909c39">Contexto de termos</a></li>
-<li><a href="#orgcb3a8f5">Contexto de substituições</a></li>
-<li><a href="#orgb64e537">Ambiente de execução</a></li>
+<li><a href="#orgb49f3b3">Contexto de tipos</a></li>
+<li><a href="#orge8c0176">Contexto de valores</a></li>
+<li><a href="#orgc96ee56">Contexto de termos</a></li>
+<li><a href="#orgd453d04">Contexto de substituições</a></li>
+<li><a href="#org3ec0157">Ambiente de execução</a></li>
 </ul>
 </li>
-<li><a href="#org646656f">Relação com a semântica formal</a>
+<li><a href="#org7e17862">Relação com a semântica formal</a>
 <ul>
-<li><a href="#org013c976">Julgamentos de tipagem</a></li>
-<li><a href="#orge951007">Avaliação</a></li>
-<li><a href="#org71877a0">Escopos lexicais</a></li>
+<li><a href="#org5862c97">Julgamentos de tipagem</a></li>
+<li><a href="#org410fc4e">Avaliação</a></li>
+<li><a href="#orge4ab824">Escopos lexicais</a></li>
 </ul>
 </li>
-<li><a href="#org2eae5c6">Índices de De Bruijn</a></li>
-<li><a href="#org7fbf6b9">Estratégias de armazenamento</a>
+<li><a href="#orgcb71cc2">Índices de De Bruijn</a></li>
+<li><a href="#org5a60759">Estratégias de armazenamento</a>
 <ul>
-<li><a href="#org9b2e7a7">LinkedList</a></li>
-<li><a href="#orgcafea7b">HashMap</a></li>
+<li><a href="#orgcf2e1ca">LinkedList</a></li>
+<li><a href="#orgb5ec640">HashMap</a></li>
 </ul>
 </li>
-<li><a href="#org1448c6f">Testes e propriedades</a>
+<li><a href="#orgddf99fa">Testes e propriedades</a>
 <ul>
-<li><a href="#orgd441e8b">Persistência</a></li>
-<li><a href="#orgbdb6562">Sombreamento</a></li>
-<li><a href="#orgb0f9f70">Indexação</a></li>
-<li><a href="#org5ad7279">Ordem de iteração</a></li>
-<li><a href="#org24c825c">Igualdade</a></li>
+<li><a href="#orgfd64510">Persistência</a></li>
+<li><a href="#org7328d1c">Sombreamento</a></li>
+<li><a href="#orgf95e21b">Indexação</a></li>
+<li><a href="#org36cd0c7">Ordem de iteração</a></li>
+<li><a href="#org839594a">Igualdade</a></li>
 </ul>
 </li>
-<li><a href="#org16534a3">Decisões de implementação</a></li>
-<li><a href="#org45485a6">Referências internas</a></li>
-<li><a href="#orgc24c431">Próximos passos</a>
+<li><a href="#org80fcb33">Decisões de implementação</a></li>
+<li><a href="#org10f0d2f">Referências internas</a></li>
+<li><a href="#org527cce7">Próximos passos</a>
 <ul>
-<li><a href="#orga936a08"><span class="todo TODO">TODO</span> Revisar a interface abstrata e suas restrições de tipos.</a></li>
-<li><a href="#org47ee1fc"><span class="todo TODO">TODO</span> Integrar os contextos ao sistema de tipagem.</a></li>
-<li><a href="#orga5a7eb7"><span class="todo TODO">TODO</span> Integrar os contextos à semântica operacional.</a></li>
-<li><a href="#org490da1f"><span class="todo TODO">TODO</span> Verificar a compatibilidade com termos nameless.</a></li>
-<li><a href="#org1118109"><span class="todo TODO">TODO</span> Implementar suporte a representação LaTeX.</a></li>
-<li><a href="#org2aa5b6f"><span class="todo TODO">TODO</span> Consolidar testes de persistência, sombreamento e indexação.</a></li>
+<li><a href="#org826ae64"><span class="todo TODO">TODO</span> Revisar a interface abstrata e suas restrições de tipos.</a></li>
+<li><a href="#org8b12339"><span class="todo TODO">TODO</span> Integrar os contextos ao sistema de tipagem.</a></li>
+<li><a href="#org1566aa5"><span class="todo TODO">TODO</span> Integrar os contextos à semântica operacional.</a></li>
+<li><a href="#org0ac2ff2"><span class="todo TODO">TODO</span> Verificar a compatibilidade com termos nameless.</a></li>
+<li><a href="#org50ed420"><span class="todo TODO">TODO</span> Implementar suporte a representação LaTeX.</a></li>
+<li><a href="#org089a252"><span class="todo TODO">TODO</span> Consolidar testes de persistência, sombreamento e indexação.</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org6812a8c" class="outline-2">
-<h2 id="org6812a8c">Definições</h2>
-<div class="outline-text-2" id="text-org6812a8c">
+<div id="outline-container-orge941f83" class="outline-2">
+<h2 id="orge941f83">Definições</h2>
+<div class="outline-text-2" id="text-orge941f83">
 </div>
-<div id="outline-container-org50f98f6" class="outline-3">
-<h3 id="org50f98f6">Binding</h3>
-<div class="outline-text-3" id="text-org50f98f6">
+<div id="outline-container-orgbf6ae6e" class="outline-3">
+<h3 id="orgbf6ae6e">Binding</h3>
+<div class="outline-text-3" id="text-orgbf6ae6e">
 <p>
 Um <i>binding</i> é uma associação entre um identificador e uma informação.
 </p>
@@ -169,9 +169,9 @@ O valor associado pode representar:
 </ul>
 </div>
 </div>
-<div id="outline-container-org1e4dc57" class="outline-3">
-<h3 id="org1e4dc57">Contexto</h3>
-<div class="outline-text-3" id="text-org1e4dc57">
+<div id="outline-container-org3f05ba4" class="outline-3">
+<h3 id="org3f05ba4">Contexto</h3>
+<div class="outline-text-3" id="text-org3f05ba4">
 <p>
 Um contexto é uma coleção de bindings que registra informações necessárias
 à interpretação de uma expressão.
@@ -202,9 +202,9 @@ A associação recém-adicionada passa a ser a mais recente.
 </p>
 </div>
 </div>
-<div id="outline-container-orgec16b84" class="outline-3">
-<h3 id="orgec16b84">Contextos persistentes</h3>
-<div class="outline-text-3" id="text-orgec16b84">
+<div id="outline-container-org5dcf918" class="outline-3">
+<h3 id="org5dcf918">Contextos persistentes</h3>
+<div class="outline-text-3" id="text-org5dcf918">
 <p>
 Um contexto persistente é uma estrutura na qual operações de extensão
 produzem novos contextos sem modificar os anteriores.
@@ -226,9 +226,9 @@ cada extensão pode representar a entrada em um novo escopo.
 </p>
 </div>
 </div>
-<div id="outline-container-orgc7f6192" class="outline-3">
-<h3 id="orgc7f6192">Sombreamento</h3>
-<div class="outline-text-3" id="text-orgc7f6192">
+<div id="outline-container-org81e6677" class="outline-3">
+<h3 id="org81e6677">Sombreamento</h3>
+<div class="outline-text-3" id="text-org81e6677">
 <p>
 Sombreamento ocorre quando uma associação mais recente utiliza um
 identificador já presente no contexto.
@@ -267,13 +267,13 @@ de ser o resultado da consulta nominal.
 </div>
 </div>
 </div>
-<div id="outline-container-org2999b18" class="outline-2">
-<h2 id="org2999b18">Implementação</h2>
-<div class="outline-text-2" id="text-org2999b18">
+<div id="outline-container-org86ddf17" class="outline-2">
+<h2 id="org86ddf17">Implementação</h2>
+<div class="outline-text-2" id="text-org86ddf17">
 </div>
-<div id="outline-container-orga71aac5" class="outline-3">
-<h3 id="orga71aac5">Reutilização de LinkedList</h3>
-<div class="outline-text-3" id="text-orga71aac5">
+<div id="outline-container-orgc74e1f6" class="outline-3">
+<h3 id="orgc74e1f6">Reutilização de LinkedList</h3>
+<div class="outline-text-3" id="text-orgc74e1f6">
 <p>
 A estrutura <code>LinkedList&lt;T&gt;</code> já implementa uma lista encadeada persistente
 com armazenamento de nomes e valores.
@@ -324,9 +324,9 @@ responsabilidades.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfbd72e3" class="outline-3">
-<h3 id="orgfbd72e3">Representação de Context</h3>
-<div class="outline-text-3" id="text-orgfbd72e3">
+<div id="outline-container-org2479540" class="outline-3">
+<h3 id="org2479540">Representação de Context</h3>
+<div class="outline-text-3" id="text-org2479540">
 <p>
 A representação do contexto é deliberadamente simples:
 </p>
@@ -361,9 +361,9 @@ A associação entre nome e valor já é fornecida pela própria lista.
 </p>
 </div>
 </div>
-<div id="outline-container-orgfe1e705" class="outline-3">
-<h3 id="orgfe1e705">Responsabilidades</h3>
-<div class="outline-text-3" id="text-orgfe1e705">
+<div id="outline-container-orgacfcb42" class="outline-3">
+<h3 id="orgacfcb42">Responsabilidades</h3>
+<div class="outline-text-3" id="text-orgacfcb42">
 <p>
 A separação de responsabilidades é:
 </p>
@@ -411,13 +411,13 @@ O contexto não precisa conhecer a implementação dos nós.
 </div>
 </div>
 </div>
-<div id="outline-container-orga37f8e9" class="outline-2">
-<h2 id="orga37f8e9">Operações</h2>
-<div class="outline-text-2" id="text-orga37f8e9">
+<div id="outline-container-org4b1b07c" class="outline-2">
+<h2 id="org4b1b07c">Operações</h2>
+<div class="outline-text-2" id="text-org4b1b07c">
 </div>
-<div id="outline-container-org0505f6a" class="outline-3">
-<h3 id="org0505f6a">Construção</h3>
-<div class="outline-text-3" id="text-org0505f6a">
+<div id="outline-container-orgc528f13" class="outline-3">
+<h3 id="orgc528f13">Construção</h3>
+<div class="outline-text-3" id="text-orgc528f13">
 <p>
 Um contexto vazio é construído a partir de uma lista vazia:
 </p>
@@ -432,9 +432,9 @@ Um contexto vazio é construído a partir de uma lista vazia:
 </div>
 </div>
 </div>
-<div id="outline-container-orga806a83" class="outline-3">
-<h3 id="orga806a83">Extensão</h3>
-<div class="outline-text-3" id="text-orga806a83">
+<div id="outline-container-orge09c097" class="outline-3">
+<h3 id="orge09c097">Extensão</h3>
+<div class="outline-text-3" id="text-orge09c097">
 <p>
 A extensão delega a operação à lista:
 </p>
@@ -457,9 +457,9 @@ O contexto original não é modificado.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcc5d758" class="outline-3">
-<h3 id="orgcc5d758">Consulta por identificador</h3>
-<div class="outline-text-3" id="text-orgcc5d758">
+<div id="outline-container-orga6ba0e8" class="outline-3">
+<h3 id="orga6ba0e8">Consulta por identificador</h3>
+<div class="outline-text-3" id="text-orga6ba0e8">
 <p>
 A consulta nominal também é delegada:
 </p>
@@ -477,9 +477,9 @@ primeiro binding encontrado corresponde ao binding visível.
 </p>
 </div>
 </div>
-<div id="outline-container-orge314fa9" class="outline-3">
-<h3 id="orge314fa9">Consulta por índice</h3>
-<div class="outline-text-3" id="text-orge314fa9">
+<div id="outline-container-org56f64dc" class="outline-3">
+<h3 id="org56f64dc">Consulta por índice</h3>
+<div class="outline-text-3" id="text-org56f64dc">
 <p>
 A consulta por índice utiliza a ordem mais recente primeiro:
 </p>
@@ -499,9 +499,9 @@ Essa operação é adequada à implementação de índices de De Bruijn.
 </p>
 </div>
 </div>
-<div id="outline-container-org9a850a1" class="outline-3">
-<h3 id="org9a850a1">Iteração</h3>
-<div class="outline-text-3" id="text-org9a850a1">
+<div id="outline-container-orgc94fe9f" class="outline-3">
+<h3 id="orgc94fe9f">Iteração</h3>
+<div class="outline-text-3" id="text-orgc94fe9f">
 <p>
 A iteração preserva as duas ordens úteis:
 </p>
@@ -535,16 +535,16 @@ primeiro pode ser mais apropriada.
 </div>
 </div>
 </div>
-<div id="outline-container-org47e49ad" class="outline-2">
-<h2 id="org47e49ad">Contextos genéricos</h2>
-<div class="outline-text-2" id="text-org47e49ad">
+<div id="outline-container-org6d803b4" class="outline-2">
+<h2 id="org6d803b4">Contextos genéricos</h2>
+<div class="outline-text-2" id="text-org6d803b4">
 <p>
 A abstração pode ser utilizada para diferentes categorias de informação.
 </p>
 </div>
-<div id="outline-container-orgb9466a0" class="outline-3">
-<h3 id="orgb9466a0">Contexto de tipos</h3>
-<div class="outline-text-3" id="text-orgb9466a0">
+<div id="outline-container-orgb49f3b3" class="outline-3">
+<h3 id="orgb49f3b3">Contexto de tipos</h3>
+<div class="outline-text-3" id="text-orgb49f3b3">
 <p>
 \[
   \Gamma = [x_1:T_1,\ldots,x_n:T_n]
@@ -568,9 +568,9 @@ Utilização:
 </div>
 </div>
 </div>
-<div id="outline-container-org223228c" class="outline-3">
-<h3 id="org223228c">Contexto de valores</h3>
-<div class="outline-text-3" id="text-org223228c">
+<div id="outline-container-orge8c0176" class="outline-3">
+<h3 id="orge8c0176">Contexto de valores</h3>
+<div class="outline-text-3" id="text-orge8c0176">
 <p>
 \[
   \rho = [x_1 \mapsto v_1,\ldots,x_n \mapsto v_n]
@@ -583,9 +583,9 @@ Utilização:
 </div>
 </div>
 </div>
-<div id="outline-container-orgc909c39" class="outline-3">
-<h3 id="orgc909c39">Contexto de termos</h3>
-<div class="outline-text-3" id="text-orgc909c39">
+<div id="outline-container-orgc96ee56" class="outline-3">
+<h3 id="orgc96ee56">Contexto de termos</h3>
+<div class="outline-text-3" id="text-orgc96ee56">
 <div class="org-src-container">
 <pre class="src src-rust">pub type TermContext&lt;T&gt; = Context&lt;T&gt;;
 </pre>
@@ -597,9 +597,9 @@ identificadores.
 </p>
 </div>
 </div>
-<div id="outline-container-orgcb3a8f5" class="outline-3">
-<h3 id="orgcb3a8f5">Contexto de substituições</h3>
-<div class="outline-text-3" id="text-orgcb3a8f5">
+<div id="outline-container-orgd453d04" class="outline-3">
+<h3 id="orgd453d04">Contexto de substituições</h3>
+<div class="outline-text-3" id="text-orgd453d04">
 <div class="org-src-container">
 <pre class="src src-rust">pub type SubstitutionContext&lt;S&gt; = Context&lt;S&gt;;
 </pre>
@@ -610,9 +610,9 @@ Pode representar associações utilizadas durante operações de substituição.
 </p>
 </div>
 </div>
-<div id="outline-container-orgb64e537" class="outline-3">
-<h3 id="orgb64e537">Ambiente de execução</h3>
-<div class="outline-text-3" id="text-orgb64e537">
+<div id="outline-container-org3ec0157" class="outline-3">
+<h3 id="org3ec0157">Ambiente de execução</h3>
+<div class="outline-text-3" id="text-org3ec0157">
 <div class="org-src-container">
 <pre class="src src-rust">pub type Environment&lt;V&gt; = Context&lt;V&gt;;
 </pre>
@@ -624,13 +624,13 @@ Um ambiente de execução associa variáveis a valores.
 </div>
 </div>
 </div>
-<div id="outline-container-org646656f" class="outline-2">
-<h2 id="org646656f">Relação com a semântica formal</h2>
-<div class="outline-text-2" id="text-org646656f">
+<div id="outline-container-org7e17862" class="outline-2">
+<h2 id="org7e17862">Relação com a semântica formal</h2>
+<div class="outline-text-2" id="text-org7e17862">
 </div>
-<div id="outline-container-org013c976" class="outline-3">
-<h3 id="org013c976">Julgamentos de tipagem</h3>
-<div class="outline-text-3" id="text-org013c976">
+<div id="outline-container-org5862c97" class="outline-3">
+<h3 id="org5862c97">Julgamentos de tipagem</h3>
+<div class="outline-text-3" id="text-org5862c97">
 <p>
 Um julgamento de tipagem tem a forma:
 </p>
@@ -662,9 +662,9 @@ premissa.
 </p>
 </div>
 </div>
-<div id="outline-container-orge951007" class="outline-3">
-<h3 id="orge951007">Avaliação</h3>
-<div class="outline-text-3" id="text-orge951007">
+<div id="outline-container-org410fc4e" class="outline-3">
+<h3 id="org410fc4e">Avaliação</h3>
+<div class="outline-text-3" id="text-org410fc4e">
 <p>
 Na semântica operacional, um ambiente pode ser representado por:
 </p>
@@ -686,9 +686,9 @@ A avaliação de uma variável utiliza o ambiente:
 </p>
 </div>
 </div>
-<div id="outline-container-org71877a0" class="outline-3">
-<h3 id="org71877a0">Escopos lexicais</h3>
-<div class="outline-text-3" id="text-org71877a0">
+<div id="outline-container-orge4ab824" class="outline-3">
+<h3 id="orge4ab824">Escopos lexicais</h3>
+<div class="outline-text-3" id="text-orge4ab824">
 <p>
 A persistência permite representar diferentes escopos sem modificar
 ambientes anteriores.
@@ -722,9 +722,9 @@ Cada ambiente preserva a estrutura anterior.
 </div>
 </div>
 </div>
-<div id="outline-container-org2eae5c6" class="outline-2">
-<h2 id="org2eae5c6">Índices de De Bruijn</h2>
-<div class="outline-text-2" id="text-org2eae5c6">
+<div id="outline-container-orgcb71cc2" class="outline-2">
+<h2 id="orgcb71cc2">Índices de De Bruijn</h2>
+<div class="outline-text-2" id="text-orgcb71cc2">
 <p>
 Índices de De Bruijn substituem nomes de variáveis por índices que
 representam a distância até a abstração correspondente.
@@ -792,13 +792,13 @@ deslocamento, substituição e interpretação de termos nameless.
 </p>
 </div>
 </div>
-<div id="outline-container-org7fbf6b9" class="outline-2">
-<h2 id="org7fbf6b9">Estratégias de armazenamento</h2>
-<div class="outline-text-2" id="text-org7fbf6b9">
+<div id="outline-container-org5a60759" class="outline-2">
+<h2 id="org5a60759">Estratégias de armazenamento</h2>
+<div class="outline-text-2" id="text-org5a60759">
 </div>
-<div id="outline-container-org9b2e7a7" class="outline-3">
-<h3 id="org9b2e7a7">LinkedList</h3>
-<div class="outline-text-3" id="text-org9b2e7a7">
+<div id="outline-container-orgcf2e1ca" class="outline-3">
+<h3 id="orgcf2e1ca">LinkedList</h3>
+<div class="outline-text-3" id="text-orgcf2e1ca">
 <p>
 A implementação baseada em lista persistente é apropriada quando:
 </p>
@@ -812,9 +812,9 @@ A implementação baseada em lista persistente é apropriada quando:
 </ul>
 </div>
 </div>
-<div id="outline-container-orgcafea7b" class="outline-3">
-<h3 id="orgcafea7b">HashMap</h3>
-<div class="outline-text-3" id="text-orgcafea7b">
+<div id="outline-container-orgb5ec640" class="outline-3">
+<h3 id="orgb5ec640">HashMap</h3>
+<div class="outline-text-3" id="text-orgb5ec640">
 <p>
 A implementação baseada em mapa é apropriada quando:
 </p>
@@ -833,16 +833,16 @@ intercambiáveis sem que suas diferenças sejam explicitadas.
 </div>
 </div>
 </div>
-<div id="outline-container-org1448c6f" class="outline-2">
-<h2 id="org1448c6f">Testes e propriedades</h2>
-<div class="outline-text-2" id="text-org1448c6f">
+<div id="outline-container-orgddf99fa" class="outline-2">
+<h2 id="orgddf99fa">Testes e propriedades</h2>
+<div class="outline-text-2" id="text-orgddf99fa">
 <p>
 A implementação deve verificar as seguintes propriedades.
 </p>
 </div>
-<div id="outline-container-orgd441e8b" class="outline-3">
-<h3 id="orgd441e8b">Persistência</h3>
-<div class="outline-text-3" id="text-orgd441e8b">
+<div id="outline-container-orgfd64510" class="outline-3">
+<h3 id="orgfd64510">Persistência</h3>
+<div class="outline-text-3" id="text-orgfd64510">
 <p>
 A extensão não modifica o contexto original:
 </p>
@@ -864,9 +864,9 @@ quando a extensão adiciona uma associação nova.
 </p>
 </div>
 </div>
-<div id="outline-container-orgbdb6562" class="outline-3">
-<h3 id="orgbdb6562">Sombreamento</h3>
-<div class="outline-text-3" id="text-orgbdb6562">
+<div id="outline-container-org7328d1c" class="outline-3">
+<h3 id="org7328d1c">Sombreamento</h3>
+<div class="outline-text-3" id="text-org7328d1c">
 <p>
 Uma associação mais recente deve prevalecer na consulta nominal:
 </p>
@@ -880,9 +880,9 @@ Uma associação mais recente deve prevalecer na consulta nominal:
 </p>
 </div>
 </div>
-<div id="outline-container-orgb0f9f70" class="outline-3">
-<h3 id="orgb0f9f70">Indexação</h3>
-<div class="outline-text-3" id="text-orgb0f9f70">
+<div id="outline-container-orgf95e21b" class="outline-3">
+<h3 id="orgf95e21b">Indexação</h3>
+<div class="outline-text-3" id="text-orgf95e21b">
 <p>
 O índice zero deve representar o binding mais recente:
 </p>
@@ -900,17 +900,17 @@ considerando a sequência de extensões.
 </p>
 </div>
 </div>
-<div id="outline-container-org5ad7279" class="outline-3">
-<h3 id="org5ad7279">Ordem de iteração</h3>
-<div class="outline-text-3" id="text-org5ad7279">
+<div id="outline-container-org36cd0c7" class="outline-3">
+<h3 id="org36cd0c7">Ordem de iteração</h3>
+<div class="outline-text-3" id="text-org36cd0c7">
 <p>
 As operações de iteração devem respeitar as convenções documentadas.
 </p>
 </div>
 </div>
-<div id="outline-container-org24c825c" class="outline-3">
-<h3 id="org24c825c">Igualdade</h3>
-<div class="outline-text-3" id="text-org24c825c">
+<div id="outline-container-org839594a" class="outline-3">
+<h3 id="org839594a">Igualdade</h3>
+<div class="outline-text-3" id="text-org839594a">
 <p>
 A igualdade estrutural deve considerar os nomes, os valores e a ordem
 dos bindings.
@@ -918,9 +918,9 @@ dos bindings.
 </div>
 </div>
 </div>
-<div id="outline-container-org16534a3" class="outline-2">
-<h2 id="org16534a3">Decisões de implementação</h2>
-<div class="outline-text-2" id="text-org16534a3">
+<div id="outline-container-org80fcb33" class="outline-2">
+<h2 id="org80fcb33">Decisões de implementação</h2>
+<div class="outline-text-2" id="text-org80fcb33">
 <ol class="org-ol">
 <li><code>Context&lt;B&gt;</code> utiliza <code>LinkedList&lt;B&gt;</code>.</li>
 <li>A lista é a única responsável por armazenar os nomes e os valores.</li>
@@ -937,32 +937,32 @@ especializações da abstração genérica.</li>
 </ol>
 </div>
 </div>
-<div id="outline-container-org45485a6" class="outline-2">
-<h2 id="org45485a6">Referências internas</h2>
+<div id="outline-container-org10f0d2f" class="outline-2">
+<h2 id="org10f0d2f">Referências internas</h2>
 </div>
 
-<div id="outline-container-orgc24c431" class="outline-2">
-<h2 id="orgc24c431">Próximos passos</h2>
-<div class="outline-text-2" id="text-orgc24c431">
+<div id="outline-container-org527cce7" class="outline-2">
+<h2 id="org527cce7">Próximos passos</h2>
+<div class="outline-text-2" id="text-org527cce7">
 </div>
-<div id="outline-container-orga936a08" class="outline-3">
-<h3 id="orga936a08"><span class="todo TODO">TODO</span> Revisar a interface abstrata e suas restrições de tipos.</h3>
+<div id="outline-container-org826ae64" class="outline-3">
+<h3 id="org826ae64"><span class="todo TODO">TODO</span> Revisar a interface abstrata e suas restrições de tipos.</h3>
 </div>
-<div id="outline-container-org47ee1fc" class="outline-3">
-<h3 id="org47ee1fc"><span class="todo TODO">TODO</span> Integrar os contextos ao sistema de tipagem.</h3>
+<div id="outline-container-org8b12339" class="outline-3">
+<h3 id="org8b12339"><span class="todo TODO">TODO</span> Integrar os contextos ao sistema de tipagem.</h3>
 </div>
-<div id="outline-container-orga5a7eb7" class="outline-3">
-<h3 id="orga5a7eb7"><span class="todo TODO">TODO</span> Integrar os contextos à semântica operacional.</h3>
+<div id="outline-container-org1566aa5" class="outline-3">
+<h3 id="org1566aa5"><span class="todo TODO">TODO</span> Integrar os contextos à semântica operacional.</h3>
 </div>
-<div id="outline-container-org490da1f" class="outline-3">
-<h3 id="org490da1f"><span class="todo TODO">TODO</span> Verificar a compatibilidade com termos nameless.</h3>
+<div id="outline-container-org0ac2ff2" class="outline-3">
+<h3 id="org0ac2ff2"><span class="todo TODO">TODO</span> Verificar a compatibilidade com termos nameless.</h3>
 </div>
-<div id="outline-container-org1118109" class="outline-3">
-<h3 id="org1118109"><span class="todo TODO">TODO</span> Implementar suporte a representação LaTeX.</h3>
+<div id="outline-container-org50ed420" class="outline-3">
+<h3 id="org50ed420"><span class="todo TODO">TODO</span> Implementar suporte a representação LaTeX.</h3>
 </div>
-<div id="outline-container-org2aa5b6f" class="outline-3">
-<h3 id="org2aa5b6f"><span class="todo TODO">TODO</span> Consolidar testes de persistência, sombreamento e indexação.</h3>
-<div class="outline-text-3" id="text-org2aa5b6f">
+<div id="outline-container-org089a252" class="outline-3">
+<h3 id="org089a252"><span class="todo TODO">TODO</span> Consolidar testes de persistência, sombreamento e indexação.</h3>
+<div class="outline-text-3" id="text-org089a252">
 <span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="estudo"></span>
 <span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="programming-languages"></span>
 <span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="semantics"></span>

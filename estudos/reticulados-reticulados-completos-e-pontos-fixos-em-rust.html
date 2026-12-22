@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 01:09 -->
+<!-- 2026-12-22 Tue 01:18 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Reticulados, Reticulados Completos e Pontos Fixos em Rust</title>
@@ -62,34 +62,34 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org1559276">Implementação</a>
+<li><a href="#org612ec54">Implementação</a>
 <ul>
-<li><a href="#orgab8b787">Importações</a></li>
-<li><a href="#org81b2008">Fundamentos e Erros</a></li>
-<li><a href="#orgffd9728">Traço <code>Lattice</code> e Reticulados Finitos (<code>LatticeSet</code>)</a></li>
-<li><a href="#org8391fd9">Reticulados Completos e Teorema de Representação de Birkhoff</a></li>
-<li><a href="#org56770b3">Teorema do Ponto Fixo de Knaster-Tarski</a></li>
-<li><a href="#orgce1d36d">Representações</a>
+<li><a href="#org8e6c5b3">Importações</a></li>
+<li><a href="#org6bb6428">Fundamentos e Erros</a></li>
+<li><a href="#orga8a8479">Traço <code>Lattice</code> e Reticulados Finitos (<code>LatticeSet</code>)</a></li>
+<li><a href="#org95cd2b9">Reticulados Completos e Teorema de Representação de Birkhoff</a></li>
+<li><a href="#org33fa7c2">Teorema do Ponto Fixo de Knaster-Tarski</a></li>
+<li><a href="#org491b64a">Representações</a>
 <ul>
-<li><a href="#org8e48254"><code>Display</code></a></li>
+<li><a href="#orge6bab55"><code>Display</code></a></li>
 </ul>
 </li>
-<li><a href="#orgb09b7ae">Suíte de Verificação (<code>cargo test</code>)</a></li>
+<li><a href="#orgdb4cfed">Suíte de Verificação (<code>cargo test</code>)</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org1559276" class="outline-2">
-<h2 id="org1559276">Implementação</h2>
-<div class="outline-text-2" id="text-org1559276">
+<div id="outline-container-org612ec54" class="outline-2">
+<h2 id="org612ec54">Implementação</h2>
+<div class="outline-text-2" id="text-org612ec54">
 <p>
 Este módulo aprofunda o estudo das ordens parciais introduzindo <b>reticulados</b> (<i>lattices</i>), <b>reticulados completos</b>, a representação de Birkhoff via conjuntos inferiores e o <b>Teorema do Ponto Fixo de Knaster-Tarski</b>, fundamental para semântica denotacional, análise de fluxo de dados e lógica modal.
 </p>
 </div>
-<div id="outline-container-orgab8b787" class="outline-3">
-<h3 id="orgab8b787">Importações</h3>
-<div class="outline-text-3" id="text-orgab8b787">
+<div id="outline-container-org8e6c5b3" class="outline-3">
+<h3 id="org8e6c5b3">Importações</h3>
+<div class="outline-text-3" id="text-org8e6c5b3">
 <div class="org-src-container">
 <pre class="src src-rust">use std::collections::{BTreeSet, HashSet};
 use std::error::Error;
@@ -102,9 +102,9 @@ use crate::{OrderError, PartialOrderSet, PreorderSet, Relation};
 </div>
 </div>
 </div>
-<div id="outline-container-org81b2008" class="outline-3">
-<h3 id="org81b2008">Fundamentos e Erros</h3>
-<div class="outline-text-3" id="text-org81b2008">
+<div id="outline-container-org6bb6428" class="outline-3">
+<h3 id="org6bb6428">Fundamentos e Erros</h3>
+<div class="outline-text-3" id="text-org6bb6428">
 <p>
 Seja \( (L, \le) \) uma ordem parcial:
 </p>
@@ -183,9 +183,9 @@ impl Error for LatticeError {}
 </div>
 </div>
 </div>
-<div id="outline-container-orgffd9728" class="outline-3">
-<h3 id="orgffd9728">Traço <code>Lattice</code> e Reticulados Finitos (<code>LatticeSet</code>)</h3>
-<div class="outline-text-3" id="text-orgffd9728">
+<div id="outline-container-orga8a8479" class="outline-3">
+<h3 id="orga8a8479">Traço <code>Lattice</code> e Reticulados Finitos (<code>LatticeSet</code>)</h3>
+<div class="outline-text-3" id="text-orga8a8479">
 <p>
 Do ponto de vista algébrico, um reticulado pode ser caracterizado tanto pela ordem \( (L, \le) \) quanto por duas operações binárias comutativas, associativas e idempotentes \( (\wedge, \vee) \) ligadas pelas <b>leis de absorção</b>:
 </p>
@@ -379,9 +379,9 @@ impl&lt;T: Eq + Hash + Clone&gt; LatticeSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org8391fd9" class="outline-3">
-<h3 id="org8391fd9">Reticulados Completos e Teorema de Representação de Birkhoff</h3>
-<div class="outline-text-3" id="text-org8391fd9">
+<div id="outline-container-org95cd2b9" class="outline-3">
+<h3 id="org95cd2b9">Reticulados Completos e Teorema de Representação de Birkhoff</h3>
+<div class="outline-text-3" id="text-org95cd2b9">
 <p>
 Um reticulado completo <code>CompleteLatticeSet&lt;T&gt;</code> garante a existência de \( \bot \), \( \top \), \( \bigwedge X \) e \( \bigvee X \) para todo \( X \subseteq L \), além de permitir testar se um elemento \( x \in L \) possui <b>complemento</b> \( y \in L \) (\( x \wedge y = \bot \) e \( x \vee y = \top \)).
 </p>
@@ -559,9 +559,9 @@ impl&lt;T: Ord + Hash + Clone&gt; PartialOrderSet&lt;T&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org56770b3" class="outline-3">
-<h3 id="org56770b3">Teorema do Ponto Fixo de Knaster-Tarski</h3>
-<div class="outline-text-3" id="text-org56770b3">
+<div id="outline-container-org33fa7c2" class="outline-3">
+<h3 id="org33fa7c2">Teorema do Ponto Fixo de Knaster-Tarski</h3>
+<div class="outline-text-3" id="text-org33fa7c2">
 <p>
 Seja \( (L, \le) \) um reticulado completo e \( f: L \to L \) um endomorfismo monótono (\( x \le y \implies f(x) \le f(y) \)). O <b>Teorema de Knaster-Tarski</b> afirma que o conjunto dos pontos fixos:
 </p>
@@ -677,13 +677,13 @@ Em particular, os pontos fixos extremos admitem caracterizações fechadas a par
 </div>
 </div>
 </div>
-<div id="outline-container-orgce1d36d" class="outline-3">
-<h3 id="orgce1d36d">Representações</h3>
-<div class="outline-text-3" id="text-orgce1d36d">
+<div id="outline-container-org491b64a" class="outline-3">
+<h3 id="org491b64a">Representações</h3>
+<div class="outline-text-3" id="text-org491b64a">
 </div>
-<div id="outline-container-org8e48254" class="outline-4">
-<h4 id="org8e48254"><code>Display</code></h4>
-<div class="outline-text-4" id="text-org8e48254">
+<div id="outline-container-orge6bab55" class="outline-4">
+<h4 id="orge6bab55"><code>Display</code></h4>
+<div class="outline-text-4" id="text-orge6bab55">
 <div class="org-src-container">
 <pre class="src src-rust">impl&lt;T: Eq + Hash + fmt::Display&gt; fmt::Display for LatticeSet&lt;T&gt; {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
@@ -702,9 +702,9 @@ impl&lt;T: Eq + Hash + fmt::Display&gt; fmt::Display for CompleteLatticeSet&lt;T
 </div>
 </div>
 </div>
-<div id="outline-container-orgb09b7ae" class="outline-3">
-<h3 id="orgb09b7ae">Suíte de Verificação (<code>cargo test</code>)</h3>
-<div class="outline-text-3" id="text-orgb09b7ae">
+<div id="outline-container-orgdb4cfed" class="outline-3">
+<h3 id="orgdb4cfed">Suíte de Verificação (<code>cargo test</code>)</h3>
+<div class="outline-text-3" id="text-orgdb4cfed">
 <div class="org-src-container">
 <pre class="src src-rust">#[cfg(test)]
 mod tests {
