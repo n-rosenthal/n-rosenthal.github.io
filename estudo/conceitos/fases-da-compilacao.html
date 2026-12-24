@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Fases da Compilação</title>
@@ -29,15 +29,15 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org9782b24">(<code>imagem</code>) <i>fases de um compilador</i></a></li>
-<li><a href="#org1c5c306">(<code>imagem</code>) <i>fases e representações intermediárias</i></a></li>
-<li><a href="#org8ee5c5f"><code>conceito/Fase de Otimização Independente de Máquina</code></a></li>
-<li><a href="#org723fb92">Referências</a></li>
-<li><a href="#org0ff8533">Citada em</a></li>
+<li><a href="#orgc406270">(<code>imagem</code>) <i>fases de um compilador</i></a></li>
+<li><a href="#org126b89e">(<code>imagem</code>) <i>fases e representações intermediárias</i></a></li>
+<li><a href="#org676937b"><code>conceito/Fase de Otimização Independente de Máquina</code></a></li>
+<li><a href="#orgbafe330">Referências</a></li>
+<li><a href="#orgebc2bc1">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div class="teorema" id="orgf83ebe9">
+<div class="teorema" id="orgfe55a2d">
 <p>
 Durante as <a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">etapas da <i>análise</i> e da <i>síntese</i> em um compilador</a>, percebemos que este opera <b>em uma sequência de fases</b>. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 4.5</cite>
 </p>
@@ -48,34 +48,34 @@ Durante as <a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">et
 <li>na prática, diversas fases podem ser agrupadas em uma só fase;</li>
 <li>não é necessário que, para <b>toda</b> fase, a <i>representação</i> de entrada seja diferente da <i>representação</i> ("<code>formato</code>") da saída.</li>
 </ol>
-<div id="outline-container-org9782b24" class="outline-2">
-<h2 id="org9782b24">(<code>imagem</code>) <i>fases de um compilador</i></h2>
-<div class="outline-text-2" id="text-org9782b24">
+<div id="outline-container-orgc406270" class="outline-2">
+<h2 id="orgc406270">(<code>imagem</code>) <i>fases de um compilador</i></h2>
+<div class="outline-text-2" id="text-orgc406270">
 
-<figure id="org50afa24">
+<figure id="orgffe10dd">
 <img src="compilers--phases-of-a-compiler.png" alt="compilers--phases-of-a-compiler.png">
 
 </figure>
 </div>
 </div>
-<div id="outline-container-org1c5c306" class="outline-2">
-<h2 id="org1c5c306">(<code>imagem</code>) <i>fases e representações intermediárias</i></h2>
-<div class="outline-text-2" id="text-org1c5c306">
+<div id="outline-container-org126b89e" class="outline-2">
+<h2 id="org126b89e">(<code>imagem</code>) <i>fases e representações intermediárias</i></h2>
+<div class="outline-text-2" id="text-org126b89e">
 <p>
 Exemplo para um comando de atribuição.
 </p>
 
 
-<figure id="org0d0155d">
+<figure id="org339a822">
 <img src="compilers--translation-of-an-assignment-statement.png" alt="compilers--translation-of-an-assignment-statement.png">
 
 </figure>
 </div>
 </div>
-<div id="outline-container-org8ee5c5f" class="outline-2">
-<h2 id="org8ee5c5f"><code>conceito/Fase de Otimização Independente de Máquina</code></h2>
-<div class="outline-text-2" id="text-org8ee5c5f">
-<div class="citacao" id="orgea43b64">
+<div id="outline-container-org676937b" class="outline-2">
+<h2 id="org676937b"><code>conceito/Fase de Otimização Independente de Máquina</code></h2>
+<div class="outline-text-2" id="text-org676937b">
+<div class="citacao" id="org7d95884">
 <blockquote>
 <p>
 Some compilers have a machine-independent optimization phase between the front end and the back end. The purpose of this optimization phase is to perform transformations on the intermediate representation, so that the back end can produce a better target program than it would have otherwise produced from an unoptimized intermediate representation. Since optimization is optional, one or the other of the two optimization phases shown in Fig. 1.6 may be missing.
@@ -86,17 +86,17 @@ Some compilers have a machine-independent optimization phase between the front e
 </div>
 </div>
 </div>
-<div id="outline-container-org723fb92" class="outline-2">
-<h2 id="org723fb92">Referências</h2>
-<div class="outline-text-2" id="text-org723fb92">
+<div id="outline-container-orgbafe330" class="outline-2">
+<h2 id="orgbafe330">Referências</h2>
+<div class="outline-text-2" id="text-orgbafe330">
 <ul class="org-ul">
 <li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org0ff8533" class="outline-2">
-<h2 id="org0ff8533">Citada em</h2>
-<div class="outline-text-2" id="text-org0ff8533">
+<div id="outline-container-orgebc2bc1" class="outline-2">
+<h2 id="orgebc2bc1">Citada em</h2>
+<div class="outline-text-2" id="text-orgebc2bc1">
 <ul class="backlinks">
 <li><a href="/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">Índice de Anotações em Teoria dos Compiladores</a></li>
 </ul>

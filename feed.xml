@@ -4,7 +4,61 @@
   <link href="https://n-rosenthal.github.io/feed.xml" rel="self"/>
   <link href="https://n-rosenthal.github.io/"/>
   <id>https://n-rosenthal.github.io/</id>
-  <updated>2026-12-22T00:00:00Z</updated>
+  <updated>2026-12-24T00:00:00Z</updated>
+  <entry>
+    <title>Tradução direcionada à Sintaxe</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/traducao-direcionada-a-sintaxe.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/traducao-direcionada-a-sintaxe.html</id>
+    <updated>2026-12-24T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Agrupamento das Fases de Compilação em Passes</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/agrupamento-das-fases-de-compilacao-em-passes.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/agrupamento-das-fases-de-compilacao-em-passes.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Análise Semântica</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/analise-semantica.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/analise-semantica.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Análise Sintática</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/analise-sintatica.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/analise-sintatica.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Fase de Otimização de Código, entre a Análise e a Síntese</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/fase-de-otimizacao-de-codigo-entre-a-analise-e-a-sintese.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/fase-de-otimizacao-de-codigo-entre-a-analise-e-a-sintese.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Geração de Código Intermediário</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/geracao-de-codigo-intermediario.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/geracao-de-codigo-intermediario.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Geração de Código</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/geracao-de-codigo.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/geracao-de-codigo.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>Gerenência da Tabela de Símbolos em Compiladores</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/gerenencia-da-tabela-de-simbolos-em-compiladores.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/gerenencia-da-tabela-de-simbolos-em-compiladores.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
+  <entry>
+    <title>keyword register em C</title>
+    <link href="https://n-rosenthal.github.io/estudo/conceitos/keyword-register-em-c.html"/>
+    <id>https://n-rosenthal.github.io/estudo/conceitos/keyword-register-em-c.html</id>
+    <updated>2026-12-23T00:00:00Z</updated>
+  </entry>
   <entry>
     <title>Análise e Síntese em Compiladores</title>
     <link href="https://n-rosenthal.github.io/estudo/conceitos/analise-e-sintese-em-compiladores.html"/>
@@ -137,68 +191,5 @@
     <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-function-application.html</id>
     <updated>2026-11-28T00:00:00Z</updated>
     <summary>Definição relacional de função (totalidade e unicidade), injetividade, sobrejetividade, bijetividade e decomposição canônica</summary>
-  </entry>
-  <entry>
-    <title>(definition-2) Operações e Propriedades de Relações</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-relation-operations.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-relation-operations.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de relação identidade, relação inversa, composição de relações e propriedades de endorrelações</summary>
-  </entry>
-  <entry>
-    <title>(definition-5) Operações Conjuntistas</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-set-operations.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-set-operations.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de união, interseção, diferença, complemento e leis de De Morgan sobre conjuntos</summary>
-  </entry>
-  <entry>
-    <title>(definition-1) Conjunto</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-set.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-set.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de conjunto, relação de pertinência, extensionalidade e subconjuntos</summary>
-  </entry>
-  <entry>
-    <title>(definition-5) Subconjunto fechado sob uma operação binária</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset-closed-under-a-binary-relation.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset-closed-under-a-binary-relation.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de subconjunto fechado sob uma operação binária qualquer</summary>
-  </entry>
-  <entry>
-    <title>(definition-3) Subconjunto</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-1-subset.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de subconjunto, inclusão estrita, conjunto das partes e propriedades de pré-ordem/ordem parcial</summary>
-  </entry>
-  <entry>
-    <title>(definition-5) Operação Binária</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/definition-2-binary-operation.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/definition-2-binary-operation.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de lei de composição interna, associatividade, comutatividade, elemento neutro e inversos</summary>
-  </entry>
-  <entry>
-    <title>(definition-1) Grupo</title>
-    <link href="https://n-rosenthal.github.io/estudo/conceitos/defition-1-group.html"/>
-    <id>https://n-rosenthal.github.io/estudo/conceitos/defition-1-group.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição formal de grupo e grupo abeliano segundo Serge Lang (Cap. I, §1), leis de cancelamento e inverso do produto</summary>
-  </entry>
-  <entry>
-    <title>(definition-1) Relação Binária</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-binary-relation.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-binary-relation.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição a partir de conjuntos para relação binária</summary>
-  </entry>
-  <entry>
-    <title>(definition-4) Produto Cartesiano</title>
-    <link href="https://n-rosenthal.github.io/estudo/definicoes/definition-1-cartesian-product.html"/>
-    <id>https://n-rosenthal.github.io/estudo/definicoes/definition-1-cartesian-product.html</id>
-    <updated>2026-11-28T00:00:00Z</updated>
-    <summary>Definição de par ordenado, produto cartesiano de conjuntos e projeções canônicas</summary>
   </entry>
 </feed>

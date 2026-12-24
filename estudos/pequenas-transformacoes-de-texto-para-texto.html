@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>pequenas transformações sobre textos</title>
@@ -29,19 +29,19 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org99d00c6">Definição</a>
+<li><a href="#orgc5044ff">Definição</a>
 <ul>
-<li><a href="#org1e4e4af">example of <code>async-tokenize</code></a></li>
-<li><a href="#org31a77a6"><i>struct wrapper</i></a></li>
+<li><a href="#org3f50a6e">example of <code>async-tokenize</code></a></li>
+<li><a href="#org380c442"><i>struct wrapper</i></a></li>
 </ul>
 </li>
-<li><a href="#orga16c7aa">Tokenizador</a></li>
+<li><a href="#orgcb281bb">Tokenizador</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org99d00c6" class="outline-2">
-<h2 id="org99d00c6">Definição</h2>
-<div class="outline-text-2" id="text-org99d00c6">
+<div id="outline-container-orgc5044ff" class="outline-2">
+<h2 id="orgc5044ff">Definição</h2>
+<div class="outline-text-2" id="text-orgc5044ff">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;;; </span><span class="org-comment">text-transform.el --- Org text transformations -*- lexical-binding: t; -*-
 </span>
@@ -127,9 +127,9 @@ propagates an error if the subprocess fails or emits invalid JSON."</span>
 </pre>
 </div>
 </div>
-<div id="outline-container-org1e4e4af" class="outline-3">
-<h3 id="org1e4e4af">example of <code>async-tokenize</code></h3>
-<div class="outline-text-3" id="text-org1e4e4af">
+<div id="outline-container-org3f50a6e" class="outline-3">
+<h3 id="org3f50a6e">example of <code>async-tokenize</code></h3>
+<div class="outline-text-3" id="text-org3f50a6e">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(aio-defun demo ()
   <span class="org-string">"Tokenize a test string and return the tokens."</span>
@@ -169,9 +169,9 @@ propagates an error if the subprocess fails or emits invalid JSON."</span>
 </div>
 </div>
 </div>
-<div id="outline-container-org31a77a6" class="outline-3">
-<h3 id="org31a77a6"><i>struct wrapper</i></h3>
-<div class="outline-text-3" id="text-org31a77a6">
+<div id="outline-container-org380c442" class="outline-3">
+<h3 id="org380c442"><i>struct wrapper</i></h3>
+<div class="outline-text-3" id="text-org380c442">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(aio-defun transform-current-buffer ()
   <span class="org-string">"Tokenize all sections of the current buffer and report the counts."</span>
@@ -189,9 +189,9 @@ propagates an error if the subprocess fails or emits invalid JSON."</span>
 </div>
 </div>
 </div>
-<div id="outline-container-orga16c7aa" class="outline-2">
-<h2 id="orga16c7aa">Tokenizador</h2>
-<div class="outline-text-2" id="text-orga16c7aa">
+<div id="outline-container-orgcb281bb" class="outline-2">
+<h2 id="orgcb281bb">Tokenizador</h2>
+<div class="outline-text-2" id="text-orgcb281bb">
 <div class="org-src-container">
 <pre class="src src-python"><span class="org-doc">"""tokenizer.py &#8212; reads text from stdin, emits a JSON array of tokens on stdout.
 

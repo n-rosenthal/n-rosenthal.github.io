@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-24 Thu 14:39 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Geração de Código Intermediário</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Geração de Código Intermediário">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/geracao-de-codigo-intermediario.html">
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-12-23</span><span>atualizada em 2026-12-24</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Geração de Código Intermediário</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#orgaea3dee">Definição</a>
+<ul>
+<li><a href="#orgbde4fe1"><i>Three-Address Code</i></a></li>
+</ul>
+</li>
+<li><a href="#orga7be3e8">Referências</a></li>
+<li><a href="#orgef39272">Citada em</a></li>
+</ul>
+</div>
+</nav>
+<div id="outline-container-orgaea3dee" class="outline-2">
+<h2 id="orgaea3dee">Definição</h2>
+<div class="outline-text-2" id="text-orgaea3dee">
+<div class="citacao" id="org9a00232">
+<blockquote>
+<p>
+In the process of translating a source program into target code, a compiler may construct one or more intermediate representations, which can have a variety of forms. Syntax trees are a form of intermediate representation; they are commonly used during syntax and semantic analysis.
+</p>
+
+
+<p>
+After syntax and semantic analysis of the source program, many compilers generate an explicit low-level or machine-like intermediate representation, which we can think of as a program for an abstract machine. This intermediate representation should have two important properties: it should be easy to produce and it should be easy to translate into the target machine.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+<div id="outline-container-orgbde4fe1" class="outline-3">
+<h3 id="orgbde4fe1"><i>Three-Address Code</i></h3>
+<div class="outline-text-3" id="text-orgbde4fe1">
+<p>
+<code>Three-Address Code</code> é uma sequência de instruções semelhantes à <code>conceito/lingugaem de montagem</code> com três operadores por instrução. Cada operador pode agir como um <b>registrador</b>.
+</p>
+
+<div class="citacao" id="org06a7f7d">
+<blockquote>
+<p>
+There are several points worth noting about three-address instructions. First, each three-address assignment instruction has at most one operator on the right side. Thus, these instructions fix the order in which operations are to be done; the multiplication precedes the addition in the source program (1.1). Second, the compiler must generate a temporary name to hold the value computed by a three-address instruction. Third, some "three-address instructions" like the first and last in the sequence (1.3), above, have fewer than three operands.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-orga7be3e8" class="outline-2">
+<h2 id="orga7be3e8">Referências</h2>
+<div class="outline-text-2" id="text-orga7be3e8">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgef39272" class="outline-2">
+<h2 id="orgef39272">Citada em</h2>
+<div class="outline-text-2" id="text-orgef39272">
+<ul class="backlinks">
+<li><a href="/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">Índice de Anotações em Teoria dos Compiladores</a></li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

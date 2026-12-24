@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- 2026-12-24 Thu 14:39 -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Tradução direcionada à Sintaxe</title>
+<meta name="author" content="n-rosenthal" />
+<meta name="generator" content="Org Mode" />
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/estudo.css">
+<link rel="alternate" type="application/atom+xml" title="study-vault" href="/feed.xml">
+<script defer src="/js/grafo-local.js"></script>
+<link rel="stylesheet" href="/css/previa.css">
+<script defer src="/js/previa.js"></script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Tradução direcionada à Sintaxe">
+<meta property="og:description" content="">
+<meta property="og:url" content="https://n-rosenthal.github.io/estudo/conceitos/traducao-direcionada-a-sintaxe.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
+</head>
+<body>
+<div id="preamble" class="status">
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>4 min de leitura</span><span>criada em 2026-12-24</span><span>atualizada em 2026-12-24</span></div>
+</div>
+<div id="content" class="content">
+<header>
+<h1 class="title">Tradução direcionada à Sintaxe</h1>
+</header><nav id="table-of-contents" role="doc-toc">
+<h2>&Iacute;ndice</h2>
+<div id="text-table-of-contents" role="doc-toc">
+<ul>
+<li><a href="#org4874492">Definição</a>
+<ul>
+<li><a href="#org28b587d">Exemplo Inicial</a></li>
+</ul>
+</li>
+<li><a href="#org4b22f2f">Elementos necessários à construção de uma Árvore de Sintaxe</a>
+<ul>
+<li><a href="#org7d53641">Atributos</a></li>
+<li><a href="#orgbc0aca3">Esquemas de Tradução</a></li>
+</ul>
+</li>
+<li><a href="#orgb7aa29e">Notação Posfixial (<i>Postfix</i>)</a>
+<ul>
+<li><a href="#orgeccb8e6">Exemplos</a></li>
+</ul>
+</li>
+<li><a href="#org74106d4">Referências</a></li>
+</ul>
+</div>
+</nav>
+<p>
+:ID:       3531661f-c035-4882-ae44-36530734f9f1
+</p>
+<div id="outline-container-org4874492" class="outline-2">
+<h2 id="org4874492">Definição</h2>
+<div class="outline-text-2" id="text-org4874492">
+<div class="citacao" id="org145fcb9">
+<blockquote>
+<p>
+<b>Tradução orientada à sintaxe</b> é feita através do <i>agrupamento</i> (<code>by attaching</code>) <b>regras</b> ou <b>fragmentos de programa</b> à <b>produções da gramática</b>.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+<div id="outline-container-org28b587d" class="outline-3">
+<h3 id="org28b587d">Exemplo Inicial</h3>
+<div class="outline-text-3" id="text-org28b587d">
+<p>
+Considere \( \text{expr} \to \text{expr}_1 + \text{term} \). Aqui, \( \text{expr} \) é a <i>soma</i> de duas expressões \(  \text{expr}_1 \) e \( \text{term} \). <b>Podemos traduzir a <i>produção</i>,</b> \( expr \), <b>aproveitando sua <i>estrutura</i>,</b> \( \text{expr}_1 + \text{term} \):
+</p>
+
+<ol class="org-ol">
+<li><code>translate</code>  \( \text{expr}_1 \);</li>
+<li><code>translate</code>  \( \text{term} \);</li>
+<li><code>handle</code>     \( + \);</li>
+</ol>
+</div>
+</div>
+</div>
+<div id="outline-container-org4b22f2f" class="outline-2">
+<h2 id="org4b22f2f">Elementos necessários à construção de uma Árvore de Sintaxe</h2>
+<div class="outline-text-2" id="text-org4b22f2f">
+</div>
+<div id="outline-container-org7d53641" class="outline-3">
+<h3 id="org7d53641">Atributos</h3>
+<div class="outline-text-3" id="text-org7d53641">
+<p>
+Chamamos <b>atributo</b> a uma <i>quantidade</i> associada a um <i>constructo de programação</i>.
+</p>
+
+<div class="citacao" id="orge0dd45b">
+<blockquote>
+<p>
+<code>Examples of attributes</code> are <b>data types of expressions</b>, the <b>number of instructions in the generated code</b>, or the <b>location of the first instruction in the generated code for a construct</b>, <code>among many other possibilities</code>.
+</p>
+
+<p>
+Since we use grammar symbols (nonterminals and terminals) to represent programming constructs, we extend the notion of attributes from constructs to the symbols that represent them.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orgbc0aca3" class="outline-3">
+<h3 id="orgbc0aca3">Esquemas de Tradução</h3>
+<div class="outline-text-3" id="text-orgbc0aca3">
+<p>
+Um <b>esquema da tradução</b> <i>orientado à sintaxe</i> é uma <b>notação</b> para <b>agrupar</b> <b>fragmentos de programas</b> às <b>produções de uma gramática</b>.
+</p>
+
+<p>
+Os fragmentos de programa são <b>executados</b> quando a produção é utilizada <b>durante a análise sintática</b>.
+</p>
+
+<p>
+O <b>resultado combinado</b> da execução de todos esses fragmentos de programa, <b>na ordem induzida pela análise sintática</b>, <code>produz</code> a tradução do programa ao qual este processo de análise e síntese é aplicado. <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 53</cite>
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-orgb7aa29e" class="outline-2">
+<h2 id="orgb7aa29e">Notação Posfixial (<i>Postfix</i>)</h2>
+<div class="outline-text-2" id="text-orgb7aa29e">
+<p>
+#+begin<sub>definicao</sub>
+A <i>notação posfixial</i> (<b>postfix notation</b>) para uma expressão \( E \) é definida indutivamente conforme as regras:
+</p>
+
+<ol class="org-ol">
+<li>Se \( E \) é uma <b>variável</b> ou uma <b>constante</b>, então escrevemos a própria \( E \). ("<i>then the postfix notation for</i> \( E \) <i>is</i> \( E \) <i>itself</i>.</li>
+<li>Se \( E \) é uma expressão da forma \( E_1 \mathbf{op} E_2 \), onde \( \mathbf{op} \) é um <a href="/estudo/definicoes/definition-2-binary-operation.html">operador binário</a>.</li>
+<li>Se \( E \) é uma <i>expressão entre parênteses</i> da forma \( (E_1) \), então a notação posfixada para \( E \) é a mesma notação posfixada para \( E_1 \).</li>
+</ol>
+</div>
+<div id="outline-container-orgeccb8e6" class="outline-3">
+<h3 id="orgeccb8e6">Exemplos</h3>
+<div class="outline-text-3" id="text-orgeccb8e6">
+<div class="citacao" id="orgd04982f">
+<blockquote>
+<p>
+\( \text{Example 2.8} \): The postfix notation for (9-5)+2 is 95-2+. That is, the translations of 9, 5, and 2 are the constants themselves, by rule (1). Then, the translation of 9-5 is 95- by rule (2). The translation of (9-5) is the same by rule (3). Having translated the parenthesized subexpression, we may apply rule (2) to the entire expression, with (9-5) in the role of El and 2 in the role of E2,to get the result 95-2+.
+</p>
+
+<p>
+As another example, the postfix notation for 9- (5+2) is 952+-. That is, 5+2 is first translated into 52+, and this expression becomes the second argument of the minus sign.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+
+
+<div class="citacao" id="orgaae06e0">
+<blockquote>
+<p>
+Example 2.9 : Consider the postfix expression 952+-3*. Scanning from the left, we first encounter the plus sign. Looking to its left we find operands 5 and 2. Their sum, 7, replaces 52+, and we have the string 97-3*. Now, the leftmost operator is the minus sign, and its operands are 9 and 7. Replacing these by the result of the subtraction leaves 23*. Last, the multiplication sign applies to 2 and 3, giving the result 6.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+</div>
+<div id="outline-container-org74106d4" class="outline-2">
+<h2 id="org74106d4">Referências</h2>
+<div class="outline-text-2" id="text-org74106d4">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
+</ul>
+
+<span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="computer-science/compilers"></span>
+<span class="pf-meta" data-pagefind-filter="tag[data-v]" data-v="conceito"></span>
+<span class="pf-meta" data-pagefind-filter="status[data-v]" data-v="semente"></span>
+</div>
+</div>
+</div>
+</body>
+</html>

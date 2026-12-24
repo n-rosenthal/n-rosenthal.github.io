@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Grafos em Rust</title>
@@ -62,20 +62,20 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org785247b">Implementação</a>
+<li><a href="#org3b4b45b">Implementação</a>
 <ul>
-<li><a href="#org17a3f57">Importações</a></li>
-<li><a href="#org6b3f574">Erros</a>
+<li><a href="#org484b884">Importações</a></li>
+<li><a href="#org24ace90">Erros</a>
 <ul>
-<li><a href="#org38b09b1">Representação para Erros</a></li>
+<li><a href="#org5de16b9">Representação para Erros</a></li>
 </ul>
 </li>
-<li><a href="#org153142e">Definições</a>
+<li><a href="#orgc0e5ba4">Definições</a>
 <ul>
-<li><a href="#org792985e">Nós e Arcos</a></li>
-<li><a href="#orga24087f">Arestas (<i>Edges</i>)</a></li>
-<li><a href="#orgcb04484">Grafos</a></li>
-<li><a href="#org65880c0"><code>Display</code></a></li>
+<li><a href="#org3b57303">Nós e Arcos</a></li>
+<li><a href="#org44369ac">Arestas (<i>Edges</i>)</a></li>
+<li><a href="#org462235b">Grafos</a></li>
+<li><a href="#org4146cb3"><code>Display</code></a></li>
 </ul>
 </li>
 </ul>
@@ -83,13 +83,13 @@
 </ul>
 </div>
 </nav>
-<div id="outline-container-org785247b" class="outline-2">
-<h2 id="org785247b">Implementação</h2>
-<div class="outline-text-2" id="text-org785247b">
+<div id="outline-container-org3b4b45b" class="outline-2">
+<h2 id="org3b4b45b">Implementação</h2>
+<div class="outline-text-2" id="text-org3b4b45b">
 </div>
-<div id="outline-container-org17a3f57" class="outline-3">
-<h3 id="org17a3f57">Importações</h3>
-<div class="outline-text-3" id="text-org17a3f57">
+<div id="outline-container-org484b884" class="outline-3">
+<h3 id="org484b884">Importações</h3>
+<div class="outline-text-3" id="text-org484b884">
 <div class="org-src-container">
 <pre class="src src-rust">use std::cmp::Reverse;
 use std::collections::{BinaryHeap, VecDeque};
@@ -101,9 +101,9 @@ use std::rc::Rc;
 </div>
 </div>
 </div>
-<div id="outline-container-org6b3f574" class="outline-3">
-<h3 id="org6b3f574">Erros</h3>
-<div class="outline-text-3" id="text-org6b3f574">
+<div id="outline-container-org24ace90" class="outline-3">
+<h3 id="org24ace90">Erros</h3>
+<div class="outline-text-3" id="text-org24ace90">
 <p>
 Atualmente, as condições de erro representam a tentativa de construir um grafo impossível ou malformado. Seja \( G = (N, A) \) um grafo direcionado, em que \( N \) é o conjunto de nós e \( A \subseteq N \times N \) é o conjunto de arcos. Dado um arco candidato \( (u, v) \):
 </p>
@@ -126,9 +126,9 @@ pub enum GraphError {
 </pre>
 </div>
 </div>
-<div id="outline-container-org38b09b1" class="outline-4">
-<h4 id="org38b09b1">Representação para Erros</h4>
-<div class="outline-text-4" id="text-org38b09b1">
+<div id="outline-container-org5de16b9" class="outline-4">
+<h4 id="org5de16b9">Representação para Erros</h4>
+<div class="outline-text-4" id="text-org5de16b9">
 <div class="org-src-container">
 <pre class="src src-rust">impl fmt::Display for GraphError {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {
@@ -155,13 +155,13 @@ impl Error for GraphError {}
 </div>
 </div>
 </div>
-<div id="outline-container-org153142e" class="outline-3">
-<h3 id="org153142e">Definições</h3>
-<div class="outline-text-3" id="text-org153142e">
+<div id="outline-container-orgc0e5ba4" class="outline-3">
+<h3 id="orgc0e5ba4">Definições</h3>
+<div class="outline-text-3" id="text-orgc0e5ba4">
 </div>
-<div id="outline-container-org792985e" class="outline-4">
-<h4 id="org792985e">Nós e Arcos</h4>
-<div class="outline-text-4" id="text-org792985e">
+<div id="outline-container-org3b57303" class="outline-4">
+<h4 id="org3b57303">Nós e Arcos</h4>
+<div class="outline-text-4" id="text-org3b57303">
 <p>
 Um nó <code>Node</code> é genérico sobre <code>T</code>, com seu conteúdo acessível pelo campo <code>value</code>. Os nós são conectados por arcos direcionados <code>Arc</code>, também genéricos sobre <code>T</code>, exigindo o mesmo tipo <code>T</code> em <code>Node&lt;T&gt;</code> e <code>Arc&lt;T&gt;</code>.
 </p>
@@ -193,20 +193,20 @@ impl&lt;T&gt; Arc&lt;T&gt; {
 </div>
 </div>
 <ul class="org-ul">
-<li><a id="org031c761"></a>Representações para Nós e Arcos<br></li>
+<li><a id="org9a6cb0a"></a>Representações para Nós e Arcos<br></li>
 </ul>
 </div>
-<div id="outline-container-orga24087f" class="outline-4">
-<h4 id="orga24087f">Arestas (<i>Edges</i>)</h4>
-<div class="outline-text-4" id="text-orga24087f">
+<div id="outline-container-org44369ac" class="outline-4">
+<h4 id="org44369ac">Arestas (<i>Edges</i>)</h4>
+<div class="outline-text-4" id="text-org44369ac">
 <p>
 Aqui, uma aresta é entendida como um arco \( a \in A \) associado a uma propriedade \( P(a) \) (por exemplo, um peso, custo ou rótulo).
 </p>
 </div>
 </div>
-<div id="outline-container-orgcb04484" class="outline-4">
-<h4 id="orgcb04484">Grafos</h4>
-<div class="outline-text-4" id="text-orgcb04484">
+<div id="outline-container-org462235b" class="outline-4">
+<h4 id="org462235b">Grafos</h4>
+<div class="outline-text-4" id="text-org462235b">
 <p>
 Um grafo direcionado ponderado (ou rotulado) \( G = (N, E) \) é definido por uma coleção de nós \( N \) e uma coleção de arestas \( E \), em que cada aresta associa um arco \( a = (u, v) \in N \times N \) a uma propriedade \( P(a) \).
 </p>
@@ -276,9 +276,9 @@ impl&lt;T, P&gt; Graph&lt;T, P&gt; {
 </div>
 </div>
 </div>
-<div id="outline-container-org65880c0" class="outline-4">
-<h4 id="org65880c0"><code>Display</code></h4>
-<div class="outline-text-4" id="text-org65880c0">
+<div id="outline-container-org4146cb3" class="outline-4">
+<h4 id="org4146cb3"><code>Display</code></h4>
+<div class="outline-text-4" id="text-org4146cb3">
 <div class="org-src-container">
 <pre class="src src-rust">impl&lt;T: fmt::Display&gt; fmt::Display for Node&lt;T&gt; {
     fn fmt(&amp;self, f: &amp;mut fmt::Formatter&lt;'_&gt;) -&gt; fmt::Result {

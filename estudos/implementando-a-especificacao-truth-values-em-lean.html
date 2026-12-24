@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Implementando a Especificação Truth-Values em Lean</title>
@@ -62,50 +62,50 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org999a298">Especificação <code>TRUTH-VALUES</code> em Maude</a></li>
-<li><a href="#orgd184b0a">Especificação <code>TruthValue</code> em Lean 4</a>
+<li><a href="#org3d3bac0">Especificação <code>TRUTH-VALUES</code> em Maude</a></li>
+<li><a href="#org4df5158">Especificação <code>TruthValue</code> em Lean 4</a>
 <ul>
-<li><a href="#orgfe4dd85">Sorte e Construtores</a></li>
-<li><a href="#orgc54830a"><i>Namespace</i> <code>TruthValue</code> e Operações</a></li>
-<li><a href="#org62b6dda">Representação (Notação Mixfix)</a></li>
+<li><a href="#org1772f8f">Sorte e Construtores</a></li>
+<li><a href="#org41ee118"><i>Namespace</i> <code>TruthValue</code> e Operações</a></li>
+<li><a href="#org5348690">Representação (Notação Mixfix)</a></li>
 </ul>
 </li>
-<li><a href="#org7791bea">Axiomas, Provas Formais e Construção de Provas no Lean</a>
+<li><a href="#orgeccb59c">Axiomas, Provas Formais e Construção de Provas no Lean</a>
 <ul>
-<li><a href="#org486b9a1">Metodologia de Geração de Provas no Lean 4</a></li>
-<li><a href="#org218592b">Comutatividade e Associatividade da Conjunção (\(\land\))</a>
+<li><a href="#org9be0041">Metodologia de Geração de Provas no Lean 4</a></li>
+<li><a href="#org20e0da5">Comutatividade e Associatividade da Conjunção (\(\land\))</a>
 <ul>
-<li><a href="#org2520472">Prova</a></li>
-<li><a href="#orgd89c998">Implementação e Passo a Passo em Lean 4</a></li>
+<li><a href="#org6643744">Prova</a></li>
+<li><a href="#org22031e2">Implementação e Passo a Passo em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#org4180b53">Comutatividade e Associatividade da Disjunção (\(\lor\))</a>
+<li><a href="#orgf4b074d">Comutatividade e Associatividade da Disjunção (\(\lor\))</a>
 <ul>
-<li><a href="#org8e2e0b4">Prova</a></li>
-<li><a href="#org36fda63">Implementação em Lean 4</a></li>
+<li><a href="#orgbcc846e">Prova</a></li>
+<li><a href="#org31d36c4">Implementação em Lean 4</a></li>
 </ul>
 </li>
-<li><a href="#orge431337">Leis de Identidade, Anulação e Dupla Negação</a>
+<li><a href="#orgfb9924a">Leis de Identidade, Anulação e Dupla Negação</a>
 <ul>
-<li><a href="#org1c037da">Prova</a></li>
-<li><a href="#orgdfa4c2a">Implementação em Lean 4 (Demonstração via Reescrita <code>rw</code> vs. Casos)</a></li>
+<li><a href="#org5254331">Prova</a></li>
+<li><a href="#org7df1ac0">Implementação em Lean 4 (Demonstração via Reescrita <code>rw</code> vs. Casos)</a></li>
 </ul>
 </li>
-<li><a href="#org7bb08a6">Leis de De Morgan e Distributividade</a>
+<li><a href="#orga73f950">Leis de De Morgan e Distributividade</a>
 <ul>
-<li><a href="#org2a553c3">Prova</a></li>
-<li><a href="#org60afdcd">Implementação em Lean 4</a></li>
+<li><a href="#org611d9f3">Prova</a></li>
+<li><a href="#org5436bea">Implementação em Lean 4</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgf9af146">Verificação e Execução</a></li>
+<li><a href="#org1eef2bc">Verificação e Execução</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org999a298" class="outline-2">
-<h2 id="org999a298">Especificação <code>TRUTH-VALUES</code> em Maude</h2>
-<div class="outline-text-2" id="text-org999a298">
+<div id="outline-container-org3d3bac0" class="outline-2">
+<h2 id="org3d3bac0">Especificação <code>TRUTH-VALUES</code> em Maude</h2>
+<div class="outline-text-2" id="text-org3d3bac0">
 <p>
 Na especificação algébrica em Maude, definimos um módulo funcional (<code>fmod</code>) composto pelo sorte <code>Truth-Value</code>, dois construtores livres (<code>[ctor]</code>) e operações equacionais. Os atributos <code>[assoc comm]</code> instruem o motor de reescrita a realizar casamento de padrões módulo associatividade e comutatividade sem exigir equações explícitas para essas leis.
 </p>
@@ -142,16 +142,16 @@ endfm
 </div>
 </div>
 </div>
-<div id="outline-container-orgd184b0a" class="outline-2">
-<h2 id="orgd184b0a">Especificação <code>TruthValue</code> em Lean 4</h2>
-<div class="outline-text-2" id="text-orgd184b0a">
+<div id="outline-container-org4df5158" class="outline-2">
+<h2 id="org4df5158">Especificação <code>TruthValue</code> em Lean 4</h2>
+<div class="outline-text-2" id="text-org4df5158">
 <p>
 Diferente do Maude, onde a lógica subjacente é a lógica equacional de reescrita, o Lean 4 baseia-se no Cálculo de Construções Indutivas. Sob a correspondência de Curry-Howard, tipos indutivos correspondem a sortes com construtores livres, definições recursivas correspondem às equações direcionadas, e teoremas correspondem a tipos proposicionais habitados por termos de prova.
 </p>
 </div>
-<div id="outline-container-orgfe4dd85" class="outline-3">
-<h3 id="orgfe4dd85">Sorte e Construtores</h3>
-<div class="outline-text-3" id="text-orgfe4dd85">
+<div id="outline-container-org1772f8f" class="outline-3">
+<h3 id="org1772f8f">Sorte e Construtores</h3>
+<div class="outline-text-3" id="text-org1772f8f">
 <p>
 Definimos indutivamente o tipo <code>TruthValue</code> enumerando exaustivamente seus dois construtores canônicos (<code>t</code> e <code>f</code>). O Lean gera automaticamente o princípio de indução/recursão (<code>TruthValue.rec</code>), que fundamenta todas as provas por análise de casos.
 </p>
@@ -166,9 +166,9 @@ inductive TruthValue where
 </div>
 </div>
 </div>
-<div id="outline-container-orgc54830a" class="outline-3">
-<h3 id="orgc54830a"><i>Namespace</i> <code>TruthValue</code> e Operações</h3>
-<div class="outline-text-3" id="text-orgc54830a">
+<div id="outline-container-org41ee118" class="outline-3">
+<h3 id="org41ee118"><i>Namespace</i> <code>TruthValue</code> e Operações</h3>
+<div class="outline-text-3" id="text-org41ee118">
 <p>
 No <i>namespace</i> <code>TruthValue</code>, definimos as operações via casamento de padrões (<i>pattern matching</i>). Cada cláusula corresponde a uma equação redutora ($&iota;$-redução) no núcleo do Lean.
 </p>
@@ -194,9 +194,9 @@ def lor : TruthValue → TruthValue → TruthValue
 </div>
 </div>
 </div>
-<div id="outline-container-org62b6dda" class="outline-3">
-<h3 id="org62b6dda">Representação (Notação Mixfix)</h3>
-<div class="outline-text-3" id="text-org62b6dda">
+<div id="outline-container-org5348690" class="outline-3">
+<h3 id="org5348690">Representação (Notação Mixfix)</h3>
+<div class="outline-text-3" id="text-org5348690">
 <p>
 Em Maude, os sublinhados (<code>_</code>) indicam posições de argumentos em operadores <i>mixfix</i>. No Lean 4, utilizamos <code>scoped prefix</code> e <code>scoped infixl</code> para declarar a precedência e associatividade à esquerda dos símbolos <code>¬</code>, <code>∧</code> e <code>∨</code> exclusivamente dentro do <i>namespace</i> <code>TruthValue</code>, evitando colisões com os conectivos lógicos nativos de <code>Prop</code>.
 </p>
@@ -211,16 +211,16 @@ scoped infixl:30 " ∨ " =&gt; lor
 </div>
 </div>
 </div>
-<div id="outline-container-org7791bea" class="outline-2">
-<h2 id="org7791bea">Axiomas, Provas Formais e Construção de Provas no Lean</h2>
-<div class="outline-text-2" id="text-org7791bea">
+<div id="outline-container-orgeccb59c" class="outline-2">
+<h2 id="orgeccb59c">Axiomas, Provas Formais e Construção de Provas no Lean</h2>
+<div class="outline-text-2" id="text-orgeccb59c">
 <p>
 No Maude, os atributos <code>[assoc comm]</code> são assumidos pelo motor de reescrita. No Lean 4, nenhuma propriedade algébrica é assumida gratuitamente: precisamos construir um termo de prova para cada igualdade.
 </p>
 </div>
-<div id="outline-container-org486b9a1" class="outline-3">
-<h3 id="org486b9a1">Metodologia de Geração de Provas no Lean 4</h3>
-<div class="outline-text-3" id="text-org486b9a1">
+<div id="outline-container-org9be0041" class="outline-3">
+<h3 id="org9be0041">Metodologia de Geração de Provas no Lean 4</h3>
+<div class="outline-text-3" id="text-org9be0041">
 <p>
 Para provar identidades sobre tipos indutivos finitos como <code>TruthValue</code>, o modo de táticas (<code>by</code>) do Lean opera transformando o estado da meta (<i>goal state</i>) em três etapas:
 </p>
@@ -236,13 +236,13 @@ Para provar identidades sobre tipos indutivos finitos como <code>TruthValue</cod
 </p>
 </div>
 </div>
-<div id="outline-container-org218592b" class="outline-3">
-<h3 id="org218592b">Comutatividade e Associatividade da Conjunção (\(\land\))</h3>
-<div class="outline-text-3" id="text-org218592b">
+<div id="outline-container-org20e0da5" class="outline-3">
+<h3 id="org20e0da5">Comutatividade e Associatividade da Conjunção (\(\land\))</h3>
+<div class="outline-text-3" id="text-org20e0da5">
 </div>
-<div id="outline-container-org2520472" class="outline-4">
-<h4 id="org2520472">Prova</h4>
-<div class="outline-text-4" id="text-org2520472">
+<div id="outline-container-org6643744" class="outline-4">
+<h4 id="org6643744">Prova</h4>
+<div class="outline-text-4" id="text-org6643744">
 <p>
 <b>Proposição 1.1 (Comutatividade de \(\land\)).</b> Para quaisquer \(p, q \in \mathsf{TruthValue}\), tem-se \(p \land q = q \land p\).
 </p>
@@ -272,9 +272,9 @@ Para provar identidades sobre tipos indutivos finitos como <code>TruthValue</cod
 </ul>
 </div>
 </div>
-<div id="outline-container-orgd89c998" class="outline-4">
-<h4 id="orgd89c998">Implementação e Passo a Passo em Lean 4</h4>
-<div class="outline-text-4" id="text-orgd89c998">
+<div id="outline-container-org22031e2" class="outline-4">
+<h4 id="org22031e2">Implementação e Passo a Passo em Lean 4</h4>
+<div class="outline-text-4" id="text-org22031e2">
 <p>
 Note que, na associatividade de \(\land\), como as equações definicionais fazem casamento de padrões no <b>primeiro</b> argumento, basta abrir casos apenas sobre <code>p</code> (embora <code>cases p &lt;;&gt; cases q &lt;;&gt; cases r</code> também feche todas as 8 folhas):
 </p>
@@ -302,13 +302,13 @@ theorem land_assoc (p q r : TruthValue) : ((p ∧ q) ∧ r) = (p ∧ (q ∧ r)) 
 </div>
 </div>
 </div>
-<div id="outline-container-org4180b53" class="outline-3">
-<h3 id="org4180b53">Comutatividade e Associatividade da Disjunção (\(\lor\))</h3>
-<div class="outline-text-3" id="text-org4180b53">
+<div id="outline-container-orgf4b074d" class="outline-3">
+<h3 id="orgf4b074d">Comutatividade e Associatividade da Disjunção (\(\lor\))</h3>
+<div class="outline-text-3" id="text-orgf4b074d">
 </div>
-<div id="outline-container-org8e2e0b4" class="outline-4">
-<h4 id="org8e2e0b4">Prova</h4>
-<div class="outline-text-4" id="text-org8e2e0b4">
+<div id="outline-container-orgbcc846e" class="outline-4">
+<h4 id="orgbcc846e">Prova</h4>
+<div class="outline-text-4" id="text-orgbcc846e">
 <p>
 <b>Proposição 2.1 (Comutatividade de \(\lor\)).</b> Para quaisquer \(p, q \in \mathsf{TruthValue}\), tem-se \(p \lor q = q \lor p\).
 </p>
@@ -338,9 +338,9 @@ theorem land_assoc (p q r : TruthValue) : ((p ∧ q) ∧ r) = (p ∧ (q ∧ r)) 
 </ul>
 </div>
 </div>
-<div id="outline-container-org36fda63" class="outline-4">
-<h4 id="org36fda63">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-org36fda63">
+<div id="outline-container-org31d36c4" class="outline-4">
+<h4 id="org31d36c4">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org31d36c4">
 <div class="org-src-container">
 <pre class="src src-lean4">theorem lor_comm (p q : TruthValue) : (p ∨ q) = (q ∨ p) := by
   cases p &lt;;&gt; cases q &lt;;&gt; rfl
@@ -356,13 +356,13 @@ theorem lor_assoc (p q r : TruthValue) : ((p ∨ q) ∨ r) = (p ∨ (q ∨ r)) :
 </div>
 </div>
 </div>
-<div id="outline-container-orge431337" class="outline-3">
-<h3 id="orge431337">Leis de Identidade, Anulação e Dupla Negação</h3>
-<div class="outline-text-3" id="text-orge431337">
+<div id="outline-container-orgfb9924a" class="outline-3">
+<h3 id="orgfb9924a">Leis de Identidade, Anulação e Dupla Negação</h3>
+<div class="outline-text-3" id="text-orgfb9924a">
 </div>
-<div id="outline-container-org1c037da" class="outline-4">
-<h4 id="org1c037da">Prova</h4>
-<div class="outline-text-4" id="text-org1c037da">
+<div id="outline-container-org5254331" class="outline-4">
+<h4 id="org5254331">Prova</h4>
+<div class="outline-text-4" id="text-org5254331">
 <p>
 <b>Proposição 3.1 (Involução / Dupla Negação).</b> Para todo \(p \in \mathsf{TruthValue}\), \(\neg(\neg p) = p\).
 </p>
@@ -385,9 +385,9 @@ theorem lor_assoc (p q r : TruthValue) : ((p ∨ q) ∨ r) = (p ∨ (q ∨ r)) :
 </p>
 </div>
 </div>
-<div id="outline-container-orgdfa4c2a" class="outline-4">
-<h4 id="orgdfa4c2a">Implementação em Lean 4 (Demonstração via Reescrita <code>rw</code> vs. Casos)</h4>
-<div class="outline-text-4" id="text-orgdfa4c2a">
+<div id="outline-container-org7df1ac0" class="outline-4">
+<h4 id="org7df1ac0">Implementação em Lean 4 (Demonstração via Reescrita <code>rw</code> vs. Casos)</h4>
+<div class="outline-text-4" id="text-org7df1ac0">
 <p>
 Aqui ilustramos duas estratégias no Lean: redução direta por casos (<code>neg_neg</code>) e prova equacional reutilizando lemas anteriores com a tática de reescrita <code>rw</code> (<code>land_true</code> e <code>lor_false</code>):
 </p>
@@ -414,13 +414,13 @@ theorem lor_false (p : TruthValue) : (p ∨ f) = p := by
 </div>
 </div>
 </div>
-<div id="outline-container-org7bb08a6" class="outline-3">
-<h3 id="org7bb08a6">Leis de De Morgan e Distributividade</h3>
-<div class="outline-text-3" id="text-org7bb08a6">
+<div id="outline-container-orga73f950" class="outline-3">
+<h3 id="orga73f950">Leis de De Morgan e Distributividade</h3>
+<div class="outline-text-3" id="text-orga73f950">
 </div>
-<div id="outline-container-org2a553c3" class="outline-4">
-<h4 id="org2a553c3">Prova</h4>
-<div class="outline-text-4" id="text-org2a553c3">
+<div id="outline-container-org611d9f3" class="outline-4">
+<h4 id="org611d9f3">Prova</h4>
+<div class="outline-text-4" id="text-org611d9f3">
 <p>
 <b>Proposição 4.1 (Leis de De Morgan).</b> Para quaisquer \(p, q \in \mathsf{TruthValue}\):
 </p>
@@ -461,9 +461,9 @@ theorem lor_false (p : TruthValue) : (p ∨ f) = p := by
 </ul>
 </div>
 </div>
-<div id="outline-container-org60afdcd" class="outline-4">
-<h4 id="org60afdcd">Implementação em Lean 4</h4>
-<div class="outline-text-4" id="text-org60afdcd">
+<div id="outline-container-org5436bea" class="outline-4">
+<h4 id="org5436bea">Implementação em Lean 4</h4>
+<div class="outline-text-4" id="text-org5436bea">
 <p>
 Como nas provas em LaTeX acima todas as reduções dependem apenas do construtor de <code>p</code>, basta executar <code>cases p &lt;;&gt; rfl</code> para fechar as três propriedades:
 </p>
@@ -485,9 +485,9 @@ end TruthValue
 </div>
 </div>
 </div>
-<div id="outline-container-orgf9af146" class="outline-2">
-<h2 id="orgf9af146">Verificação e Execução</h2>
-<div class="outline-text-2" id="text-orgf9af146">
+<div id="outline-container-org1eef2bc" class="outline-2">
+<h2 id="org1eef2bc">Verificação e Execução</h2>
+<div class="outline-text-2" id="text-org1eef2bc">
 <p>
 Para extrair o código-fonte e verificar todas as provas no compilador do Lean 4 a partir do Emacs:
 </p>

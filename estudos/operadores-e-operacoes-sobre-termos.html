@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Operadores e operações sobre termos</title>
@@ -61,43 +61,43 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgd41d437"><i>Fragmentos de Especificações</i></a>
+<li><a href="#orgc31bac0"><i>Fragmentos de Especificações</i></a>
 <ul>
-<li><a href="#orge78eeff">Fragmentos que implementam <code>Boolean</code></a>
+<li><a href="#orgc7c7873">Fragmentos que implementam <code>Boolean</code></a>
 <ul>
-<li><a href="#orgacbc852">Termos</a></li>
-<li><a href="#orgffcc604">Regras</a></li>
-<li><a href="#org09d59e2">Semântica Estrutural</a></li>
-<li><a href="#org8bea1ae">Semântica Natural</a></li>
+<li><a href="#org4ee8fe3">Termos</a></li>
+<li><a href="#orgd7401f9">Regras</a></li>
+<li><a href="#org8a3eb1c">Semântica Estrutural</a></li>
+<li><a href="#org2111efd">Semântica Natural</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgf630c14">Especificações</a>
+<li><a href="#orgacb669b">Especificações</a>
 <ul>
-<li><a href="#org521aa60"><code>Booleans</code></a></li>
+<li><a href="#org22062c0"><code>Booleans</code></a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgd41d437" class="outline-2">
-<h2 id="orgd41d437"><i>Fragmentos de Especificações</i></h2>
-<div class="outline-text-2" id="text-orgd41d437">
+<div id="outline-container-orgc31bac0" class="outline-2">
+<h2 id="orgc31bac0"><i>Fragmentos de Especificações</i></h2>
+<div class="outline-text-2" id="text-orgc31bac0">
 <p>
 Uma vez que diversas linguagens em uma mesma <code>família de linguagens/note</code> implementam elementos análogos entre si, podemos implementar <i>fragmentos</i> que podem ser compostos e são utilizados na implementação de especificações para linguagens inteiras.
 </p>
 </div>
-<div id="outline-container-orge78eeff" class="outline-3">
-<h3 id="orge78eeff">Fragmentos que implementam <code>Boolean</code></h3>
-<div class="outline-text-3" id="text-orge78eeff">
+<div id="outline-container-orgc7c7873" class="outline-3">
+<h3 id="orgc7c7873">Fragmentos que implementam <code>Boolean</code></h3>
+<div class="outline-text-3" id="text-orgc7c7873">
 <p>
 <code>Boolean</code> é [também] o nome do fragmento que implementa <code>/algebra booleana/</code> ou a <code>/categoria 2?/</code> . . .
 </p>
 </div>
-<div id="outline-container-orgacbc852" class="outline-4">
-<h4 id="orgacbc852">Termos</h4>
-<div class="outline-text-4" id="text-orgacbc852">
+<div id="outline-container-org4ee8fe3" class="outline-4">
+<h4 id="org4ee8fe3">Termos</h4>
+<div class="outline-text-4" id="text-org4ee8fe3">
 <p>
 Toda linguagem que implementa <code>Boolean</code> deve considerar seus termos:
 </p>
@@ -135,13 +135,13 @@ pub trait ProtectsBoolean: FamilyTerm {
 </div>
 </div>
 </div>
-<div id="outline-container-orgffcc604" class="outline-4">
-<h4 id="orgffcc604">Regras</h4>
-<div class="outline-text-4" id="text-orgffcc604">
+<div id="outline-container-orgd7401f9" class="outline-4">
+<h4 id="orgd7401f9">Regras</h4>
+<div class="outline-text-4" id="text-orgd7401f9">
 </div>
 <ul class="org-ul">
-<li><a id="org9c04b0c"></a>Regras de Redução e de Avaliação<br>
-<div class="outline-text-5" id="text-org9c04b0c">
+<li><a id="org0352104"></a>Regras de Redução e de Avaliação<br>
+<div class="outline-text-5" id="text-org0352104">
 <div class="org-src-container">
 <pre class="src src-rust">crate::rules! {
     pub enum BoolStepRule {
@@ -174,8 +174,8 @@ crate::rules! {
 </div>
 </div>
 </li>
-<li><a id="org38357a6"></a>Regras de Tipagem<br>
-<div class="outline-text-5" id="text-org38357a6">
+<li><a id="orga9f5449"></a>Regras de Tipagem<br>
+<div class="outline-text-5" id="text-orga9f5449">
 <div class="org-src-container">
 <pre class="src src-rust">crate::rules! {
     pub enum BoolTypingRule {
@@ -193,13 +193,13 @@ crate::rules! {
 </li>
 </ul>
 </div>
-<div id="outline-container-org09d59e2" class="outline-4">
-<h4 id="org09d59e2">Semântica Estrutural</h4>
-<div class="outline-text-4" id="text-org09d59e2">
+<div id="outline-container-org8a3eb1c" class="outline-4">
+<h4 id="org8a3eb1c">Semântica Estrutural</h4>
+<div class="outline-text-4" id="text-org8a3eb1c">
 </div>
 <ul class="org-ul">
-<li><a id="orgb12650c"></a>Redução de um termo em <code>Boolean</code><br>
-<div class="outline-text-5" id="text-orgb12650c">
+<li><a id="orgbb1dad7"></a>Redução de um termo em <code>Boolean</code><br>
+<div class="outline-text-5" id="text-orgbb1dad7">
 <p>
 Semântica de avaliação <i>small-step</i>; redução de um termo em <code>Boolean</code>.
 </p>
@@ -258,13 +258,13 @@ pub fn step_Boolean&lt;T: ProtectsBoolean&gt;(
 </li>
 </ul>
 </div>
-<div id="outline-container-org8bea1ae" class="outline-4">
-<h4 id="org8bea1ae">Semântica Natural</h4>
-<div class="outline-text-4" id="text-org8bea1ae">
+<div id="outline-container-org2111efd" class="outline-4">
+<h4 id="org2111efd">Semântica Natural</h4>
+<div class="outline-text-4" id="text-org2111efd">
 </div>
 <ul class="org-ul">
-<li><a id="org138318d"></a>Avaliação de um termo em <code>Boolean</code><br>
-<div class="outline-text-5" id="text-org138318d">
+<li><a id="org7bf34fe"></a>Avaliação de um termo em <code>Boolean</code><br>
+<div class="outline-text-5" id="text-org7bf34fe">
 <div class="org-src-container">
 <pre class="src src-rust">pub fn eval_bools&lt;T, R, E&gt;(
     term: &amp;T,
@@ -309,13 +309,13 @@ where
 </div>
 </div>
 </div>
-<div id="outline-container-orgf630c14" class="outline-2">
-<h2 id="orgf630c14">Especificações</h2>
-<div class="outline-text-2" id="text-orgf630c14">
+<div id="outline-container-orgacb669b" class="outline-2">
+<h2 id="orgacb669b">Especificações</h2>
+<div class="outline-text-2" id="text-orgacb669b">
 </div>
-<div id="outline-container-org521aa60" class="outline-3">
-<h3 id="org521aa60"><code>Booleans</code></h3>
-<div class="outline-text-3" id="text-org521aa60">
+<div id="outline-container-org22062c0" class="outline-3">
+<h3 id="org22062c0"><code>Booleans</code></h3>
+<div class="outline-text-3" id="text-org22062c0">
 <p>
 A <i>especificação</i> <code>Booleans</code> <i>produz</i> o fragmento de especificação <code>Boolean</code> sobre uma linguagem \( L \).
 </p>

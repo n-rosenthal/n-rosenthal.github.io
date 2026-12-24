@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Magmas e Semigrupos em Rust</title>
@@ -62,24 +62,24 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgac52c9d">Visão Geral</a></li>
-<li><a href="#org0a01dff">Implementação em Rust</a></li>
-<li><a href="#org7f492ed">Conexões</a></li>
-<li><a href="#orgb6194f6">Citada em</a></li>
+<li><a href="#org979d9e9">Visão Geral</a></li>
+<li><a href="#orge53fbf4">Implementação em Rust</a></li>
+<li><a href="#orgce1e6fe">Conexões</a></li>
+<li><a href="#org74e8381">Citada em</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgac52c9d" class="outline-2">
-<h2 id="orgac52c9d">Visão Geral</h2>
-<div class="outline-text-2" id="text-orgac52c9d">
+<div id="outline-container-org979d9e9" class="outline-2">
+<h2 id="org979d9e9">Visão Geral</h2>
+<div class="outline-text-2" id="text-org979d9e9">
 <p>
 Em Rust, modelamos <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a> através de uma hierarquia de <b>traits</b> (`pub trait Semigroup: Magma`). Como Rust não verifica equações em tempo de compilação, `Semigroup` atua como uma <b>marker trait</b> acompanhada de testes de propriedade (`verify<sub>associativity</sub><sub>on</sub>`) e habilita operações genéricas que dependem estritamente da associatividade, como a <b><b>exponenciação binária</b></b> (\(a^n\) para \(n \ge 1\) em \(O(\log n)\)) e a <b><b>redução não-vazia (`sconcat`)</b></b> sem precisar de um elemento neutro!
 </p>
 </div>
 </div>
-<div id="outline-container-org0a01dff" class="outline-2">
-<h2 id="org0a01dff">Implementação em Rust</h2>
-<div class="outline-text-2" id="text-org0a01dff">
+<div id="outline-container-orge53fbf4" class="outline-2">
+<h2 id="orge53fbf4">Implementação em Rust</h2>
+<div class="outline-text-2" id="text-orge53fbf4">
 <div class="org-src-container">
 <pre class="src src-rust">/// Magma: conjunto equipado com uma operação binária fechada `op`
 pub trait Magma: Clone + PartialEq {
@@ -211,9 +211,9 @@ mod tests {
 </div>
 </div>
 </div>
-<div id="outline-container-org7f492ed" class="outline-2">
-<h2 id="org7f492ed">Conexões</h2>
-<div class="outline-text-2" id="text-org7f492ed">
+<div id="outline-container-orgce1e6fe" class="outline-2">
+<h2 id="orgce1e6fe">Conexões</h2>
+<div class="outline-text-2" id="text-orgce1e6fe">
 <ul class="org-ul">
 <li>Definição matemática abstrata: <a href="/estudo/conceitos/operacao-binaria.html">Magma e Semigrupo</a></li>
 <li>Especificação equacional em Maude: <a href="/estudo/conceitos/magmas-e-semigrupos-em-maude.html">Magmas e Semigrupos em Maude</a></li>
@@ -221,9 +221,9 @@ mod tests {
 </ul>
 </div>
 </div>
-<div id="outline-container-orgb6194f6" class="outline-2">
-<h2 id="orgb6194f6">Citada em</h2>
-<div class="outline-text-2" id="text-orgb6194f6">
+<div id="outline-container-org74e8381" class="outline-2">
+<h2 id="org74e8381">Citada em</h2>
+<div class="outline-text-2" id="text-org74e8381">
 <ul class="backlinks">
 <li><a href="/estudo/conceitos/magma-e-semigrupo.html">Magma e Semigrupo</a></li>
 <li><a href="/estudo/conceitos/magmas-e-semigrupos-em-lean-4.html">Magmas e Semigrupos em Lean 4</a></li>

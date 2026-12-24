@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Índice de Anotações em Teoria dos Compiladores</title>
@@ -17,10 +17,42 @@
 <meta property="og:title" content="Índice de Anotações em Teoria dos Compiladores">
 <meta property="og:description" content="">
 <meta property="og:url" content="https://n-rosenthal.github.io/sinteses/indice-de-anotacoes-em-teoria-dos-compiladores.html">
+<script>
+  window.MathJax = {
+    tex: {
+      ams: {
+        multlineWidth: '85%'
+      },
+      tags: 'ams',
+      tagSide: 'right',
+      tagIndent: '.8em'
+    },
+    chtml: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    svg: {
+      scale: 1.0,
+      displayAlign: 'center',
+      displayIndent: '0em'
+    },
+    output: {
+      font: 'mathjax-modern',
+      displayOverflow: 'overflow'
+    }
+  };
+</script>
+
+<script
+  id="MathJax-script"
+  async
+  src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+</script>
 </head>
 <body>
 <div id="preamble" class="status">
-<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>2 min de leitura</span><span>criada em 2026-12-22</span><span>atualizada em 2026-12-22</span></div>
+<nav class="nav"><a href="/">Início</a><a href="/grafo.html">Grafo</a><a href="/feed.xml">Feed</a></nav><div class="meta-nota"><span class="selo selo-semente">semente</span><span>8 min de leitura</span><span>criada em 2026-12-22</span><span>atualizada em 2026-12-24</span></div>
 </div>
 <div id="content" class="content">
 <header>
@@ -29,67 +61,358 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#orgb3fffd8">Conceitos</a>
+<li><a href="#org7598ee2">Conceitos</a>
 <ul>
-<li><a href="#org9092e18">Introdução &amp; Conceitos Iniciais</a>
+<li><a href="#orga88528a">Introdução &amp; Conceitos Iniciais</a>
 <ul>
-<li><a href="#org9136cb5">processadores de texto</a></li>
-<li><a href="#org07bd110">estrutura de um <code>conceito/compilador</code></a></li>
-<li><a href="#org63152fb"><a href="/estudo/conceitos/fases-da-compilacao.html">fases da compilação</a></a></li>
+<li><a href="#org7d984a5"><code>estudo/história das linguagens de programação</code></a></li>
+<li><a href="#orgb40401e"><code>estudo/engenharia de software e construção de compiladores</code></a></li>
+<li><a href="#org943887c"><code>estudo/aplicações das tecnologias de compiladores</code></a></li>
+<li><a href="#org6944e9f">processadores de texto</a></li>
+<li><a href="#org02da538">estrutura de um <code>conceito/compilador</code></a></li>
+<li><a href="#orgda3cb9f"><a href="/estudo/conceitos/fases-da-compilacao.html">fases da compilação</a></a></li>
+<li><a href="#orgbff4517"><code>conceito/ferramentas para construção de compiladores</code></a></li>
+<li><a href="#orgda5d88b">conceitos em linguagens de programação</a></li>
+</ul>
+</li>
+<li><a href="#org230342c">Tradução Orientada à Sintaxe</a>
+<ul>
+<li><a href="#org3856550">Introdução</a></li>
+<li><a href="#orgdfa295b">Um modelo para o <a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">/front-end/</a> de um <a href="/estudo/conceitos/compilador.html">compilador</a></a></li>
+<li><a href="#org7424990">Definindo uma Sintaxe</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orgf207d45">Notas de estudo</a></li>
-<li><a href="#orgf5b57be">Relacionadas</a></li>
+<li><a href="#org04703d0">Notas de estudo</a></li>
+<li><a href="#orgd11f5ef">Relacionadas</a></li>
+<li><a href="#orge34c2af">Referências</a></li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-orgb3fffd8" class="outline-2">
-<h2 id="orgb3fffd8">Conceitos</h2>
-<div class="outline-text-2" id="text-orgb3fffd8">
+<div id="outline-container-org7598ee2" class="outline-2">
+<h2 id="org7598ee2">Conceitos</h2>
+<div class="outline-text-2" id="text-org7598ee2">
 </div>
-<div id="outline-container-org9092e18" class="outline-3">
-<h3 id="org9092e18">Introdução &amp; Conceitos Iniciais</h3>
-<div class="outline-text-3" id="text-org9092e18">
+<div id="outline-container-orga88528a" class="outline-3">
+<h3 id="orga88528a">Introdução &amp; Conceitos Iniciais</h3>
+<div class="outline-text-3" id="text-orga88528a">
 <ul class="org-ul">
 <li>o que torna um programa <i>executável</i>? o que é <i>executar</i> um programa?</li>
 <li>linguagem de montagem (<i>mnemônica</i>) e linguagem de máquina;</li>
 <li>compilação e execução em Java</li>
 </ul>
 </div>
-<div id="outline-container-org9136cb5" class="outline-4">
-<h4 id="org9136cb5">processadores de texto</h4>
-<div class="outline-text-4" id="text-org9136cb5">
+<div id="outline-container-org7d984a5" class="outline-4">
+<h4 id="org7d984a5"><code>estudo/história das linguagens de programação</code></h4>
+<div class="outline-text-4" id="text-org7d984a5">
+<p>
+&sect; 1.3
+</p>
+</div>
+</div>
+<div id="outline-container-orgb40401e" class="outline-4">
+<h4 id="orgb40401e"><code>estudo/engenharia de software e construção de compiladores</code></h4>
+<div class="outline-text-4" id="text-orgb40401e">
+<p>
+&sect; 1.4
+</p>
+</div>
+</div>
+<div id="outline-container-org943887c" class="outline-4">
+<h4 id="org943887c"><code>estudo/aplicações das tecnologias de compiladores</code></h4>
+<div class="outline-text-4" id="text-org943887c">
+<p>
+&sect; 1.5
+</p>
 </div>
 <ul class="org-ul">
-<li><a id="orge44acf7"></a>[BROKEN LINK: compilers&#x2013;def]<br></li>
-<li><a id="org591cbca"></a><code>conceito/interpretador</code><br></li>
+<li><a id="org378baaf"></a><a href="/estudo/conceitos/keyword-register-em-c.html">/Keyword/ <code>register</code> em C</a><br></li>
 </ul>
 </div>
-<div id="outline-container-org07bd110" class="outline-4">
-<h4 id="org07bd110">estrutura de um <code>conceito/compilador</code></h4>
-<div class="outline-text-4" id="text-org07bd110">
+<div id="outline-container-org6944e9f" class="outline-4">
+<h4 id="org6944e9f">processadores de texto</h4>
+<div class="outline-text-4" id="text-org6944e9f">
 </div>
 <ul class="org-ul">
-<li><a id="org01b8b6e"></a><a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">/front-end/ e <i>back-end</i> &amp; <i>análise</i> e /síntese/</a><br></li>
+<li><a id="org14b6fca"></a>[BROKEN LINK: compilers&#x2013;def]<br></li>
+<li><a id="org44c28fb"></a><code>conceito/interpretador</code><br></li>
 </ul>
 </div>
-<div id="outline-container-org63152fb" class="outline-4">
-<h4 id="org63152fb"><a href="/estudo/conceitos/fases-da-compilacao.html">fases da compilação</a></h4>
-<div class="outline-text-4" id="text-org63152fb">
+<div id="outline-container-org02da538" class="outline-4">
+<h4 id="org02da538">estrutura de um <code>conceito/compilador</code></h4>
+<div class="outline-text-4" id="text-org02da538">
 </div>
 <ul class="org-ul">
-<li><a id="orgec930d5"></a><code>conceito/análise léxica</code><br></li>
-<li><a id="orgbaa56a3"></a><code>conceito/análise sintática</code><br></li>
-<li><a id="org9424cc2"></a><code>conceito/análise semântica</code><br></li>
+<li><a id="org153b48d"></a><a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">/front-end/ e <i>back-end</i> &amp; <i>análise</i> e /síntese/</a><br></li>
+<li><a id="org2e7c320"></a><a href="/estudo/conceitos/gerenencia-da-tabela-de-simbolos-em-compiladores.html">gerência da tabela de símbolos</a><br></li>
+</ul>
+</div>
+<div id="outline-container-orgda3cb9f" class="outline-4">
+<h4 id="orgda3cb9f"><a href="/estudo/conceitos/fases-da-compilacao.html">fases da compilação</a></h4>
+<div class="outline-text-4" id="text-orgda3cb9f">
+</div>
+<ul class="org-ul">
+<li><a id="orgc5b919b"></a><i>front-end</i> ou análise<br>
+<ul class="org-ul">
+<li><a id="org909dbc4"></a><a href="/estudo/conceitos/analise-lexica.html">análise léxica</a><br></li>
+<li><a id="org629bd55"></a><a href="/estudo/conceitos/analise-sintatica.html">análise de sintaxe</a><br></li>
+<li><a id="orgc05fc61"></a><a href="/estudo/conceitos/analise-semantica.html">análise semântica</a><br></li>
+<li><a id="org6bda9c1"></a><a href="/estudo/conceitos/geracao-de-codigo-intermediario.html">geração de código intermediário</a><br></li>
+</ul>
+</li>
+<li><a id="orgf3d561b"></a><a href="/estudo/conceitos/fase-de-otimizacao-de-codigo-entre-a-analise-e-a-sintese.html">otimização independente de máquina</a><br></li>
+<li><a id="org8e23798"></a><i>back-end</i> ou síntese<br>
+<ul class="org-ul">
+<li><a id="org927f6f5"></a>[BROKEN LINK: compilers&#x2013;code-generation]<br></li>
+</ul>
+</li>
+<li><a id="org8bada30"></a><a href="/estudo/conceitos/agrupamento-das-fases-de-compilacao-em-passes.html">agrupamento de <i>fases</i> da compilação em /passes/</a><br></li>
+</ul>
+</div>
+<div id="outline-container-orgbff4517" class="outline-4">
+<h4 id="orgbff4517"><code>conceito/ferramentas para construção de compiladores</code></h4>
+<div class="outline-text-4" id="text-orgbff4517">
+<p>
+&sect; 1.2.9
+</p>
+</div>
+</div>
+<div id="outline-container-orgda5d88b" class="outline-4">
+<h4 id="orgda5d88b">conceitos em linguagens de programação</h4>
+<div class="outline-text-4" id="text-orgda5d88b">
+</div>
+<ul class="org-ul">
+<li><a id="orga9182b7"></a><code>conceito/estático e dinâmico</code><br>
+<ul class="org-ul">
+<li><a id="orgbab42be"></a><code>exemplo/Example 1.3: Java</code><br></li>
+</ul>
+</li>
+<li><a id="org39354cc"></a><code>conceito/ambientes e estados</code><br>
+<ul class="org-ul">
+<li><a id="orge4f706a"></a><code>exemplo/Example 1.4: Escopo em fragmento de programa C</code><br></li>
+<li><a id="org50d904a"></a>alocações de nomes para locais, locais para valores<br></li>
+<li><a id="org1412631"></a>nomes, identificadores e variáveis<br></li>
+</ul>
+</li>
+<li><a id="org8f475df"></a>escopo estático e estrutura de bloco<br>
+<ul class="org-ul">
+<li><a id="orgffd77cd"></a><code>exemplo/Example 1.5: C static-scope policy</code><br></li>
+<li><a id="org2dd287c"></a>procedimentos, funções e métodos<br></li>
+<li><a id="orga710708"></a><code>exemplo/Example 1.6: Escopo em fragmento de programa C</code><br></li>
+</ul>
+</li>
+<li><a id="org84f8fee"></a>políticas de contrele explícito ao acesso<br></li>
+<li><a id="orgfd55d7a"></a>escopo dinâmico<br>
+<ul class="org-ul">
+<li><a id="org52b3d05"></a>declarações e definições<br></li>
+<li><a id="org7effa87"></a><code>exemplo/Example 1.7: Escopo em fragmento de programa C</code><br></li>
+<li><a id="org6e75b6c"></a><code>exemplo/Example 1.8: programação orientada à objetos</code><br></li>
+</ul>
+</li>
+<li><a id="orgdb3f33b"></a>mecanismos para a passagem de parâmetros<br></li>
+<li><a id="orgdd077cf"></a>Aliasing<br>
+<ul class="org-ul">
+<li><a id="orga0b87fe"></a><code>exemplo/Example 1.9: aliasing</code><br></li>
+</ul>
+</li>
+<li><a id="orgcf733e6"></a><code>exercises/Section 1.6</code><br></li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org230342c" class="outline-3">
+<h3 id="org230342c">Tradução Orientada à Sintaxe</h3>
+<div class="outline-text-3" id="text-org230342c">
+</div>
+<div id="outline-container-org3856550" class="outline-4">
+<h4 id="org3856550">Introdução</h4>
+<div class="outline-text-4" id="text-org3856550">
+<div class="citacao" id="org9c1de00">
+<blockquote>
+<p>
+This chapter is an introduction to the compiling techniques in Chapters 3 through 6 of this book. It illustrates the techniques by developing a working Java program that translates representative programming language statements into three-address code, an intermediate representation. In this chapter, the emphasis is on the front end of a compiler, in particular on lexical analysis, parsing, and intermediate code generation. Chapters 7 and 8 show how to generate machine instructions from three-address code.
+</p>
+
+<p>
+We start small by creating a syntax-directed translator that maps infix arithmetic expressions into postfix expressions. We then extend this translator to map code fragments as shown in Fig. 2.1 into three-address code of the form in Fig. 2.2
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+
+<div class="citacao" id="org4a9dd93">
+<blockquote>
+<p>
+The analysis phase of a compiler breaks up a source program into constituent pieces and produces an internal representation for it, called intermediate code. The synthesis phase translates the intermediate code into the target program.
+</p>
+
+<p>
+Analysis is organized around the "syntax" of the language to be compiled. The syntax of a programming language describes the proper form of its programs, while the semantics of the language defines what its programs mean; that is, what each program does when it executes. For specifying syntax, we present a widely used notation, called context-free grammars or BNF (for Backus-Naur Form) in Section 2.2. With the notations currently available, the semantics of a language is much more difficult to describe than the syntax. For specifying semantics, we shall therefore use informal descriptions and suggestive examples.
+</p>
+
+<p>
+Besides specifying the syntax of a language, a context-free grammar can be used to help guide the translation of programs. In Section 2.3, we introduce a grammar-oriented compiling technique known as syntax-directed translation. Parsing or syntax analysis is introduced in Section 2.4.
+</p>
+
+<p>
+The rest of this chapter is a quick tour through the model of a compiler front end in Fig. 2.3. We begin with the parser. For simplicity, we consider the syntax-directed translation of infix expressions to postfix form, a notation in which operators appear after their operands. For example, the postfix form of the expression 9 - 5 + 2 is 95 - 2+. Translation into postfix form is rich enough to illustrate syntax analysis, yet simple enough that the translator is shown in full in Section 2.5. The simple translator handles expressions like 9 - 5 + 2, consisting of digits separated by plus and minus signs. One reason for starting with such simple expressions is that the syntax analyzer can work directly withthe individual characters for operators and operands.
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+</div>
+</div>
+<div id="outline-container-orgdfa295b" class="outline-4">
+<h4 id="orgdfa295b">Um modelo para o <a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">/front-end/</a> de um <a href="/estudo/conceitos/compilador.html">compilador</a></h4>
+<div class="outline-text-4" id="text-orgdfa295b">
+
+<figure id="org4fa3b36">
+<img src="compilers--a-model-of-a-compiler-front-end.png" alt="compilers--a-model-of-a-compiler-front-end.png">
+
+</figure>
+
+<p>
+O <b>analisador léxico</b> permite ao <b>tradutor</b> lidar com construções de múltiplos caracteres, como <b>identificadores</b>, enquanto sequências de caracteres; durante a <b>análise sintática</b>, os caracteres não são gerenciados individualmente, mas sim tratados como <b>unitários</b>, em um <b>token</b>.
+</p>
+
+<p>
+A <b>geração de código intermediário</b> tem, até o momento, duas opções de <b>representação</b>:
+</p>
+<ul class="org-ul">
+<li><b>árvores de sintaxe abstrata</b> (<code>ASTs</code>), que representam a estrutura hierárquica do programa-fonte; e</li>
+<li><b>three-address code</b></li>
+</ul>
+
+
+<figure id="org4d5d542">
+<img src="compilers--intermediate-code-example.png" alt="compilers--intermediate-code-example.png">
+
+</figure>
+
+<p>
+O <i>three-address code</i> considera a forma
+</p>
+
+<p>
+\((
+</p>
+
+<p>
+x = y \mathbf{op} z
+</p>
+
+<p>
+\))
+</p>
+
+
+<p>
+onde
+</p>
+
+
+<ul class="org-ul">
+<li>\( \mathbf{op} \) é um <a href="/estudo/definicoes/definition-2-binary-operation.html">operador binário</a>.</li>
+<li>\( y \) e \( z \) são <b>endereços</b> para os <b>operandos</b>; e</li>
+<li>\( x \) é o <b>endereço</b> para o <b>resultado da operação</b>.</li>
+</ul>
+
+<p>
+Além disso, também devemos considerar instruções para outras fomras de computação, comparação, <i>branch</i>, <code>etc.</code>
+</p>
+</div>
+</div>
+<div id="outline-container-org7424990" class="outline-4">
+<h4 id="org7424990">Definindo uma Sintaxe</h4>
+<div class="outline-text-4" id="text-org7424990">
+<p>
+<code>conceito/Gramática Livre de Contexto</code>.
+</p>
+
+<ul class="org-ul">
+<li><code>gramáticas livres de contexto</code> são capazes de descrever a quase totalidade da estrutura hierárquica de programas.</li>
+</ul>
+</div>
+<ul class="org-ul">
+<li><a id="orge97122d"></a><i>produções</i>, elementos léxicos <i>terminais</i> e <i>não-terminais</i><br>
+<div class="outline-text-5" id="text-orge97122d">
+<p>
+Exemplo de <i>produção</i>.
+</p>
+
+<p>
+<code>if ( expression ) statement else statement</code>
+</p>
+
+<p>
+usando as variáveis <code>expr</code> para representar uma <i>expressão</i>; e <code>stmt</code>, um <i>statement</i>, então podemos definir uma <i>regra que estrutura</i> construções dessa natureza:
+</p>
+
+<p>
+<code>stmt \to if ( expr ) stmt else stmt</code>
+</p>
+
+<p>
+lemos a seta &rarr; na regra acima como "pode ter a forma", isto é, <code>stmt</code> <i>pode der a forma de</i> <code>if ( expr ) stmt else stmt</code>.
+</p>
+
+<p>
+Em uma produção, elementos léxicos como a <i>keyword</i> <code>if</code> e os parêntes <code>(</code> e <code>)</code> são chamados <i>terminais</i>. Variáveis como <code>expr</code> e <code>stmt</code>, representam sequências de terminais, e são chamados <i>não-terminais</i>.
+</p>
+</div>
+</li>
+<li><a id="orga9618e7"></a>componentes de uma <i>gramática livre de contexto</i><br>
+<div class="outline-text-5" id="text-orga9618e7">
+<p>
+Uma <i>gramática livre de contexto</i> \( \mathbf{G} \) é uma \( 4- \)upla <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 42, \S 2.2.1</cite> :
+</p>
+
+<ol class="org-ol">
+<li>Um conjunto \( T \) de <i>símbolos</i> <b>terminais</b>, ocasionalmente referidos como <b>tokens</b>, pois são os símbolos elementares da linguagem conforme definidos em sua gramática.</li>
+<li>Um conjunto \( \mathit{N} \) de <i>símbolos</i> <b>não-terminais</b>, ocasionalmente referidos por <b>variáveis sintáticas</b>. Cada não-terminal é um conjunto de <i>strings</i> de terminais.</li>
+<li>Um conjunto \( \mathit{P} \) de <b>produções</b>. Cada produção possui um <b>não-terminal</b> ao <i>lado esquerdo</i> (<code>left side</code>) ou <i>cabeça</i> (<code>head</code>). Ligado ao lado esquerdo, há uma <b>seta</b> &rarr; ao <b>lado direito</b> (<code>right side</code>), ou <code>body</code>, corpo da produção. O <code>right hand side</code> deve ser <b>uma sequência de <i>terminais</i> e/ou <i>não-terminais</i>.</b>
+<ul class="org-ul">
+<li>a <i>intuição</i> por trás de uma produção é <b>especificar</b> uma das formas possíveis de se escrever um <b>constructo</b>.</li>
+<li><i>if the <b>head</b> nonterminal represents a construct, then the <b>body</b> represents a <b>written form</b> of the construct</i>.</li>
+</ul></li>
+<li>Um <b>símbolo inicial</b>, <b>não-terminal</b>.</li>
+</ol>
+
+<p>
+<b>Especificam-se gramáticas enquanto <i>listas de produções</i>. O <i>símbolo inicial</i> é o <i>primeiro símbolo a aparecer na gramática</i>.</b> <cite class="cita"><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Aho (1986)</a>, p. 43</cite>
+</p>
+</div>
+</li>
+<li><a id="org8da512c"></a>(<code>Example 2.1</code>) exemplo de uma <i>gramática livre de contexto</i><br>
+<div class="outline-text-5" id="text-org8da512c">
+<div class="citacao" id="org56f9020">
+<blockquote>
+<p>
+Several examples in this chapter use expressions consisting of digits and plus and minus signs; e.g., strings such as 9-5+2, 3-1, or 7. Since a plus or minus sign must appear between two digits, we refer to such expressions as "<i>lists of digits separated by plus or minus signs</i>." The following grammar describes the syntax of these expressions. The productions are:
+</p>
+</blockquote>
+<p class="fonte">— Aho, <cite><a href="/fontes/referencias/compilers-principles-techniques-and-tools.html">Compilers: Principles, Techniques, and Tools</a></cite> (1986), p. p.</p>
+
+</div>
+
+
+<pre class="example" id="org329af99">
+list \to list + digit
+list \to list - digit
+list \to digit
+digit \to 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9
+</pre>
+</div>
+</li>
 </ul>
 </div>
 </div>
 </div>
-<div id="outline-container-orgf207d45" class="outline-2">
-<h2 id="orgf207d45">Notas de estudo</h2>
-<div class="outline-text-2" id="text-orgf207d45">
+<div id="outline-container-org04703d0" class="outline-2">
+<h2 id="org04703d0">Notas de estudo</h2>
+<div class="outline-text-2" id="text-org04703d0">
 <ul class="org-ul">
 <li><a href="/estudos/aho-compiladores-exercicio-2-3-6-esquemas-de-traducao-orientada-a-sintaxe.html">Aho, Compiladores. Exercícios 2.3.6.</a> — 2026-12-22 · semente</li>
 <li><a href="/estudos/compiladores-aho-exercicio-1-3.html">Compiladores, Aho. Exercício 1.3</a> — 2026-12-22 · semente</li>
@@ -98,15 +421,23 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgf5b57be" class="outline-2">
-<h2 id="orgf5b57be">Relacionadas</h2>
-<div class="outline-text-2" id="text-orgf5b57be">
+<div id="outline-container-orgd11f5ef" class="outline-2">
+<h2 id="orgd11f5ef">Relacionadas</h2>
+<div class="outline-text-2" id="text-orgd11f5ef">
 <ul class="org-ul">
+<li><a href="/estudo/conceitos/analise-sintatica.html">Análise Sintática</a> — 2026-12-23 · semente (em comum: computer-science/compilers)</li>
 <li><a href="/estudo/conceitos/fases-da-compilacao.html">Fases da Compilação</a> — 2026-12-22 · semente (em comum: computer-science/compilers)</li>
+<li><a href="/estudo/conceitos/agrupamento-das-fases-de-compilacao-em-passes.html">Agrupamento das Fases de Compilação em Passes</a> — 2026-12-23 · semente (em comum: computer-science/compilers)</li>
 <li><a href="/estudo/conceitos/analise-e-sintese-em-compiladores.html">Análise e Síntese em Compiladores</a> — 2026-12-22 · semente (em comum: computer-science/compilers)</li>
-<li><a href="/estudos/aho-compiladores-exercicios-1-1.html">Aho, Compiladores. Exercícios 1.1.</a> — 2026-12-21 · semente (em comum: computer-science/compilers)</li>
-<li><a href="/estudos/aho-compiladores-exercicio-2-3-6-esquemas-de-traducao-orientada-a-sintaxe.html">Aho, Compiladores. Exercícios 2.3.6.</a> — 2026-12-22 · semente (em comum: computer-science/compilers)</li>
 <li><a href="/estudo/conceitos/analise-lexica.html">Análise Léxica</a> — 2026-12-22 · semente (em comum: computer-science/compilers)</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orge34c2af" class="outline-2">
+<h2 id="orge34c2af">Referências</h2>
+<div class="outline-text-2" id="text-orge34c2af">
+<ul class="org-ul">
+<li>AHO, Alfred Vaino. <i>Compilers: Principles, Techniques, and Tools</i>. Pearson Education, Inc, 1986.</li>
 </ul>
 
 <span class="pf-meta" data-pagefind-filter="tipo[data-v]" data-v="sintese"></span>

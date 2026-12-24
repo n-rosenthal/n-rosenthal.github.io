@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<!-- 2026-12-22 Tue 22:49 -->
+<!-- 2026-12-24 Thu 14:39 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Resolução de exercício em Especificação Formal (Maude)</title>
@@ -63,39 +63,39 @@
 <h2>&Iacute;ndice</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org568432a">Exercício</a>
+<li><a href="#orge23c2de">Exercício</a>
 <ul>
-<li><a href="#org090618d">Convenções e Regras</a></li>
-<li><a href="#org2d3fdd5">Fragmentos de Especificações</a></li>
-<li><a href="#orge5618c6">Termos a analisar</a></li>
-<li><a href="#org1ce8bc0">Determinação dos Tipos</a>
+<li><a href="#org403449e">Convenções e Regras</a></li>
+<li><a href="#org2e3fe96">Fragmentos de Especificações</a></li>
+<li><a href="#org6476a55">Termos a analisar</a></li>
+<li><a href="#orgc763d55">Determinação dos Tipos</a>
 <ul>
-<li><a href="#orgba33a40">Em `ESPECIE1`</a></li>
-<li><a href="#org64b87f3">Em `ESPECIE2`</a></li>
+<li><a href="#orgf74cd2f">Em `ESPECIE1`</a></li>
+<li><a href="#orgede02cb">Em `ESPECIE2`</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#orga8aefa6">Exercício Seguinte</a>
+<li><a href="#org367538b">Exercício Seguinte</a>
 <ul>
-<li><a href="#org1e1f7b8">Fragmento de Especificação</a></li>
-<li><a href="#org6cca2c2">Tabela de Determinação dos Tipos</a></li>
+<li><a href="#org5e6daeb">Fragmento de Especificação</a></li>
+<li><a href="#org72522ec">Tabela de Determinação dos Tipos</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </nav>
-<div id="outline-container-org568432a" class="outline-2">
-<h2 id="org568432a">Exercício</h2>
-<div class="outline-text-2" id="text-org568432a">
+<div id="outline-container-orge23c2de" class="outline-2">
+<h2 id="orge23c2de">Exercício</h2>
+<div class="outline-text-2" id="text-orge23c2de">
 <p>
 Dadas dois fragmentos de especificação em Maude, devemos determinar os tipos de certos termos. Em Maude, um <b>tipo</b> é definido como um supersorte sobre <b>espécies</b> (ou <i>kinds</i>) e <b>sortes</b>.
 </p>
 </div>
-<div id="outline-container-org090618d" class="outline-3">
-<h3 id="org090618d">Convenções e Regras</h3>
-<div class="outline-text-3" id="text-org090618d">
-<div class="margem" id="org3d23c0b">
+<div id="outline-container-org403449e" class="outline-3">
+<h3 id="org403449e">Convenções e Regras</h3>
+<div class="outline-text-3" id="text-org403449e">
+<div class="margem" id="org50dd8d3">
 <p>
 Em Maude, a espécie de um termo mal tipado é denotada por colchetes, como em \([Nat]\) ou \([Int]\).
 </p>
@@ -145,9 +145,9 @@ As duas regras usadas nas resoluções são:
 </p>
 </div>
 </div>
-<div id="outline-container-org2d3fdd5" class="outline-3">
-<h3 id="org2d3fdd5">Fragmentos de Especificações</h3>
-<div class="outline-text-3" id="text-org2d3fdd5">
+<div id="outline-container-org2e3fe96" class="outline-3">
+<h3 id="org2e3fe96">Fragmentos de Especificações</h3>
+<div class="outline-text-3" id="text-org2e3fe96">
 <div class="org-src-container">
 <pre class="src src-maude">fmod ESPECIE1 is
   protecting NAT .
@@ -173,21 +173,21 @@ Na especificação `ESPECIE2`, importamos os números inteiros através de `prot
 </p>
 </div>
 </div>
-<div id="outline-container-orge5618c6" class="outline-3">
-<h3 id="orge5618c6">Termos a analisar</h3>
-<div class="outline-text-3" id="text-orge5618c6">
+<div id="outline-container-org6476a55" class="outline-3">
+<h3 id="org6476a55">Termos a analisar</h3>
+<div class="outline-text-3" id="text-org6476a55">
 <p>
 Devemos determinar os tipos dos termos `op -3`, `op 0` e `op 3`.
 </p>
 </div>
 </div>
-<div id="outline-container-org1ce8bc0" class="outline-3">
-<h3 id="org1ce8bc0">Determinação dos Tipos</h3>
-<div class="outline-text-3" id="text-org1ce8bc0">
+<div id="outline-container-orgc763d55" class="outline-3">
+<h3 id="orgc763d55">Determinação dos Tipos</h3>
+<div class="outline-text-3" id="text-orgc763d55">
 </div>
-<div id="outline-container-orgba33a40" class="outline-4">
-<h4 id="orgba33a40">Em `ESPECIE1`</h4>
-<div class="outline-text-4" id="text-orgba33a40">
+<div id="outline-container-orgf74cd2f" class="outline-4">
+<h4 id="orgf74cd2f">Em `ESPECIE1`</h4>
+<div class="outline-text-4" id="text-orgf74cd2f">
 <ol class="org-ol">
 <li><p>
 <b><b>`op -3`</b></b>: O termo é uma <i>erro sintático</i>. O Maude retorna `didn't expect token -3`. 
@@ -241,9 +241,9 @@ Pelas regras, temos:
 </ol>
 </div>
 </div>
-<div id="outline-container-org64b87f3" class="outline-4">
-<h4 id="org64b87f3">Em `ESPECIE2`</h4>
-<div class="outline-text-4" id="text-org64b87f3">
+<div id="outline-container-orgede02cb" class="outline-4">
+<h4 id="orgede02cb">Em `ESPECIE2`</h4>
+<div class="outline-text-4" id="text-orgede02cb">
 <ol class="org-ol">
 <li><p>
 <b><b>`op -3`</b></b>: Tipo <b>espécie</b> `[Int]`. 
@@ -307,16 +307,16 @@ Pelas regras, temos:
 </div>
 </div>
 </div>
-<div id="outline-container-orga8aefa6" class="outline-2">
-<h2 id="orga8aefa6">Exercício Seguinte</h2>
-<div class="outline-text-2" id="text-orga8aefa6">
+<div id="outline-container-org367538b" class="outline-2">
+<h2 id="org367538b">Exercício Seguinte</h2>
+<div class="outline-text-2" id="text-org367538b">
 <p>
 O exercício seguinte é interessante pois, diferente do anterior, temos aqui as <b>equações</b> que definem a operação.
 </p>
 </div>
-<div id="outline-container-org1e1f7b8" class="outline-3">
-<h3 id="org1e1f7b8">Fragmento de Especificação</h3>
-<div class="outline-text-3" id="text-org1e1f7b8">
+<div id="outline-container-org5e6daeb" class="outline-3">
+<h3 id="org5e6daeb">Fragmento de Especificação</h3>
+<div class="outline-text-3" id="text-org5e6daeb">
 <div class="org-src-container">
 <pre class="src src-maude">protecting INT .
 op _op_ : Nat NzNat -&gt; Int .
@@ -343,9 +343,9 @@ Para quaisquer outros pares de parâmetros distintos de \((2, 3)\) e \((3, 5)\),
 </p>
 </div>
 </div>
-<div id="outline-container-org6cca2c2" class="outline-3">
-<h3 id="org6cca2c2">Tabela de Determinação dos Tipos</h3>
-<div class="outline-text-3" id="text-org6cca2c2">
+<div id="outline-container-org72522ec" class="outline-3">
+<h3 id="org72522ec">Tabela de Determinação dos Tipos</h3>
+<div class="outline-text-3" id="text-org72522ec">
 <table>
 
 
